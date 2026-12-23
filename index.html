@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080808">
+<title>Mega Creator AI</title>
+
+<style>
+* { box-sizing:border-box; }
+
+body {
+  margin:0;
+  background:#080808;
+  color:white;
+  font-family:Arial,sans-serif;
+}
+
+header {
+  background:#111;
+  padding:22px 16px;
+  border-bottom:1px solid #b89538;
+}
+
+.logo {
+  color:#e6bd55;
+  font-size:25px;
+  font-weight:bold;
+}
+
+header p { color:#aaa; }
+
+.container {
+  padding:18px;
+  max-width:700px;
+  margin:auto;
+}
+
+h2 { color:#e6bd55; }
+
+.card {
+  background:#171717;
+  border:1px solid #393022;
+  padding:17px;
+  border-radius:13px;
+  margin-bottom:15px;
+}
+
+.card h3 { color:#e6bd55; }
+
+button {
+  background:#d5aa43;
+  color:#111;
+  border:none;
+  padding:13px;
+  border-radius:8px;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+.menu {
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:10px;
+  margin-bottom:20px;
+}
+
+.menu button { width:100%; }
+
+input, textarea, select {
+  width:100%;
+  padding:13px;
+  margin:9px 0;
+  border-radius:8px;
+  border:1px solid #555;
+  background:#222;
+  color:white;
+  font-size:15px;
+}
+
+textarea { min-height:100px; }
+
+.output {
+  background:#222;
+  padding:15px;
+  border-radius:8px;
+  margin-top:15px;
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+  line-height:1.6;
+}
+
+.hidden { display:none; }
+
+footer {
+  text-align:center;
+  padding:25px;
+  color:#888;
+}
+
+button:hover { opacity:.85; }
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="logo">✦ MEGA CREATOR AI</div>
+<p>Your creativity. Your ideas. Your world.</p>
+</header>
+
+<div class="container">
+
+<section id="home">
+<h2>Welcome, Creator! 👋</h2>
+<p>Create amazing content for your social media.</p>
+
+<div class="menu">
+<button onclick="show('caption')">✍️ Captions</button>
+<button onclick="show('quotes')">🔥 Quotes</button>
+<button onclick="show('scripts')">🎬 Video Scripts</button>
+<button onclick="show('hashtags')"># Hashtags</button>
+<button onclick="show('posts')">📱 Social Posts</button>
+<button onclick="show('nursery')">🎵 Nursery Rhymes</button>
+<button onclick="show('images')">🖼️ Image Creator</button>
+</div>
+
+<div class="card">
+<h3>✨ Create Something Amazing</h3>
+<p>Choose a tool above and start creating.</p>
+</div>
+</section>
+
+<section id="caption" class="hidden">
+<h2>Caption Generator</h2>
+<textarea id="captionTopic" placeholder="What is your post about?"></textarea>
+<button onclick="makeCaption()">Generate Caption</button>
+<div id="captionOut" class="output hidden"></div>
+</section>
+
+<section id="quotes" class="hidden">
+<h2>Motivational Quotes</h2>
+<select id="quoteType">
+<option value="success">Success</option>
+<option value="business">Business</option>
+<option value="discipline">Discipline</option>
+<option value="mindset">Mindset</option>
+</select>
+<button onclick="makeQuote()">Generate Quote</button>
+<div id="quoteOut" class="output hidden"></div>
+</section>
+
+<section id="scripts" class="hidden">
+<h2>Video Script Creator</h2>
+<input id="scriptTopic" placeholder="Enter your video topic">
+<select id="platform">
+<option>TikTok</option>
+<option>YouTube Shorts</option>
+<option>Instagram Reels</option>
+</select>
+<button onclick="makeScript()">Create Script</button>
+<div id="scriptOut" class="output hidden"></div>
+</section>
+
+<section id="hashtags" class="hidden">
+<h2>Hashtag Generator</h2>
+<input id="hashTopic" placeholder="Enter your topic">
+<button onclick="makeHashtags()">Generate Hashtags</button>
+<div id="hashOut" class="output hidden"></div>
+</section>
+
+<section id="posts" class="hidden">
+<h2>Social Media Post Creator</h2>
+<input id="postTopic" placeholder="What do you want to post about?">
+<button onclick="makePost()">Create Post</button>
+<div id="postOut" class="output hidden"></div>
+</section>
+
+<section id="nursery" class="hidden">
+<h2>Nursery Rhyme Creator 🎵</h2>
+<input id="nurseryTopic" placeholder="Example: Counting 1 to 10">
+<button onclick="makeNursery()">Create Rhyme</button>
+<div id="nurseryOut" class="output hidden"></div>
+</section>
+
+<section id="images" class="hidden">
+<h2>AI Image Creator 🖼️</h2>
+<textarea id="imagePrompt" placeholder="Describe the image you want to create"></textarea>
+<p style="color:#aaa">Image generation will be connected to an AI image service in a future version.</p>
+<button onclick="imageInfo()">Submit Image Idea</button>
+<div id="imageOut" class="output hidden"></div>
+</section>
+
+<button onclick="goHome()" style="margin-top:20px">← Back Home</button>
+
+</div>
+
+<footer>
+MEGA CREATOR AI © 2026<br>
+Create. Inspire. Grow.
+</footer>
+
+<script>
+function show(id) {
+  document.getElementById('home').classList.add('hidden');
+  document.querySelectorAll('.container section').forEach(s => s.classList.add('hidden'));
+  document.getElementById(id).classList.remove('hidden');
+}
+
+function goHome() {
+  document.querySelectorAll('.container section').forEach(s => s.classList.add('hidden'));
+  document.getElementById('home').classList.remove('hidden');
+}
+
+function display(id,text) {
+  const el=document.getElementById(id);
+  el.textContent=text;
+  el.classList.remove('hidden');
+}
+
+function makeCaption() {
+  const topic=document.getElementById('captionTopic').value.trim();
+  if(!topic) return alert('Enter a topic first!');
+  display('captionOut',
+    `✨ ${topic} is worth sharing!\n\nEvery great journey starts with one step. Keep learning, keep growing and never stop believing in yourself.\n\nWhat do you think? Share your thoughts below! 👇`
+  );
+}
+
+const quotes = {
+ success:[
+ "Success begins when you refuse to give up.",
+ "Your future depends on what you do today.",
+ "Dream big. Work hard. Stay consistent."
+ ],
+ business:[
+ "Build something valuable and the money will follow.",
+ "Small beginnings can create big businesses.",
+ "Don't just chase money. Build solutions."
+ ],
+ discipline:[
+ "Discipline takes you where motivation cannot.",
+ "Consistency beats temporary excitement.",
+ "Do it even when you don't feel like it."
+ ],
+ mindset:[
+ "Your mindset is your biggest asset.",
+ "Change your thinking and change your direction.",
+ "Believe in your growth, even on difficult days."
+ ]
+};
+
+function makeQuote() {
+ const type=document.getElementById('quoteType').value;
+ const list=quotes[type];
+ display('quoteOut',list[Math.floor(Math.random()*list.length)]);
+}
+
+function makeScript() {
+ const topic=document.getElementById('scriptTopic').value.trim();
+ const platform=document.getElementById('platform').value;
+ if(!topic) return alert('Enter a video topic!');
+ display('scriptOut',
+ `PLATFORM: ${platform}\n\nHOOK:\n"Have you ever wondered about ${topic}?"\n\nMAIN CONTENT:\nToday, let's talk about ${topic}. Here are three important things you should know.\n\n1. Start with a clear goal.\n2. Take consistent action.\n3. Learn from your mistakes.\n\nENDING:\nIf you found this helpful, follow for more amazing content!`
+ );
+}
+
+function makeHashtags() {
+ const topic=document.getElementById('hashTopic').value.trim();
+ if(!topic) return alert('Enter a topic!');
+ const clean=topic.replace(/[^a-zA-Z0-9 ]/g,'').trim().split(/\s+/).join('');
+ display('hashOut',
+ `#${clean} #ContentCreator #CreativeIdeas #Inspiration #Trending #SocialMedia #DigitalCreator #Motivation #Explore`
+ );
+}
+
+function makePost() {
+ const topic=document.getElementById('postTopic').value.trim();
+ if(!topic) return alert('Enter a topic!');
+ display('postOut',
+ `✨ LET'S TALK ABOUT ${topic.toUpperCase()}!\n\nEvery day is another opportunity to learn, improve and grow.\n\nStart today. Stay consistent. Believe in yourself.\n\nWhat are your thoughts? Share below! 👇`
+ );
+}
+
+function makeNursery() {
+ const topic=document.getElementById('nurseryTopic').value.trim();
+ if(!topic) return alert('Enter a rhyme topic!');
+ display('nurseryOut',
+ `🎵 ${topic} 🎵\n\nCome along and sing with me,\nHappy friends as we can be!\nClap your hands and tap your feet,\nLearning together is such a treat!\n\nLa la la, let's sing today,\nLearning fun along the way!\n\nThis is a starter rhyme. Create your own verses and melody to complete it.`
+ );
+}
+
+function imageInfo() {
+ const prompt=document.getElementById('imagePrompt').value.trim();
+ if(!prompt) return alert('Describe your image!');
+ display('imageOut',
+ 'Your image idea has been saved in this session:\n\n'+prompt+'\n\nActual AI image generation will be added when we connect an image API.'
+ );
+}
+</script>
+
+</body>
+</html>
