@@ -199,11 +199,9 @@ button:hover { opacity:.85; }
 
 
 <section id="images" class="hidden">
-<h2>AI Image Creator 🖼️</h2>
-<textarea id="imagePrompt" placeholder="Describe the image you want to create"></textarea>
-<p style="color:#aaa">Image generation will be connected to an AI image service in a future version.</p>
-<button onclick="imageInfo()">Submit Image Idea</button>
-<div id="imageOut" class="output hidden"></div>
+  <h2>AI Image Creator 🖼️</h2>  <textarea id="imagePrompt" placeholder="Describe the image you want to create"></textarea><button onclick="makeImage()">Generate Image 🎨</button>
+
+  <div id="imageOut" class="output hidden"></div>
 </section>
 
 <button onclick="goHome()" style="margin-top:20px">← Back Home</button>
