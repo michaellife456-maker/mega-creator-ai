@@ -229,7 +229,11 @@ function display(id,text) {
   el.textContent=text;
   el.classList.remove('hidden');
 }
-
+function copyStory() {
+navigator.clipboard.writeText(window.savedStory)
+.then(() => alert('Story copied successfully! 📖'))
+.catch(() => alert('Copy failed. Please try again.'));
+}
 function makeCaption() {
   const topic=document.getElementById('captionTopic').value.trim();
   if(!topic) return alert('Enter a topic first!');
@@ -258,7 +262,10 @@ story += `AGE GROUP: 1–5 years.`;
 
 display('storyOut', story);
 }
-  
+  window.savedStory = story;
+
+document.getElementById('storyOut').innerHTML +=
+'<br><button onclick="copyStory()">📋 Copy Story</button>';
 const quotes = {
  success:[
  "Success begins when you refuse to give up.",
