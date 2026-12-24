@@ -344,14 +344,130 @@ function makeQuote() {
  const list=quotes[type];
  display('quoteOut',list[Math.floor(Math.random()*list.length)]);
 }
-
 function makeScript() {
- const topic=document.getElementById('scriptTopic').value.trim();
- const platform=document.getElementById('platform').value;
- if(!topic) return alert('Enter a video topic!');
- display('scriptOut',
- `PLATFORM: ${platform}\n\nHOOK:\n"Have you ever wondered about ${topic}?"\n\nMAIN CONTENT:\nToday, let's talk about ${topic}. Here are three important things you should know.\n\n1. Start with a clear goal.\n2. Take consistent action.\n3. Learn from your mistakes.\n\nENDING:\nIf you found this helpful, follow for more amazing content!`
- );
+ const topic = document.getElementById('scriptTopic').value.trim();
+ const platform = document.getElementById('platform').value;
+
+ if (!topic) return alert('Enter a video topic!');
+
+ let script = '';
+
+ if (/dance|dancing|couple/i.test(topic)) {
+
+ script = `
+🎬 PLATFORM: ${platform}
+
+TITLE: Couple Dancing at Home 💃🕺
+
+HOOK:
+"Who says you need to go outside to have fun?"
+
+SCENE 1: INTRODUCTION
+A man and woman stand together in their beautiful living room. Happy music starts playing.
+
+SCENE 2: THE DANCE
+The man holds the woman's hand and spins her around. They begin dancing happily.
+
+SCENE 3: FUN MOMENT
+They perform funny dance moves, clap their hands and laugh together.
+
+SCENE 4: DANCE CHALLENGE
+They try some exciting dance steps together.
+
+SCENE 5: ENDING
+They finish with a romantic dance pose and smile at the camera.
+
+BACKGROUND MUSIC:
+Upbeat, happy Afrobeat music.
+
+CAPTION:
+Good music, good vibes and someone special! ❤️💃
+
+HASHTAGS:
+#CoupleDance #HomeDance #DanceChallenge #Love #Reels
+`;
+
+ } else if (/comedy|funny|joke/i.test(topic)) {
+
+ script = `
+🎬 PLATFORM: ${platform}
+
+TITLE: Funny Home Moment 😂
+
+HOOK:
+"Wait until you see what happens next!"
+
+SCENE 1:
+Introduce the characters in a funny situation.
+
+SCENE 2:
+One character does something unexpected.
+
+SCENE 3:
+The other character reacts in a hilarious way.
+
+SCENE 4:
+Both characters burst into laughter.
+
+ENDING:
+"Tag someone who would do this!"
+
+`;
+
+ } else if (/love|romance|romantic/i.test(topic)) {
+
+ script = `
+🎬 PLATFORM: ${platform}
+
+TITLE: A Beautiful Love Story ❤️
+
+HOOK:
+"Love is found in the little things."
+
+SCENE 1:
+A man and woman meet and smile at each other.
+
+SCENE 2:
+They spend a happy moment together.
+
+SCENE 3:
+They share laughter and a warm embrace.
+
+SCENE 4:
+They walk together holding hands.
+
+ENDING:
+"Real love is about sharing life's little moments."
+`;
+
+ } else {
+
+ script = `
+🎬 PLATFORM: ${platform}
+
+TITLE: ${topic}
+
+HOOK:
+"Discover something amazing about ${topic}!"
+
+SCENE 1: INTRODUCTION
+Introduce the topic and capture viewers' attention.
+
+SCENE 2: MAIN ACTION
+Show the main activity related to ${topic}.
+
+SCENE 3: INTERESTING MOMENT
+Include an exciting or memorable moment.
+
+SCENE 4: CONCLUSION
+End with a satisfying conclusion.
+
+ENDING:
+"Follow for more amazing videos!"
+`;
+ }
+
+ display('scriptOut', script);
 }
 
 function makeHashtags() {
