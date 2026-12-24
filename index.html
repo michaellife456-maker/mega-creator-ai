@@ -280,7 +280,6 @@ function makePost() {
  `✨ LET'S TALK ABOUT ${topic.toUpperCase()}!\n\nEvery day is another opportunity to learn, improve and grow.\n\nStart today. Stay consistent. Believe in yourself.\n\nWhat are your thoughts? Share below! 👇`
  );
 }
-
 function makeNursery() {
 const topic = document.getElementById('nurseryTopic').value.trim();
 if (!topic) return alert('Enter a rhyme topic!');
@@ -288,7 +287,7 @@ if (!topic) return alert('Enter a rhyme topic!');
 const isCounting = /count|1 to 10|numbers/i.test(topic);
 const isFarm = /farm|animal|cow|duck|sheep|pig/i.test(topic);
 
-let rhyme = "🎵 ${topic} 🎵\n\n";
+let rhyme = `🎵 ${topic} 🎵\n\n`;
 
 if (isCounting && isFarm) {
 rhyme += "Come to the farm, let's sing and play,\nCount our animals along the way!\n\n";
@@ -307,7 +306,7 @@ const animals = [
 ];
 
 animals.forEach((animal, index) => {
-rhyme += "${index + 1}! ${animal}\n";
+rhyme += `${index + 1}! ${animal}\n`;
 });
 
 rhyme += "\nNow we counted one to ten,\nLet's sing the happy song again!\nClap your hands and stomp your feet,\nLearning numbers is such a treat!\n\n";
@@ -323,6 +322,10 @@ rhyme += "3. Show each number with its animal and sound.\n";
 rhyme += "4. Finish with all the animals dancing together.\n\n";
 rhyme += "🎶 MELODY: Happy, playful children's music with a gentle, bouncy rhythm.\n";
 rhyme += "👶 AGE: 1–5 years.";
+
+display('nurseryOut', rhyme);
+}
+
 
 
 function imageInfo() {
