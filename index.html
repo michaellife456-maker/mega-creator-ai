@@ -624,6 +624,48 @@ Keep the image suitable for its intended audience.
   output.appendChild(button);
 }
 
+function makeImage() {
+  const prompt = document.getElementById("imagePrompt").value.trim();
+  const output = document.getElementById("imageOut");
+
+  if (!prompt) {
+    alert("Please describe your image first.");
+    return;
+  }
+
+  const detailedPrompt = `
+MEGA CREATOR AI - IMAGE PROMPT
+
+Create an image based on this description:
+
+${prompt}
+
+STYLE:
+High-quality digital artwork, beautiful composition,
+detailed characters, attractive lighting and vibrant colours.
+
+IMPORTANT:
+Keep the image suitable for its intended audience.
+`;
+
+  output.textContent = detailedPrompt;
+  output.classList.remove("hidden");
+
+  window.savedImagePrompt = detailedPrompt;
+
+  const button = document.createElement("button");
+  button.textContent = "📋 Copy Image Prompt";
+
+  button.onclick = function() {
+    navigator.clipboard.writeText(window.savedImagePrompt)
+      .then(() => alert("Image prompt copied!"))
+      .catch(() => alert("Please copy the text manually."));
+  };
+
+  output.appendChild(document.createElement("br"));
+  output.appendChild(button);
+}
+
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
     navigator.serviceWorker.register('./sw.js')
