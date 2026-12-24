@@ -241,28 +241,74 @@ function makeCaption() {
     `✨ ${topic} is worth sharing!\n\nEvery great journey starts with one step. Keep learning, keep growing and never stop believing in yourself.\n\nWhat do you think? Share your thoughts below! 👇`
   );
 }
+
 function makeStory() {
 const topic = document.getElementById('storyTopic').value.trim();
 
 if (!topic) return alert('Enter a story topic!');
 
-let story = `📖 ${topic}\n\n`;
+const title = topic.replace(/[.!?]+$/, '');
 
-story += `Once upon a time, in a beautiful green forest, there lived a little animal who was curious about the world.\n\n`;
+let story = `📖 ${title}\n\n`;
 
-story += `One sunny morning, ${topic} began an exciting adventure. Along the way, a new friend needed help.\n\n`;
+if (/rabbit/i.test(title)) {
 
-story += `Although the journey was difficult, our little hero stayed brave and kind. With courage and teamwork, the problem was solved.\n\n`;
+story += `Once upon a time, there lived a little rabbit named Ruby in a beautiful green forest.
 
-story += `Everyone celebrated happily. From that day, they learned that kindness, friendship and courage make the world better.\n\n`;
+One morning, Ruby heard a tiny bird crying. The bird had fallen from its nest.
 
-story += `THE END 🌟\n\n`;
+Ruby quickly called her forest friends. Together, they carefully helped the little bird return to its family.
+
+The bird was so happy and thanked Ruby for her kindness.
+
+From that day, everyone knew Ruby as the kindest rabbit in the forest.`;
+
+} else if (/elephant/i.test(title)) {
+
+story += `In a sunny jungle lived a little elephant named Ellie.
+
+One day, Ellie discovered a small monkey who was lost and could not find his family.
+
+Ellie used her long trunk to help the monkey cross a little river. Then she walked with him until they found his family.
+
+The monkey hugged Ellie and thanked her for being a wonderful friend.
+
+Everyone learned that helping others makes us happy.`;
+
+} else if (/princess/i.test(title)) {
+
+story += `Once upon a time, there lived a kind princess in a beautiful castle.
+
+One sunny morning, she met a little girl who had lost her favourite teddy bear.
+
+The princess searched the garden, the palace and the village until she found it under a big tree.
+
+She returned the teddy bear, and the little girl smiled happily.
+
+The princess learned that kindness is more precious than a crown.`;
+
+} else {
+
+story += `Once upon a time, ${title} began a wonderful adventure.
+
+Along the way, a new friend needed help with a difficult problem.
+
+Instead of walking away, our hero decided to help.
+
+With courage, kindness and teamwork, they solved the problem together.
+
+Everyone celebrated and became the best of friends.`;
+
+}
+
+story += `\n\nTHE END 🌟\n\n`;
 story += `MORAL LESSON: Always be kind, brave and helpful.\n\n`;
 story += `AGE GROUP: 1–5 years.`;
+
 display('storyOut', story);
 
 window.savedStory = story;
-
+  
 document.getElementById('storyOut').innerHTML +=
 '<br><button onclick="copyStory()">📋 Copy Story</button>';
 }
