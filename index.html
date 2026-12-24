@@ -370,6 +370,11 @@ AGE GROUP: 1–5 years.
 
 display('animationOut', prompts);
 }
+function copyAnimation() {
+navigator.clipboard.writeText(window.savedAnimation)
+.then(() => alert('Animation prompts copied successfully! 🎬'))
+.catch(() => alert('Copy failed. Please try again.'));
+}
   
 function imageInfo() {
  const prompt=document.getElementById('imagePrompt').value.trim();
