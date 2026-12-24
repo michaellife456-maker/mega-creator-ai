@@ -259,13 +259,14 @@ story += `Everyone celebrated happily. From that day, they learned that kindness
 story += `THE END 🌟\n\n`;
 story += `MORAL LESSON: Always be kind, brave and helpful.\n\n`;
 story += `AGE GROUP: 1–5 years.`;
-
 display('storyOut', story);
-}
-  window.savedStory = story;
+
+window.savedStory = story;
 
 document.getElementById('storyOut').innerHTML +=
 '<br><button onclick="copyStory()">📋 Copy Story</button>';
+}
+
 const quotes = {
  success:[
  "Success begins when you refuse to give up.",
