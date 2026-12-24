@@ -323,11 +323,19 @@ rhyme += "4. Finish with all the animals dancing together.\n\n";
 rhyme += "🎶 MELODY: Happy, playful children's music with a gentle, bouncy rhythm.\n";
 rhyme += "👶 AGE: 1–5 years.";
 
+
 display('nurseryOut', rhyme);
+
+window.savedRhyme = rhyme;
+
+document.getElementById('nurseryOut').innerHTML +=
+'<br><button onclick="copyRhyme()">📋 Copy Rhyme</button>';
 }
-
-
-
+function copyRhyme() {
+ navigator.clipboard.writeText(window.savedRhyme)
+ .then(() => alert('Rhyme copied successfully! 🎵'))
+ .catch(() => alert('Copy failed. Please try again.'));
+}
 function imageInfo() {
  const prompt=document.getElementById('imagePrompt').value.trim();
  if(!prompt) return alert('Describe your image!');
