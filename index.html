@@ -338,7 +338,39 @@ function copyRhyme() {
  navigator.clipboard.writeText(window.savedRhyme)
  .then(() => alert('Rhyme copied successfully! 🎵'))
  .catch(() => alert('Copy failed. Please try again.'));
+}function makeAnimation() {
+const topic = document.getElementById('nurseryTopic').value.trim();
+
+if (!topic) return alert('Enter a rhyme topic first!');
+
+const prompts = `
+🎬 ANIMATION PROMPTS
+
+Topic: ${topic}
+
+SCENE 1: THE INTRODUCTION
+A colourful, beautiful cartoon farm. Bright sunshine, green grass, flowers and a happy blue sky. Friendly animals wave at the camera.
+
+SCENE 2: MEET THE ANIMALS
+A cute cartoon cow, duck, sheep, pig and horse appear one after another. They smile and dance.
+
+SCENE 3: COUNTING TIME
+Show big colourful numbers from 1 to 10. Each number appears with a friendly farm animal making its natural sound.
+
+SCENE 4: HAPPY DANCE
+All the farm animals dance together. The numbers appear on the screen as children sing along.
+
+SCENE 5: THE END
+The farmer waves goodbye. All the animals smile and say goodbye.
+
+STYLE: Bright 3D cartoon animation, soft colours, friendly characters, cheerful children's nursery-rhyme atmosphere.
+
+AGE GROUP: 1–5 years.
+`;
+
+display('animationOut', prompts);
 }
+  
 function imageInfo() {
  const prompt=document.getElementById('imagePrompt').value.trim();
  if(!prompt) return alert('Describe your image!');
