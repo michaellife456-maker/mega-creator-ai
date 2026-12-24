@@ -237,7 +237,28 @@ function makeCaption() {
     `✨ ${topic} is worth sharing!\n\nEvery great journey starts with one step. Keep learning, keep growing and never stop believing in yourself.\n\nWhat do you think? Share your thoughts below! 👇`
   );
 }
+function makeStory() {
+const topic = document.getElementById('storyTopic').value.trim();
 
+if (!topic) return alert('Enter a story topic!');
+
+let story = `📖 ${topic}\n\n`;
+
+story += `Once upon a time, in a beautiful green forest, there lived a little animal who was curious about the world.\n\n`;
+
+story += `One sunny morning, ${topic} began an exciting adventure. Along the way, a new friend needed help.\n\n`;
+
+story += `Although the journey was difficult, our little hero stayed brave and kind. With courage and teamwork, the problem was solved.\n\n`;
+
+story += `Everyone celebrated happily. From that day, they learned that kindness, friendship and courage make the world better.\n\n`;
+
+story += `THE END 🌟\n\n`;
+story += `MORAL LESSON: Always be kind, brave and helpful.\n\n`;
+story += `AGE GROUP: 1–5 years.`;
+
+display('storyOut', story);
+}
+  
 const quotes = {
  success:[
  "Success begins when you refuse to give up.",
