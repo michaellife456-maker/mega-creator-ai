@@ -624,14 +624,7 @@ Keep the image suitable for its intended audience.
   output.appendChild(button);
 }
 
-function makeImage() {
-  const prompt = document.getElementById("imagePrompt").value.trim();
-  const output = document.getElementById("imageOut");
 
-  if (!prompt) {
-    alert("Please describe your image first.");
-    return;
-  }
 
   const detailedPrompt = `
 MEGA CREATOR AI - IMAGE PROMPT
@@ -660,10 +653,6 @@ Keep the image suitable for its intended audience.
     navigator.clipboard.writeText(window.savedImagePrompt)
       .then(() => alert("Image prompt copied!"))
       .catch(() => alert("Please copy the text manually."));
-  };
-
-  output.appendChild(document.createElement("br"));
-  output.appendChild(button);
 }
 
 if ('serviceWorker' in navigator) {
