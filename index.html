@@ -581,14 +581,60 @@ navigator.clipboard.writeText(window.savedAnimation)
 .then(() => alert('Animation prompts copied successfully! 🎬'))
 .catch(() => alert('Copy failed. Please try again.'));
 }
-  
-function imageInfo() {
- const prompt=document.getElementById('imagePrompt').value.trim();
- if(!prompt) return alert('Describe your image!');
- display('imageOut',
- 'Your image idea has been saved in this session:\n\n'+prompt+'\n\nActual AI image generation will be added when we connect an image API.'
- );
+function makeImage() {
+  const prompt = document.getElementById("imagePrompt").value.trim();
+  const output = document.getElementById("imageOut");
+
+  if (!prompt) {
+    alert("Please describe your image first.");
+    return;
+  }
+
+  const detailedPrompt = `
+MEGA CREATOR AI - IMAGE PROMPT
+
+Create an image based on this description:
+
+${prompt}
+
+STYLE:
+High-quality digital artwork, beautiful composition,
+detailed characters, attractive lighting and vibrant colours.
+
+IMPORTANT:
+Keep the image suitable for its intended audience.
+`;
+
+  output.innerHTML = "";
+  output.textContent = detailedPrompt;
+  output.classList.remove("hidden");
+
+  window.savedImagePrompt = detailedPrompt;
+
+  const button = document.createElement("button");
+  button.textContent = "📋 Copy Image Prompt";
+
+  button.onclick = function() {
+    navigator.clipboard.writeText(window.savedImagePrompt)
+      .then(() => alert("Image prompt copied!"))
+      .catch(() => alert("Please copy the text manually."));
+  };
+
+  output.appendChild(document.createElement("br"));
+  output.appendChild(button);
 }
+
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js')
+      .then(() => console.log('App ready!'))
+      .catch(error => console.log('App setup error:', error));
+  });
+}
+</script>
+</body>
+</html>
+  
   if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
     navigator.serviceWorker.register('./sw.js')
@@ -596,9 +642,43 @@ function imageInfo() {
       .catch(error => console.log('App setup error:', error));
   });
 }
-  async function makeImage() {
+  function makeImage() {
   const prompt = document.getElementById("imagePrompt").value.trim();
   const output = document.getElementById("imageOut");
+
+
+
+  const detailedPrompt = `
+MEGA CREATOR AI - IMAGE PROMPT
+
+Create an image based on this description:
+
+${prompt}
+
+STYLE:
+High-quality digital artwork, beautiful composition,
+detailed characters, attractive lighting and vibrant colours.
+
+IMPORTANT:
+Keep the image suitable for its intended audience.
+`;
+
+  output.textContent = detailedPrompt;
+  output.classList.remove("hidden");
+
+  window.savedImagePrompt = detailedPrompt;
+
+  const button = document.createElement("button");
+  button.textContent = "📋 Copy Image Prompt";
+
+  button.onclick = function() {
+    navigator.clipboard.writeText(window.savedImagePrompt)
+      .then(() => alert("Image prompt copied!"))
+      .catch(() => alert("Please copy the text manually."));
+  };
+
+  output.appendChild(button);
+}
 
   if (!prompt) {
     alert("Please describe your image first.");
@@ -618,7 +698,7 @@ function imageInfo() {
         },
         body: JSON.stringify({ prompt })
       }
-    );
+    
 
     const data = await response.json();
 
