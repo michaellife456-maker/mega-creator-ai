@@ -353,6 +353,21 @@ function getProject(topic){
  return {kids,farm,christmas,counting,comedy,romance,horror,action,drama,genre,cast};
 }
 
+ function getChosenSections(){
+ return [
+  'idea',
+  'story',
+  'characters',
+  'script',
+  'scenes',
+  'lyrics',
+  'animation',
+  'image',
+  'caption',
+  'hashtags'
+ ];
+ }
+ 
 function generateEverything(){
  const topic=cleanTopic(document.getElementById('allTopic').value);
 
