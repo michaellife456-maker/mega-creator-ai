@@ -358,9 +358,12 @@ function generateEverything(){
 
  if(!topic)return alert('Please describe what you want to create.');
 
- const chosen=[...document.querySelectorAll('.allChoice:checked')].map(x=>x.value);
-
- if(!chosen.length)return alert('Select at least one output.');
+if(chosen.includes('idea')){
+  out+='━━━━━━━━━━━━━━━━\n💡 IDEA AND TITLE\n━━━━━━━━━━━━━━━━\n';
+  out+='PROJECT TITLE: '+p.title+'\n\n';
+  out+='GENRE: '+p.genre+'\n\n';
+  out+='STORY CONCEPT: '+p.title+' is a '+p.genre+' about '+topic+'. The adventure takes place in '+p.setting+'. The characters face an unexpected challenge: '+p.problem+'. Through exciting moments and teamwork, they discover '+p.lesson+'.\n\n';
+}
 
  const p=getProject(topic);
  const cast=p.cast;
