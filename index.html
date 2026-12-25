@@ -699,73 +699,7 @@ function makeVideo(){
 
  if(!t)return alert('Describe your video first.');
 
- display('videoOut',
- '━━━━━━━━━━━━━━━━━━━━━━━━\n'+
- '🎬 PROFESSIONAL VIDEO PRODUCTION PLAN\n'+
- '━━━━━━━━━━━━━━━━━━━━━━━━\n\n'+
-
- 'VIDEO SUBJECT:\n'+t+'\n\n'+
-
- 'VISUAL STYLE:\n'+s+'\n\n'+
-
- 'VIDEO FORMAT:\n'+f+'\n\n'+
-
- 'SCENE 1 — OPENING:\n'+
- 'Establish the location, environment and atmosphere. Use an attractive opening shot to capture attention.\n\n'+
-
- 'SCENE 2 — INTRODUCTION:\n'+
- 'Introduce the main characters or subjects. Show their appearance, clothing, expressions and surroundings.\n\n'+
-
- 'SCENE 3 — MAIN ACTION:\n'+
- 'Show the main activity or event. Use natural movements, expressive actions and interesting camera angles.\n\n'+
-
- 'SCENE 4 — KEY MOMENT:\n'+
- 'Build excitement and emotion. Capture the most important moment with detailed visuals and smooth camera movement.\n\n'+
-
- 'SCENE 5 — FINAL SCENE:\n'+
- 'Create a memorable conclusion. Show the result of the story or activity and finish with a professional ending.\n\n'+
-
- 'CAMERA DIRECTIONS:\n'+
- 'Use wide shots, medium shots, close-ups, tracking shots and smooth camera movements where appropriate.\n\n'+
-
- 'LIGHTING:\n'+
- 'Use professional lighting that matches the environment, time of day and mood.\n\n'+
-
- 'AUDIO:\n'+
- 'Include suitable background music, natural sounds, dialogue and sound effects.\n\n'+
-
- 'TRANSITIONS:\n'+
- 'Use smooth transitions between scenes. Avoid sudden or confusing changes.\n\n'+
-
- 'CONTINUITY:\n'+
- 'Keep character faces, clothing, voices, colours and locations consistent throughout the video.\n\n'+
-
- 'FINAL QUALITY:\n'+
- 'Create a polished, engaging video suitable for its intended audience.\n\n'+
-
- '━━━━━━━━━━━━━━━━━━━━━━━━\n'+
- 'END OF VIDEO PRODUCTION PLAN\n'+
- '━━━━━━━━━━━━━━━━'
- );
-}
-
- display('videoOut',
- '🎥 VIDEO PROMPT\nSUBJECT: '+t+
- '\nSTYLE: '+s+
- '\nFORMAT: '+f+
- '\n\nSHOT 1: Establish the location and atmosphere.'+
- '\nSHOT 2: Introduce the subject.'+
- '\nSHOT 3: Show the main action.'+
- '\nSHOT 4: Build to the key moment.'+
- '\nSHOT 5: End with a clear visual conclusion.'+
- '\n\nCAMERA: Smooth intentional movement.'+
- '\nLIGHTING: Match the mood and time of day.'+
- '\nAUDIO: Suitable music, dialogue and sound effects.'+
- '\nCONTINUITY: Keep subjects and setting consistent.'
- );
-}
-
-if('serviceWorker' in navigator){
+ if('serviceWorker' in navigator){
  window.addEventListener('load',()=>{
   navigator.serviceWorker.register('./sw.js')
    .catch(e=>console.log('Service worker error:',e));
