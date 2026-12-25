@@ -512,7 +512,6 @@ What do you think? Share your thoughts below! 👇
 // QUOTES
 
 const quotes = {
-
   success: [
     "Success begins when you refuse to give up.",
     "Your future depends on what you do today.",
@@ -542,18 +541,28 @@ const quotes = {
     "Your journey is yours. Keep moving forward.",
     "Be patient with yourself. Growth takes time."
   ]
-
 };
 
 function makeQuote() {
+  const input = document.getElementById('quoteType');
+  const topic = input.value.trim().toLowerCase();
 
-  const type = document.getElementById('quoteType').value;
+  if (!topic) {
+    alert("Please enter a topic first.");
+    return;
+  }
 
-  const list = quotes[type];
+  const list = quotes[topic];
 
-  const quote = list[Math.floor(Math.random() * list.length)];
+  let quote;
 
-  display('quoteOut', quote);
+  if (list) {
+    quote = list[Math.floor(Math.random() * list.length)];
+  } else {
+    quote = `Keep believing in yourself. Every step you take towards ${topic} brings you closer to your dreams. Stay focused, work hard and never give up!`;
+  }
+
+  display('quoteOut', `✨ Topic: ${topic}\n\n${quote}`);
 }
 
 
