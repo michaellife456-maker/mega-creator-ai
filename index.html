@@ -6,575 +6,490 @@
 <meta name="theme-color" content="#080808">
 <meta name="description" content="MEGA CREATOR AI - Your worldwide creative studio.">
 <link rel="manifest" href="manifest.json">
+
 <title>MEGA CREATOR AI</title>
 
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
 
 <style>
- 
-*{box-sizing:border-box}
-body{margin:0;background:#080808;color:#fff;font-family:Arial,sans-serif}
-header{background:#111;padding:22px 16px;border-bottom:2px solid #d5aa43;text-align:center}
-.logo{color:#e6bd55;font-size:27px;font-weight:bold}
-header p{color:#aaa}
-.container{max-width:750px;margin:auto;padding:18px}
-h2,h3{color:#e6bd55}
-.card{background:#171717;border:1px solid #393022;padding:17px;border-radius:13px;margin-bottom:15px}
-.menu{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:20px 0}
-button{background:#d5aa43;color:#111;border:0;padding:13px;border-radius:8px;font-weight:bold;cursor:pointer;font-size:14px}
-button:hover{opacity:.85}
-.menu button{width:100%;min-height:48px}
-input,textarea,select{width:100%;padding:13px;margin:9px 0;border-radius:8px;border:1px solid #555;background:#222;color:#fff;font-size:15px}
-textarea{min-height:110px;resize:vertical}
-.output{background:#222;padding:15px;border-radius:8px;margin-top:15px;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.7}
-.hidden{display:none}
-.back{margin-top:20px;width:100%}
-.primary{width:100%;margin-top:10px;padding:16px;font-size:16px}
-.small{color:#aaa;font-size:13px}
-.checklist{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:15px 0}
-.checkitem{background:#222;padding:12px;border-radius:8px;border:1px solid #444}
-.checkitem label{display:flex;align-items:center;gap:8px;font-size:14px}
-.checkitem input{width:auto;margin:0}
-footer{text-align:center;padding:25px;color:#888;border-top:1px solid #333;margin-top:30px}
-@media(max-width:380px){
-.menu,.checklist{grid-template-columns:1fr}
-.logo{font-size:23px}
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #080808;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+header {
+    padding: 22px 15px;
+    text-align: center;
+    background: #111;
+    border-bottom: 1px solid #b58b24;
+}
+
+header h1 {
+    color: #f4c542;
+    margin: 0;
+    font-size: 25px;
+}
+
+header p {
+    color: #aaa;
+    font-size: 13px;
+}
+
+.container {
+    width: 100%;
+    max-width: 850px;
+    margin: auto;
+    padding: 15px;
+}
+
+h2 {
+    color: #f4c542;
+}
+
+.card {
+    background: #151515;
+    border: 1px solid #333;
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 15px;
+}
+
+button, select {
+    cursor: pointer;
+}
+
+button {
+    background: #d6a92e;
+    color: #111;
+    border: none;
+    border-radius: 8px;
+    padding: 13px;
+    font-weight: bold;
+    margin: 5px 0;
+    width: 100%;
+}
+
+button:hover {
+    background: #f4c542;
+}
+
+input, textarea, select {
+    width: 100%;
+    background: #222;
+    color: white;
+    border: 1px solid #555;
+    border-radius: 8px;
+    padding: 13px;
+    margin: 7px 0 12px;
+    font-size: 15px;
+}
+
+textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+
+label {
+    color: #ddd;
+    display: block;
+    margin-top: 10px;
+}
+
+.menu {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 9px;
+}
+
+.menu button {
+    min-height: 65px;
+    background: #1c1c1c;
+    color: #f4c542;
+    border: 1px solid #70591e;
+}
+
+.menu button:hover {
+    background: #30240d;
+}
+
+.output {
+    background: #202020;
+    border: 1px solid #555;
+    border-radius: 8px;
+    padding: 15px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    line-height: 1.6;
+    margin-top: 15px;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.back {
+    background: #333;
+    color: white;
+}
+
+.small {
+    color: #aaa;
+    font-size: 12px;
+}
+
+.checks label {
+    padding: 7px;
+    background: #202020;
+    border-radius: 6px;
+    margin: 5px 0;
+}
+
+.checks input {
+    width: auto;
+    margin-right: 8px;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #777;
+    font-size: 12px;
 }
 </style>
 </head>
+
 <body>
 
 <header>
-<div class="logo">✦ MEGA CREATOR AI</div>
-<p>Your creativity. Your ideas. Your world.</p>
+    <h1>✦ MEGA CREATOR AI</h1>
+    <p>Your Worldwide Creative Studio</p>
 </header>
 
-<div class="container">
+<main class="container">
 
+<!-- HOME -->
 <section id="home">
-<h2>Welcome, Creator! 👋</h2>
-<p>Describe your idea and turn it into a creative project.</p>
 
-<div class="card">
-<h3>🌍 MEGA ALL-IN-ONE CREATOR</h3>
-<p>Write what you want in your own words. Choose the content you need.</p>
-<button class="primary" onclick="show('allinone')">🚀 CREATE WITH MEGA</button>
-</div>
+    <div class="card">
+        <h2>Welcome to Your Creative Studio</h2>
+        <p>Create stories, movies, scripts, nursery rhymes, social media content and more.</p>
+    </div>
 
-<h2>Creative Studio</h2>
+    <div class="menu">
+        <button onclick="showPage('allinone')">🌍 All-in-One Creator</button>
+        <button onclick="showPage('movies')">🎬 Movie Studio</button>
+        <button onclick="showPage('stories')">📖 Story Creator</button>
+        <button onclick="showPage('children')">🧸 Children's Studio</button>
+        <button onclick="showPage('social')">📱 Social Media Studio</button>
+        <button onclick="showPage('images')">🖼️ Image Prompts</button>
+        <button onclick="showPage('videos')">🎥 Video Prompts</button>
+        <button onclick="showPage('voice')">🎙️ Voice Recorder</button>
+    </div>
 
-<div class="menu">
-<button onclick="show('caption')">✍️ Captions</button>
-<button onclick="show('quotes')">🔥 Quotes</button>
-<button onclick="show('scripts')">🎬 Video Scripts</button>
-<button onclick="show('hashtags')"># Hashtags</button>
-<button onclick="show('posts')">📱 Social Posts</button>
-<button onclick="show('story')">📖 Stories</button>
-<button onclick="show('nursery')">🎵 Nursery Rhymes</button>
-<button onclick="show('animation')">🎨 Animation Prompts</button>
-<button onclick="show('images')">🖼️ Image Prompts</button>
-<button onclick="show('video')">🎥 Video Prompts</button>
-</div>
-
-<div class="card">
-<h3>✨ Your Worldwide Creative Studio</h3>
-<p>Develop ideas for films, series, cartoons, comedy, drama, music, education and social media.</p>
-</div>
 </section>
 
+<!-- ALL IN ONE -->
 <section id="allinone" class="hidden">
-<h2>🌍 MEGA ALL-IN-ONE CREATOR</h2>
-<p>Tell MEGA what you want. Include details such as genre, country, language, age group, duration or platform if they matter.</p>
 
-<textarea id="allTopic" placeholder="Example: Create a 10-minute Nigerian family comedy film in English and Nigerian Pidgin. Include a title, story, characters, dialogue, five scenes, image prompts and a YouTube description."></textarea>
+    <button class="back" onclick="goHome()">← Back Home</button>
 
-<h3>Choose your outputs</h3>
-<p class="small">Everything is selected. Untick anything you do not need.</p>
+    <div class="card">
+        <h2>🌍 All-in-One Creator</h2>
 
-<div class="checklist">
-<div class="checkitem"><label><input type="checkbox" class="allChoice" value="idea" checked> 💡 Idea and title</label></div>
-<div class="checkitem"><label><input type="checkbox" class="allChoice" value="story" checked> 📖 Story</label></div>
-<div class="checkitem"><label><input type="checkbox" class="allChoice" value="characters" checked> 👥 Characters</label></div>
-<div class="checkitem"><label><input type="checkbox" class="allChoice" value="script" checked> 🎬 Script and dialogue</label></div>
-<div class="checkitem"><label><input type="checkbox" class="allChoice" value="scenes" checked> 🎞️ Scene breakdown</label></div>
-<div class="checkitem"><label><input type="checkbox" class="allChoice" value="lyrics" checked> 🎵 Song / lyrics</label></div>
-<div class="checkitem"><label><input type="checkbox" class="allChoice" value="animation" checked> 🎨 Animation prompts</label></div>
-<div class="checkitem"><label><input type="checkbox" class="allChoice" value="image" checked> 🖼️ Image prompts</label></div>
-<div class="checkitem"><label><input type="checkbox" class="allChoice" value="caption" checked> ✍️ Caption / description</label></div>
-<div class="checkitem"><label><input type="checkbox" class="allChoice" value="hashtags" checked> # Hashtags</label></div>
-</div>
+        <p>Describe exactly what you want to create.</p>
 
-<div id="turnstile-container" style="margin:15px 0;"></div>
+        <textarea id="allTopic"
+        placeholder="Example: Create a Nigerian romantic comedy movie about a poor village boy who falls in love with a wealthy businessman's daughter."></textarea>
 
-<button class="primary" onclick="generateEverything()">🚀 CREATE MY PROJECT</button>
+        <h3>Choose your outputs</h3>
 
-<div id="allOutput" class="output hidden"></div>
-</section>
- 
-<section id="caption" class="hidden">
-<h2>✍️ Caption Generator</h2>
-<textarea id="captionTopic" placeholder="What is your post about?"></textarea>
-<button onclick="makeCaption()">Generate Caption</button>
-<div id="captionOut" class="output hidden"></div>
-</section>
+        <div class="checks">
 
-<section id="quotes" class="hidden">
-<h2>🔥 Motivational Quotes</h2>
-<input id="quoteType" placeholder="Enter a topic">
-<button onclick="makeQuote()">Generate Quote</button>
-<div id="quoteOut" class="output hidden"></div>
-</section>
+            <label><input type="checkbox" value="idea" checked> Movie Idea and Title</label>
 
-<section id="scripts" class="hidden">
-<h2>🎬 Video Script Creator</h2>
-<input id="scriptTopic" placeholder="Enter your video topic">
-<select id="platform">
-<option>TikTok</option>
-<option>YouTube Shorts</option>
-<option>Instagram Reels</option>
-<option>Facebook</option>
-<option>YouTube</option>
-</select>
-<button onclick="makeScript()">Create Script</button>
-<div id="scriptOut" class="output hidden"></div>
+            <label><input type="checkbox" value="story" checked> Full Story</label>
+
+            <label><input type="checkbox" value="characters" checked> Character Profiles</label>
+
+            <label><input type="checkbox" value="script" checked> Script and Dialogue</label>
+
+            <label><input type="checkbox" value="scenes" checked> Scene-by-Scene Plan</label>
+
+            <label><input type="checkbox" value="lyrics"> Music and Lyrics</label>
+
+            <label><input type="checkbox" value="animation"> Animation Prompts</label>
+
+            <label><input type="checkbox" value="image"> Image Prompts</label>
+
+        </div>
+
+        <div id="turnstile-container" style="margin:15px 0;"></div>
+
+        <button onclick="generateEverything()">🚀 CREATE MY PROJECT</button>
+
+        <div id="allOutput" class="output hidden"></div>
+
+        <button id="allCopy" class="hidden" onclick="copyOutput('allOutput')">COPY PROJECT</button>
+
+    </div>
 </section>
 
-<section id="hashtags" class="hidden">
-<h2># Hashtag Generator</h2>
-<input id="hashTopic" placeholder="Enter your topic">
-<button onclick="makeHashtags()">Generate Hashtags</button>
-<div id="hashOut" class="output hidden"></div>
+<!-- MOVIE STUDIO -->
+<section id="movies" class="hidden">
+
+    <button class="back" onclick="goHome()">← Back Home</button>
+
+    <div class="card">
+        <h2>🎬 Movie Studio</h2>
+
+        <label>Movie title or idea</label>
+        <input id="movieTopic" placeholder="Enter your movie idea">
+
+        <label>Movie genre</label>
+        <select id="movieGenre">
+            <option>Drama</option>
+            <option>Comedy</option>
+            <option>Romance</option>
+            <option>Action</option>
+            <option>Horror</option>
+            <option>Adventure</option>
+            <option>Thriller</option>
+            <option>Fantasy</option>
+            <option>Family</option>
+        </select>
+
+        <label>Movie format</label>
+        <select id="movieFormat">
+            <option>Short Film</option>
+            <option>Full Movie</option>
+            <option>Drama Series</option>
+            <option>Comedy Series</option>
+            <option>TV Episode</option>
+        </select>
+
+        <button onclick="createMovie()">CREATE MOVIE PLAN</button>
+
+        <div id="movieOutput" class="output hidden"></div>
+        <button onclick="copyOutput('movieOutput')">COPY</button>
+    </div>
 </section>
 
-<section id="posts" class="hidden">
-<h2>📱 Social Media Post Creator</h2>
-<input id="postTopic" placeholder="What do you want to post about?">
-<button onclick="makePost()">Create Post</button>
-<div id="postOut" class="output hidden"></div>
+<!-- STORIES -->
+<section id="stories" class="hidden">
+
+    <button class="back" onclick="goHome()">← Back Home</button>
+
+    <div class="card">
+        <h2>📖 Story Creator</h2>
+
+        <label>Describe your story</label>
+        <textarea id="storyTopic" placeholder="What story would you like to create?"></textarea>
+
+        <label>Story type</label>
+        <select id="storyType">
+            <option>Adventure</option>
+            <option>Romance</option>
+            <option>Drama</option>
+            <option>Comedy</option>
+            <option>Mystery</option>
+            <option>Inspirational</option>
+            <option>Fantasy</option>
+        </select>
+
+        <button onclick="createStory()">CREATE STORY</button>
+
+        <div id="storyOutput" class="output hidden"></div>
+        <button onclick="copyOutput('storyOutput')">COPY STORY</button>
+    </div>
 </section>
 
-<section id="story" class="hidden">
-<h2>📖 Children's Story Creator</h2>
-<input id="storyTopic" placeholder="Enter your story topic">
-<button onclick="makeStory()">Create Story</button>
-<div id="storyOut" class="output hidden"></div>
+<!-- CHILDREN -->
+<section id="children" class="hidden">
+
+    <button class="back" onclick="goHome()">← Back Home</button>
+
+    <div class="card">
+        <h2>🧸 Children's Creative Studio</h2>
+
+        <label>What should we create?</label>
+
+        <select id="childType">
+            <option>Nursery Rhyme</option>
+            <option>Children's Story</option>
+            <option>Animal Story</option>
+            <option>Educational Song</option>
+            <option>Cartoon Episode</option>
+            <option>Counting Song</option>
+            <option>Alphabet Song</option>
+        </select>
+
+        <label>Topic</label>
+        <textarea id="childTopic" placeholder="Example: A cheerful farm adventure teaching children to count from 1 to 10."></textarea>
+
+        <button onclick="createChildren()">CREATE CHILDREN'S CONTENT</button>
+
+        <div id="childOutput" class="output hidden"></div>
+        <button onclick="copyOutput('childOutput')">COPY</button>
+    </div>
 </section>
 
-<section id="nursery" class="hidden">
-<h2>🎵 Nursery Rhyme Creator</h2>
-<input id="nurseryTopic" placeholder="Example: Counting 1 to 10 on the Farm">
-<button onclick="makeNursery()">Create Rhyme</button>
-<div id="nurseryOut" class="output hidden"></div>
+<!-- SOCIAL MEDIA -->
+<section id="social" class="hidden">
+
+    <button class="back" onclick="goHome()">← Back Home</button>
+
+    <div class="card">
+        <h2>📱 Social Media Studio</h2>
+
+        <label>Content type</label>
+        <select id="socialType">
+            <option>Instagram Caption</option>
+            <option>Facebook Post</option>
+            <option>TikTok Script</option>
+            <option>Motivational Quote</option>
+            <option>Hashtags</option>
+            <option>YouTube Description</option>
+            <option>Advertisement</option>
+        </select>
+
+        <label>Topic</label>
+        <textarea id="socialTopic" placeholder="Describe your content topic"></textarea>
+
+        <button onclick="createSocial()">CREATE SOCIAL CONTENT</button>
+
+        <div id="socialOutput" class="output hidden"></div>
+        <button onclick="copyOutput('socialOutput')">COPY</button>
+    </div>
 </section>
 
-<section id="animation" class="hidden">
-<h2>🎨 Animation Prompt Creator</h2>
-<textarea id="animationTopic" placeholder="Describe your animation"></textarea>
-<select id="animationStyle">
-<option>3D Cartoon Animation</option>
-<option>2D Cartoon Animation</option>
-<option>Children's Animation</option>
-<option>Fantasy Animation</option>
-<option>Educational Animation</option>
-</select>
-<button onclick="makeAnimation()">Create Animation Prompts</button>
-<div id="animationOut" class="output hidden"></div>
-</section>
-
+<!-- IMAGE PROMPTS -->
 <section id="images" class="hidden">
-<h2>🖼️ Image Prompt Creator</h2>
-<textarea id="imagePrompt" placeholder="Describe your image"></textarea>
-<select id="imageStyle">
-<option>Realistic Digital Art</option>
-<option>3D Cartoon</option>
-<option>Anime</option>
-<option>Professional Photography</option>
-<option>Fantasy Art</option>
-<option>Children's Illustration</option>
-</select>
-<button onclick="makeImage()">Generate Image Prompt</button>
-<div id="imageOut" class="output hidden"></div>
+
+    <button class="back" onclick="goHome()">← Back Home</button>
+
+    <div class="card">
+        <h2>🖼️ Image Prompt Creator</h2>
+
+        <label>Describe your image</label>
+        <textarea id="imageTopic" placeholder="Example: A beautiful African village at sunset with children playing."></textarea>
+
+        <button onclick="createImagePrompt()">CREATE IMAGE PROMPT</button>
+
+        <div id="imageOutput" class="output hidden"></div>
+        <button onclick="copyOutput('imageOutput')">COPY</button>
+    </div>
 </section>
 
-<section id="video" class="hidden">
-<h2>🎥 Video Prompt Creator</h2>
-<textarea id="videoTopic" placeholder="Describe your video"></textarea>
-<select id="videoStyle">
-<option>3D Cartoon Animation</option>
-<option>Realistic Cinematic</option>
-<option>Children's Animation</option>
-<option>Comedy</option>
-<option>Music Video</option>
-<option>Documentary</option>
-<option>Short Film</option>
-</select>
-<select id="videoFormat">
-<option>9:16 Vertical Video</option>
-<option>16:9 Landscape Video</option>
-<option>1:1 Square Video</option>
-</select>
-<button onclick="makeVideo()">Create Video Prompts</button>
-<div id="videoOut" class="output hidden"></div>
+<!-- VIDEO PROMPTS -->
+<section id="videos" class="hidden">
+
+    <button class="back" onclick="goHome()">← Back Home</button>
+
+    <div class="card">
+        <h2>🎥 Video Prompt Creator</h2>
+
+        <label>Describe your video</label>
+        <textarea id="videoTopic" placeholder="Describe the video you want to make."></textarea>
+
+        <label>Video style</label>
+        <select id="videoStyle">
+            <option>Cinematic</option>
+            <option>3D Animation</option>
+            <option>Cartoon</option>
+            <option>Realistic</option>
+            <option>Documentary</option>
+            <option>Music Video</option>
+        </select>
+
+        <button onclick="createVideoPrompt()">CREATE VIDEO PROMPT</button>
+
+        <div id="videoOutput" class="output hidden"></div>
+        <button onclick="copyOutput('videoOutput')">COPY</button>
+    </div>
 </section>
 
-<button class="back" onclick="goHome()">← Back Home</button>
-</div>
+<!-- VOICE RECORDER -->
+<section id="voice" class="hidden">
+
+    <button class="back" onclick="goHome()">← Back Home</button>
+
+    <div class="card">
+        <h2>🎙️ Voice Recorder</h2>
+
+        <p>Record your voice, listen to it and download your recording.</p>
+
+        <button onclick="startRecording()">🔴 START RECORDING</button>
+        <button onclick="pauseRecording()">⏸️ PAUSE / RESUME</button>
+        <button onclick="stopRecording()">⏹️ STOP RECORDING</button>
+
+        <p id="recordStatus">Recorder is ready.</p>
+
+        <audio id="audioPlayback" controls style="width:100%;"></audio>
+
+        <button onclick="downloadRecording()">⬇️ DOWNLOAD RECORDING</button>
+
+        <hr>
+
+        <h3>🎤 Voice to Text</h3>
+
+        <p class="small">Speech recognition depends on your browser and device.</p>
+
+        <button onclick="startSpeechRecognition()">START VOICE TO TEXT</button>
+
+        <textarea id="speechText" placeholder="Your spoken words will appear here."></textarea>
+    </div>
+</section>
+
+</main>
 
 <footer>
-MEGA CREATOR AI © 2026<br>
-Create. Inspire. Grow.
+    MEGA CREATOR AI © 2026<br>
+    Your Worldwide Creative Studio
 </footer>
+
 <script>
-function show(id){
- document.querySelectorAll('.container section').forEach(s=>s.classList.add('hidden'));
- document.getElementById(id).classList.remove('hidden');
- window.scrollTo(0,0);
-}
-function goHome(){show('home')}
 
-function display(id,text){
- const out=document.getElementById(id);
- out.replaceChildren();
- const content=document.createElement('div');
- content.textContent=text;
- const b=document.createElement('button');
- b.textContent='📋 Copy Content';
- b.style.marginTop='15px';
- b.onclick=()=>copyText(text);
- out.append(content,b);
- out.classList.remove('hidden');
-}
+const MEGA_API =
+"https://mega-creator-ai-api.michaellife456.workers.dev";
 
-function copyText(text){
- if(navigator.clipboard&&window.isSecureContext){
-  navigator.clipboard.writeText(text)
-   .then(()=>alert('Copied successfully! 🎉'))
-   .catch(()=>alert('Please copy manually.'));
- }else{
-  const box=document.createElement('textarea');
-  box.value=text;
-  document.body.appendChild(box);
-  box.select();
-  try{
-   document.execCommand('copy');
-   alert('Copied successfully! 🎉');
-  }catch(e){
-   alert('Please copy manually.');
-  }
-  box.remove();
- }
-}
-
-function cleanTopic(s){return s.trim().replace(/\s+/g,' ')}
-function titleCase(s){return s.replace(/\b\w/g,c=>c.toUpperCase())}
-
-function getProject(topic){
- const t=topic.toLowerCase();
-
- const kids=/children|child|kids|nursery|cartoon|toddler|baby|preschool/.test(t);
- const farm=/farm|farmer|cow|sheep|duck|pig|horse|chicken|animal/.test(t);
- const christmas=/christmas|xmas|santa|snowman/.test(t);
- const counting=/count|number|1 to 10|one to ten/.test(t);
- const comedy=/comedy|funny|joke|laugh/.test(t);
- const romance=/romance|romantic|love story/.test(t);
- const horror=/horror|scary|ghost|haunted|thriller/.test(t);
- const action=/action|adventure|hero|superhero/.test(t);
- const drama=/drama|emotional|family|friendship/.test(t);
-
- let genre=comedy?'comedy':
- romance?'romance':
- horror?'horror':
- action?'adventure':
- drama?'drama':
- kids?'children’s adventure':
- 'creative story';
-
- let cast=farm?
- ['Farmer Ben','Coco the Cow','Snowy the Sheep','Ducky the Duck','Pinky the Pig','Harry the Horse']:
- kids?
- ['Mimi the Explorer','Bobo the Brave','Lulu the Clever']:
- ['The Main Character','The Trusted Friend','The Rival','The Wise Guide'];
-
- let title=farm?
- 'Farmer Ben and His Farm Friends':
- christmas?
- 'The Magical Christmas Adventure':
- counting?
- 'The Wonderful Counting Adventure':
- comedy?
- 'The Great Funny Adventure':
- romance?
- 'A Beautiful Story of Love':
- horror?
- 'The Mystery of the Haunted House':
- action?
- 'The Ultimate Adventure':
- kids?
- 'The Little Friends Adventure':
- 'The Journey of '+titleCase(topic);
-
- let setting=farm?
- 'a beautiful farm with a red barn, green fields, trees and a sparkling pond':
- christmas?
- 'a magical Christmas village filled with lights and snow':
- kids?
- 'a colourful world full of imagination and adventure':
- 'a detailed setting suitable for the story';
-
- let problem=farm?
- 'the farm animals discover that their food basket has disappeared':
- christmas?
- 'Santa’s special gift bag goes missing':
- comedy?
- 'a funny mistake creates unexpected trouble':
- horror?
- 'a mysterious sound comes from an abandoned building':
- kids?
- 'the friends discover a problem that requires teamwork':
- 'an unexpected challenge changes their plans';
-
- let lesson=kids?
- 'friendship, kindness, courage and teamwork':
- 'courage, determination, friendship and making wise decisions';
-
- return {
-  kids,farm,christmas,counting,comedy,romance,
-  horror,action,drama,genre,cast,title,setting,problem,lesson
- };
-}
- function getChosenSections(){
- return Array.from(
-  document.querySelectorAll('.allChoice:checked')
- ).map(box=>box.value);
-}
- 
- function generateEverything(){
-
- const topic=cleanTopic(document.getElementById('allTopic').value);
- const chosen=getChosenSections();
-
- if(!topic)return alert('Please describe what you want to create.');
- if(chosen.length===0)return alert('Please select at least one output.');
-
- const p=getProject(topic);
- const lower=topic.toLowerCase();
-
- const isPoorBoy=
- lower.includes('poor boy') ||
- lower.includes('poor village boy') ||
- lower.includes("wealthy businessman");
-
- const titleMatch=topic.match(/(?:titled|called)\s+["']?([^.\n"']+)/i);
- const title=titleMatch
- ? titleMatch[1].trim()
- : p.title || titleCase(topic);
-
- const cast=isPoorBoy?[
- 'Chinedu — the poor but hardworking village boy',
- 'Amara — the wealthy businessmans daughter',
- 'Chief Okafor — Amara’s wealthy father',
- 'Mama Ngozi — Chinedu’s loving mother',
- 'Emeka — Chinedu’s funny best friend',
- 'Kelechi — Chinedu’s jealous rival',
- 'Ada — Amara’s loyal best friend',
- 'Mr. Eze — the family business manager',
- 'Pastor Daniel — a respected community leader',
- 'Uncle Patrick — the mysterious family relative'
- ]:p.cast;
-
- const main=cast[0];
- const friend=cast[4] || cast[1];
-
- const setting=isPoorBoy
- ? 'A beautiful Nigerian village and a busy modern city'
- : p.setting || 'A setting suitable for the story';
-
- const problem=isPoorBoy
- ? 'Chief Okafor rejects Chinedu because he is poor, while Kelechi secretly plots to separate the lovers.'
- : p.problem;
-
- const lesson=isPoorBoy
- ? 'True love, honesty, courage and the importance of judging people by their character rather than their wealth.'
- : p.lesson;
-
- let out='✦ MEGA CREATOR AI — PROJECT\n\n';
- out+='YOUR REQUEST:\n'+topic+'\n\n';
- out+='PROJECT DEVELOPMENT\n';
- out+='Genre direction: '+(isPoorBoy?'Romance, comedy, drama and betrayal':p.genre)+'\n';
- out+='Intended audience: General audience\n';
- out+='Suggested setting: '+setting+'\n\n';
-
- if(chosen.includes('idea')){
-  out+='━━━━━━━━━━━━━━━━\n💡 IDEA AND TITLE\n━━━━━━━━━━━━━━━━\n';
-  out+='MOVIE TITLE: '+title+'\n\n';
-  out+='STORY CONCEPT:\n';
-  out+='Chinedu is a hardworking young man from a poor Nigerian village. His life changes when he falls in love with Amara, the daughter of a wealthy businessman. Her father refuses to accept their relationship because of Chinedu’s poverty. But love, betrayal and a shocking family secret will change everything.\n\n';
- }
-
- if(chosen.includes('story')){
-  out+='━━━━━━━━━━━━━━━━\n📖 FULL STORY\n━━━━━━━━━━━━━━━━\n';
-
-  out+='Chinedu works hard to support his mother in their village. Although he has little money, he dreams of building a better future. One day, he meets Amara, a kind young woman visiting the village.\n\n';
-
-  out+='They become friends and eventually fall deeply in love. But Amara’s father, Chief Okafor, believes Chinedu is not good enough for his daughter. He demands that she end the relationship and marry Kelechi, a wealthy businessman’s son.\n\n';
-
-  out+='Emeka, Chinedu’s funny best friend, tries to help the couple. Unfortunately, Kelechi uses lies and betrayal to create trouble between them. Amara begins to doubt Chinedu, and their relationship nearly ends.\n\n';
-
-  out+='Then Uncle Patrick reveals a shocking secret about Chief Okafor’s past: Chinedu’s late father once saved the businessman’s life and helped him establish his first business. A hidden letter provides the evidence.\n\n';
-
-  out+='Chief Okafor is forced to confront his past and reconsider his judgment. He apologizes to Chinedu and accepts the relationship. Chinedu and Amara finally receive their blessing and celebrate their love.\n\n';
-
-  out+='ENDING: A happy ending filled with love, forgiveness and hope.\n\n';
- }
-
- if(chosen.includes('characters')){
-  out+='━━━━━━━━━━━━━━━━\n👥 10 CHARACTER PROFILES\n━━━━━━━━━━━━━━━━\n';
-
-  cast.forEach((c,i)=>{
-   out+='CHARACTER '+(i+1)+': '+c+'\n';
-
-   if(isPoorBoy){
-    const details=[
-     'Hardworking, humble and courageous. Dreams of giving his mother a better life.',
-     'Kind, educated and independent. Believes love matters more than money.',
-     'Proud, wealthy and controlling, but hides a painful secret from his past.',
-     'Loving, patient and protective of her son.',
-     'Funny, loyal and always ready with jokes, even during serious situations.',
-     'Jealous, ambitious and dishonest. Wants Amara for himself.',
-     'Supportive and outspoken. Encourages Amara to follow her heart.',
-     'A quiet manager who knows important details about the family.',
-     'Wise and respected. Encourages forgiveness and honesty.',
-     'A relative who knows the truth about Chinedu’s father.'
-    ];
-
-    out+='PERSONALITY: '+details[i]+'\n';
-   }else{
-    out+='PERSONALITY: Unique and important to the story.\n';
-   }
-
-   out+='ROLE: '+(i===0?'Main character':i===1?'Love interest':i===2?'Main antagonist':'Supporting character')+'\n';
-   out+='APPEARANCE: Distinctive Nigerian character appearance.\n';
-   out+='CLOTHING: Clothing appropriate to the character and setting.\n\n';
-  });
- }
-
- if(chosen.includes('script')){
-  out+='━━━━━━━━━━━━━━━━\n🎬 SCRIPT AND DIALOGUE\n━━━━━━━━━━━━━━━━\n';
-
-  if(isPoorBoy){
-   out+='SCENE: CHINEDU MEETS AMARA\n';
-   out+='Amara: "You are different from the people I usually meet."\n';
-   out+='Chinedu: "Maybe because I have nothing to offer except an honest heart."\n\n';
-
-   out+='SCENE: THE FATHER REJECTS HIM\n';
-   out+='Chief Okafor: "You want to marry my daughter? What can you give her?"\n';
-   out+='Chinedu: "I may not have money today, sir, but I have respect, honesty and a dream."\n\n';
-
-   out+='SCENE: THE BEST FRIEND\n';
-   out+='Emeka: "My brother, love is sweet, but have you calculated the price of wedding rice?"\n';
-   out+='Chinedu: "Emeka, this is not the time for your jokes!"\n\n';
-
-   out+='SCENE: BETRAYAL\n';
-   out+='Kelechi: "You think a poor village boy can take my place?"\n';
-   out+='Amara: "I want the truth, Kelechi. Not your lies."\n\n';
-
-   out+='SCENE: THE SECRET\n';
-   out+='Uncle Patrick: "Chief, there is something you must know about Chinedu’s father."\n';
-   out+='Chief Okafor: "What are you talking about?"\n\n';
-
-   out+='SCENE: THE HAPPY ENDING\n';
-   out+='Chief Okafor: "Chinedu, I judged you by your wealth instead of your character. Please forgive me."\n';
-   out+='Chinedu: "I forgive you, sir."\n';
-   out+='Amara: "Now we can finally be together."\n\n';
-  }else{
-   out+='OPENING: '+main+' begins an unexpected journey.\n';
-   out+='CHALLENGE: '+problem+'\n';
-   out+='DIALOGUE: '+main+': "We must not give up."\n';
-   out+='ENDING: The characters discover the importance of '+lesson+'\n\n';
-  }
- }
-
- if(chosen.includes('scenes')){
-  out+='━━━━━━━━━━━━━━━━\n🎬 10 PROFESSIONAL MOVIE SCENES\n━━━━━━━━━━━━━━━━\n';
-
-  const scenes=isPoorBoy?[
-   ['THE VILLAGE DREAM','Chinedu works hard to support his mother.','Chinedu: "One day, Mama, I will make you proud."'],
-   ['THE FIRST MEETING','Chinedu meets Amara during her visit to the village.','Amara: "I never knew this village was so beautiful."'],
-   ['LOVE BEGINS','Chinedu and Amara spend time together and fall in love.','Chinedu: "I cannot promise you riches, but I can promise you honesty."'],
-   ['THE FATHER’S WARNING','Chief Okafor discovers the relationship and confronts Amara.','Chief Okafor: "You must end this relationship!"'],
-   ['THE FUNNY FRIEND','Emeka tries to help Chinedu impress Amara’s family. His plan goes wrong.','Emeka: "My plan was perfect until reality happened!"'],
-   ['THE BETRAYAL','Kelechi spreads lies to separate the couple.','Kelechi: "By tomorrow, they will never trust each other again."'],
-   ['THE HEARTBREAK','Amara questions Chinedu, and the couple separates.','Amara: "Why did you hide the truth from me?"'],
-   ['THE SHOCKING SECRET','Uncle Patrick reveals the connection between Chinedu’s father and Chief Okafor.','Uncle Patrick: "Your father once saved this man’s life."'],
-   ['THE TRUTH REVEALED','The hidden letter exposes the truth and Kelechi’s lies.','Chief Okafor: "I have made a terrible mistake."'],
-   ['THE HAPPY ENDING','Chief Okafor accepts Chinedu, and the families celebrate.','Chinedu: "Love and respect are greater than money."']
-  ]:[
-   ['OPENING','Introduce the main character and setting.','Welcome to our story.'],
-   ['INTRODUCTION','Introduce the important characters.','Let us begin.'],
-   ['FIRST CHALLENGE','Introduce the main problem.','We must find a solution.'],
-   ['DEVELOPMENT','The characters face new difficulties.','We cannot give up.'],
-   ['COMEDY','A funny situation changes everything.','What just happened?'],
-   ['CONFLICT','A disagreement creates tension.','This is not what I expected.'],
-   ['TWIST','Reveal an unexpected discovery.','I cannot believe this.'],
-   ['CLIMAX','The biggest challenge takes place.','This ends today.'],
-   ['RESOLUTION','The characters discover the truth.','Now everything makes sense.'],
-   ['ENDING','Bring the story to a satisfying conclusion.','We finally made it.']
-  ];
-
-  scenes.forEach((scene,i)=>{
-   out+='SCENE '+(i+1)+' — '+scene[0]+'\n';
-   out+='LOCATION: '+setting+'\n';
-   out+='ACTION: '+scene[1]+'\n';
-   out+='DIALOGUE: '+scene[2]+'\n';
-   out+='CAMERA: Cinematic wide shots, medium shots and emotional close-ups.\n';
-   out+='SOUND: Background music and realistic environmental sound.\n\n';
-  });
- }
-
- if(chosen.includes('lyrics')){
-  out+='━━━━━━━━━━━━━━━━\n🎵 ORIGINAL SONG / LYRICS\n━━━━━━━━━━━━━━━━\n';
-  out+='SONG TITLE: '+title+' — Love Beyond Wealth\n\n';
-  out+='VERSE 1:\n';
-  out+='I have no gold, I have no crown,\n';
-  out+='But true love will never let me down.\n';
-  out+='Through every storm, through every test,\n';
-  out+='An honest heart will give its best.\n\n';
-  out+='CHORUS:\n';
-  out+='Love is greater than money,\n';
-  out+='Love is sweeter than gold.\n';
-  out+='When two hearts stand together,\n';
-  out+='Their story will unfold.\n\n';
-  out+='MUSIC STYLE: Emotional Nigerian movie soundtrack.\n\n';
- }
-
- if(chosen.includes('animation')){
-  out+='━━━━━━━━━━━━━━━━\n🎨 ANIMATION / VIDEO PROMPTS\n━━━━━━━━━━━━━━━━\n';
-  out+='Create a cinematic Nigerian movie with realistic human characters, authentic village and city environments, expressive faces and natural Nigerian clothing.\n';
-  out+='Keep all ten character appearances consistent throughout the movie.\n';
-  out+='Use the ten scenes above as separate video-generation prompts.\n';
-  out+='FORMAT: 16:9 widescreen.\n';
-  out+='CAMERA: Professional cinematic movements.\n';
-  out+='LIGHTING: Natural and dramatic lighting.\n';
-  out+='AUDIO: Nigerian-accented dialogue, music and environmental sounds.\n\n';
- }
-
- if(chosen.includes('image')){
-  out+='━━━━━━━━━━━━━━━━\n🖼️ IMAGE GENERATION PROMPTS\n━━━━━━━━━━━━━━━━\n';
-  out+='IMAGE 1: Cinematic poster for '+title+', featuring Chinedu and Amara with a Nigerian village and city background.\n\n';
-  out+='IMAGE 2: Portrait of Chinedu, a humble young Nigerian village man.\n\n';
-  out+='IMAGE 3: Portrait of Amara, a confident young Nigerian woman.\n\n';
-  out+='IMAGE 4: Chief Okafor confronting Chinedu in a dramatic scene.\n\n';
-  out+='IMAGE 5: The ten characters celebrating the happy ending.\n\n';
-  out+='STYLE: Professional Nollywood cinematic photography. Maintain character consistency.\n\n';
- }
-const MEGA_API = "https://mega-creator-ai-api.michaellife456.workers.dev";
-
-const TURNSTILE_SITE_KEY = "0x4AAAAAAHA5WeZdObiBK4_K";
+const TURNSTILE_SITE_KEY =
+"0x4AAAAAAHA5WeZdObiBK4_K";
 
 let megaTurnstileWidget = null;
 
+let mediaRecorder = null;
+let recordedChunks = [];
+let recordedBlob = null;
+
+function showPage(id) {
+
+    document.querySelectorAll("main section").forEach(section => {
+        section.classList.add("hidden");
+    });
+
+    document.getElementById(id).classList.remove("hidden");
+
+    window.scrollTo(0, 0);
+
+    if (id === "allinone") {
+        setTimeout(renderMegaTurnstile, 500);
+    }
+}
+
+function goHome() {
+    showPage("home");
+}
+
 function renderMegaTurnstile() {
-    const container = document.getElementById("turnstile-container");
+
+    const container =
+    document.getElementById("turnstile-container");
 
     if (!container || megaTurnstileWidget !== null) return;
 
@@ -584,26 +499,32 @@ function renderMegaTurnstile() {
     }
 
     megaTurnstileWidget = turnstile.render(container, {
-        sitekey: TURNSTILE_SITE_KEY,
-        callback: function(token) {
-            console.log("Security verification completed.");
-        },
-        "expired-callback": function() {
-            console.log("Security verification expired.");
-        }
+        sitekey: TURNSTILE_SITE_KEY
     });
+}
+
+function getChosenSections() {
+
+    return Array.from(
+        document.querySelectorAll(
+            "#allinone input[type=checkbox]:checked"
+        )
+    ).map(item => item.value);
+
 }
 
 async function generateEverything() {
 
-    const topic = cleanTopic(
-        document.getElementById("allTopic").value
-    );
+    const topic =
+    document.getElementById("allTopic").value.trim();
 
     const chosen = getChosenSections();
 
+    const output =
+    document.getElementById("allOutput");
+
     if (!topic) {
-        return alert("Please describe what you want to create.");
+        return alert("Please describe your project.");
     }
 
     if (chosen.length === 0) {
@@ -613,19 +534,18 @@ async function generateEverything() {
     renderMegaTurnstile();
 
     if (megaTurnstileWidget === null) {
-        return alert("Security verification is loading. Please wait and try again.");
+        return alert("Security verification is loading. Try again shortly.");
     }
 
-    const token = turnstile.getResponse(megaTurnstileWidget);
+    const token =
+    turnstile.getResponse(megaTurnstileWidget);
 
     if (!token) {
-        return alert("Please complete the security verification first.");
+        return alert("Please complete the security verification.");
     }
 
-    const output = document.getElementById("allOutput");
-
     output.classList.remove("hidden");
-    output.textContent = "Connecting to MEGA CREATOR AI... Please wait.";
+    output.textContent = "Connecting to MEGA CREATOR AI...";
 
     try {
 
@@ -638,7 +558,10 @@ async function generateEverything() {
                 },
                 body: JSON.stringify({
                     type: "all_in_one",
-                    topic: topic + "\n\nRequired outputs: " + chosen.join(", "),
+                    topic:
+                    topic +
+                    "\n\nRequired outputs: " +
+                    chosen.join(", "),
                     turnstileToken: token
                 })
             }
@@ -647,185 +570,453 @@ async function generateEverything() {
         const result = await response.json();
 
         if (result.disabled) {
+
             output.textContent =
-                "MEGA CREATOR AI is successfully connected to its security service!\n\n" +
-                "AI generation is currently switched OFF to protect your budget.\n\n" +
-                "No paid AI generation request was made.\n\n" +
-                "Your creative studio is being prepared.";
+            "MEGA CREATOR AI CONNECTION CHECK\n\n" +
+            "Your security verification was accepted.\n\n" +
+            "AI generation is currently switched OFF to protect your budget.\n\n" +
+            "No paid AI generation request was made.\n\n" +
+            "Your creative studio is being prepared.";
+
         } else if (!response.ok) {
+
             output.textContent =
-                "Connection message: " +
-                (result.error || "Something went wrong. Please try again.");
+            result.error || "Something went wrong.";
+
         } else {
-            display("allOutput", result.content || "No content was returned.");
+
+            output.textContent = result.content || "No content returned.";
+
         }
 
     } catch (error) {
 
         output.textContent =
-            "Unable to connect to the MEGA CREATOR AI server.\n\n" +
-            "Please check your internet connection and try again.";
+        "Unable to connect. Please check your internet connection.";
 
     } finally {
 
-        if (typeof turnstile !== "undefined" &&
-            megaTurnstileWidget !== null) {
+        if (typeof turnstile !== "undefined") {
             turnstile.reset(megaTurnstileWidget);
         }
 
     }
 }
 
-function makeTagString(s){
- return '#'+s.toLowerCase()
- .replace(/[^a-z0-9 ]/g,'')
- .trim()
- .split(/\s+/)
- .filter(Boolean)
- .join(' #');
+function displayOutput(id, text) {
+
+    const element = document.getElementById(id);
+
+    element.classList.remove("hidden");
+    element.textContent = text;
+
 }
 
-function makeCaption(){
- const t=cleanTopic(document.getElementById('captionTopic').value);
- if(!t)return alert('Enter a topic first!');
- display('captionOut',
- '✨ '+t+'\n\nEvery great journey starts with an idea and the courage to take the first step. Keep learning, keep growing and keep sharing your story.\n\nWhat do you think? Share your thoughts below!\n\n'+makeTagString(t)+' #Inspiration #Growth'
- );
+function createMovie() {
+
+    const topic =
+    document.getElementById("movieTopic").value.trim();
+
+    const genre =
+    document.getElementById("movieGenre").value;
+
+    const format =
+    document.getElementById("movieFormat").value;
+
+    if (!topic) return alert("Enter your movie idea.");
+
+    displayOutput("movieOutput",
+`MEGA CREATOR AI — MOVIE DEVELOPMENT
+
+TITLE / IDEA:
+${topic}
+
+GENRE:
+${genre}
+
+FORMAT:
+${format}
+
+DEVELOPMENT PLAN:
+
+1. Opening scene and introduction.
+2. Main character introduction.
+3. Character relationships.
+4. Main conflict.
+5. Rising action.
+6. Unexpected twist.
+7. Major confrontation.
+8. Climax.
+9. Resolution.
+10. Final scene.
+
+CHARACTER DEVELOPMENT:
+Create distinct personalities, motivations, strengths and weaknesses.
+
+SCRIPT DEVELOPMENT:
+Write natural dialogue and describe character actions.
+
+NOTE:
+This is a starter outline, not a complete AI-generated movie script.`);
 }
 
-const quotes={
- success:['Success begins when you refuse to give up.','Your future depends on what you do today.','Dream big. Work hard. Stay consistent.'],
- business:['Build something valuable and the money will follow.','Small beginnings can create big businesses.','Do not just chase money. Build solutions.'],
- discipline:['Discipline takes you where motivation cannot.','Consistency beats temporary excitement.','Do it even when you do not feel like it.'],
- mindset:['Your mindset is your biggest asset.','Change your thinking and change your direction.','Believe in your growth, even on difficult days.'],
- life:['Every day is another chance to become better.','Your journey is yours. Keep moving forward.','Be patient with yourself. Growth takes time.']
-};
+function createStory() {
 
-function makeQuote(){
- const t=cleanTopic(document.getElementById('quoteType').value).toLowerCase();
- if(!t)return alert('Enter a topic first.');
- const a=quotes[t];
- display('quoteOut',
- '✨ TOPIC: '+t+'\n\n'+
- (a?a[Math.floor(Math.random()*a.length)]:
- 'Keep learning, stay consistent and take one meaningful step towards '+t+' every day.')
- );
+    const topic =
+    document.getElementById("storyTopic").value.trim();
+
+    const type =
+    document.getElementById("storyType").value;
+
+    if (!topic) return alert("Describe your story.");
+
+    displayOutput("storyOutput",
+`STORY DEVELOPMENT
+
+TOPIC:
+${topic}
+
+GENRE:
+${type}
+
+STORY STRUCTURE:
+
+BEGINNING:
+Introduce the main character, setting and situation.
+
+DEVELOPMENT:
+Introduce the main challenge and important relationships.
+
+CONFLICT:
+Show the obstacles that make the character's goal difficult.
+
+CLIMAX:
+Present the most important confrontation or discovery.
+
+ENDING:
+Resolve the main conflict and provide a meaningful conclusion.
+
+Use this outline to develop a complete original story.`);
 }
 
-function makeScript(){
- const t=cleanTopic(document.getElementById('scriptTopic').value);
- const pl=document.getElementById('platform').value;
- if(!t)return alert('Enter your video topic.');
- display('scriptOut',
- '🎬 VIDEO SCRIPT\nPLATFORM: '+pl+'\nTITLE: '+t+
- '\n\nHOOK: “Stop scrolling — here is something worth knowing about '+t+'.”'+
- '\n\nSCENE 1 — OPEN: Introduce the topic with a strong visual.'+
- '\nSCENE 2 — CONTEXT: Explain why it matters.'+
- '\nSCENE 3 — MAIN POINT: Show the most useful or entertaining part.'+
- '\nSCENE 4 — PAYOFF: Give an example, reveal or conclusion.'+
- '\n\nENDING: “What do you think? Follow for more.”'
- );
+function createChildren() {
+
+    const type =
+    document.getElementById("childType").value;
+
+    const topic =
+    document.getElementById("childTopic").value.trim();
+
+    if (!topic) return alert("Enter a children's content topic.");
+
+    displayOutput("childOutput",
+`CHILDREN'S CONTENT DEVELOPMENT
+
+CONTENT TYPE:
+${type}
+
+TOPIC:
+${topic}
+
+CREATIVE PLAN:
+
+1. Start with a cheerful introduction.
+2. Introduce friendly characters.
+3. Use simple, age-appropriate language.
+4. Include repetition and memorable phrases.
+5. Add a fun learning moment.
+6. Include a positive message.
+7. Finish with a cheerful ending.
+
+For nursery rhymes, use short verses, a repeated chorus and simple rhythm.
+
+For cartoons, divide the story into scenes with clear visual actions.
+
+NOTE:
+This is a starter plan, not a finished AI-generated song or animation.`);
 }
 
-function makeHashtags(){
- const t=cleanTopic(document.getElementById('hashTopic').value);
- if(!t)return alert('Enter a topic.');
- display('hashOut',
- makeTagString(t)+' #ContentCreator #CreativeIdeas #Inspiration #Trending #SocialMedia #DigitalCreator #Explore #Motivation'
- );
+function createSocial() {
+
+    const type =
+    document.getElementById("socialType").value;
+
+    const topic =
+    document.getElementById("socialTopic").value.trim();
+
+    if (!topic) return alert("Enter your content topic.");
+
+    displayOutput("socialOutput",
+`SOCIAL MEDIA CONTENT PLAN
+
+FORMAT:
+${type}
+
+TOPIC:
+${topic}
+
+SUGGESTED STRUCTURE:
+
+HOOK:
+Start with an interesting opening that catches attention.
+
+MAIN MESSAGE:
+Explain the central idea clearly.
+
+ENGAGEMENT:
+Give the audience a reason to comment, share or participate.
+
+CALL TO ACTION:
+Invite people to follow, subscribe or learn more.
+
+Remember to adapt your final post to the platform and your audience.`);
 }
 
-function makePost(){
- const t=cleanTopic(document.getElementById('postTopic').value);
- if(!t)return alert('Enter a topic.');
- display('postOut',
- '✨ LET’S TALK ABOUT '+t.toUpperCase()+'!\n\nEvery day is an opportunity to learn, improve and grow. Start where you are, use what you have and take the next step.\n\nWhat are your thoughts? Share below!\n\n'+makeTagString(t)+' #Inspiration #Growth'
- );
+function createImagePrompt() {
+
+    const topic =
+    document.getElementById("imageTopic").value.trim();
+
+    if (!topic) return alert("Describe your image.");
+
+    displayOutput("imageOutput",
+`IMAGE GENERATION PROMPT
+
+${topic}
+
+VISUAL STYLE:
+Professional, detailed digital artwork.
+
+LIGHTING:
+Natural cinematic lighting.
+
+COMPOSITION:
+Clear subject, balanced framing and detailed background.
+
+QUALITY:
+High detail, sharp focus and professional presentation.
+
+Keep the subject consistent with the original description.`);
 }
 
-function makeStory(){
- const t=cleanTopic(document.getElementById('storyTopic').value);
- if(!t)return alert('Enter a story topic.');
- display('storyOut',
- '📖 '+t+'\n\nOnce upon a time, a curious little hero set out on an adventure. Along the way, the hero met a new friend and discovered an unexpected problem. At first, the challenge seemed difficult. But the friends listened, shared ideas and helped one another. Together, they found a kind and clever solution. They returned home proud of what they had learned.\n\nTHE END 🌟\nMORAL: Be kind, brave and helpful.'
- );
+function createVideoPrompt() {
+
+    const topic =
+    document.getElementById("videoTopic").value.trim();
+
+    const style =
+    document.getElementById("videoStyle").value;
+
+    if (!topic) return alert("Describe your video.");
+
+    displayOutput("videoOutput",
+`VIDEO GENERATION PROMPT
+
+SUBJECT:
+${topic}
+
+STYLE:
+${style}
+
+CAMERA:
+Smooth cinematic camera movements.
+
+LIGHTING:
+Professional lighting appropriate to the scene.
+
+MOTION:
+Natural and consistent character movement.
+
+AUDIO:
+Suitable background music and environmental sounds.
+
+FORMAT:
+16:9 widescreen.
+
+Maintain visual consistency throughout the video.`);
 }
 
-function makeNursery(){
- const t=cleanTopic(document.getElementById('nurseryTopic').value);
- if(!t)return alert('Enter a rhyme topic.');
+function copyOutput(id) {
 
- const p=getProject(t);
+    const element = document.getElementById(id);
 
- let r=p.counting&&p.farm?
- 'One little cow says moo, moo, moo!\nTwo fluffy sheep say hello to you!\nThree little ducks go quack, quack, quack!\nFour little horses trot down the track!\nFive little pigs go oink, oink, oink!\nSix yellow chicks say cheep, cheep, cheep!\nSeven little goats jump up and down!\nEight little hens walk around the town!\nNine little calves come out to play!\nTen happy friends shout hooray!'
- :
- 'Come along and sing with me,\nThere is so much fun to see!\nClap your hands and tap your feet,\nLearning together is a treat!\nSmile and laugh throughout the day,\nLet us sing and dance and play!';
+    if (!element || !element.textContent.trim()) {
+        return alert("There is no content to copy yet.");
+    }
 
- display('nurseryOut',
- '🎵 '+t+'\n\n'+r+'\n\nMELODY: Happy, playful children’s music.\nAGE: Suitable for young children; adjust to the requested age.'
- );
+    navigator.clipboard.writeText(element.textContent)
+    .then(() => alert("Copied successfully!"))
+    .catch(() => alert("Copy failed. Please select and copy the text manually."));
+
 }
 
-function makeAnimation(){
- const t=cleanTopic(document.getElementById('animationTopic').value);
- const s=document.getElementById('animationStyle').value;
- if(!t)return alert('Describe your animation first.');
+// VOICE RECORDER
 
- display('animationOut',
- '🎨 ANIMATION PROMPTS\nTOPIC: '+t+'\nSTYLE: '+s+
- '\n\n1. OPENING: Establish the location, time, mood and visual style.'+
- '\n2. INTRODUCTION: Reveal the main subject and its appearance.'+
- '\n3. ACTION: Show the central action clearly with expressive movement.'+
- '\n4. HIGH POINT: Show the most exciting or emotional moment.'+
- '\n5. ENDING: Resolve the action with a memorable final shot.'+
- '\n\nKeep subject appearance, clothing, colours, proportions and environment consistent across shots.'
- );
+async function startRecording() {
+
+    try {
+
+        if (!navigator.mediaDevices ||
+            !navigator.mediaDevices.getUserMedia) {
+            return alert("Your browser does not support microphone recording.");
+        }
+
+        const stream =
+        await navigator.mediaDevices.getUserMedia({
+            audio: true
+        });
+
+        if (mediaRecorder &&
+            mediaRecorder.state === "paused") {
+            mediaRecorder.resume();
+            document.getElementById("recordStatus").textContent =
+            "Recording resumed.";
+            return;
+        }
+
+        if (mediaRecorder &&
+            mediaRecorder.state === "recording") {
+            return alert("Recording is already running.");
+        }
+
+        recordedChunks = [];
+
+        mediaRecorder = new MediaRecorder(stream);
+
+        mediaRecorder.ondataavailable = event => {
+            if (event.data.size > 0) {
+                recordedChunks.push(event.data);
+            }
+        };
+
+        mediaRecorder.onstop = () => {
+
+            recordedBlob = new Blob(recordedChunks, {
+                type: mediaRecorder.mimeType || "audio/webm"
+            });
+
+            const audioURL =
+            URL.createObjectURL(recordedBlob);
+
+            document.getElementById("audioPlayback").src =
+            audioURL;
+
+            stream.getTracks().forEach(track => track.stop());
+
+            document.getElementById("recordStatus").textContent =
+            "Recording completed. You can play or download it.";
+
+        };
+
+        mediaRecorder.start();
+
+        document.getElementById("recordStatus").textContent =
+        "Recording in progress...";
+
+    } catch (error) {
+
+        alert("Microphone permission was denied or recording is unavailable.");
+
+    }
 }
 
-function makeImage(){
- const t=cleanTopic(document.getElementById('imagePrompt').value);
- const s=document.getElementById('imageStyle').value;
- if(!t)return alert('Describe your image first.');
+function pauseRecording() {
 
- display('imageOut',
- '🖼️ IMAGE PROMPT\nCreate an image showing: '+t+
- '\n\nSTYLE: '+s+
- '\nCOMPOSITION: Clear focal subject, balanced framing and readable background.'+
- '\nLIGHTING: Purposeful lighting that suits the mood.'+
- '\nDETAIL: High-quality textures, thoughtful colour palette and professional finish. Avoid unwanted text, watermarks and distorted details.'
- );
-}
-function makeVideo(){
- const t=cleanTopic(document.getElementById('videoTopic').value);
- const s=document.getElementById('videoStyle').value;
- const f=document.getElementById('videoFormat').value;
+    if (!mediaRecorder) {
+        return alert("Start recording first.");
+    }
 
- if(!t)return alert('Describe your video first.');
+    if (mediaRecorder.state === "recording") {
 
- display('videoOut',
- '🎬 PROFESSIONAL VIDEO PRODUCTION PLAN\n\n'+
- 'VIDEO SUBJECT:\n'+t+'\n\n'+
- 'VISUAL STYLE:\n'+s+'\n\n'+
- 'VIDEO FORMAT:\n'+f+'\n\n'+
- 'SCENE 1 — OPENING:\nEstablish the location and atmosphere.\n\n'+
- 'SCENE 2 — INTRODUCTION:\nIntroduce the main characters or subjects.\n\n'+
- 'SCENE 3 — MAIN ACTION:\nShow the main activity with natural movements.\n\n'+
- 'SCENE 4 — KEY MOMENT:\nShow the most exciting or emotional moment.\n\n'+
- 'SCENE 5 — FINAL SCENE:\nCreate a memorable conclusion.\n\n'+
- 'CAMERA: Wide shots, medium shots and close-ups.\n'+
- 'LIGHTING: Professional lighting suitable for the mood.\n'+
- 'AUDIO: Suitable music, dialogue and sound effects.\n'+
- 'CONTINUITY: Keep characters and locations consistent.'
- );
+        mediaRecorder.pause();
+
+        document.getElementById("recordStatus").textContent =
+        "Recording paused.";
+
+    } else if (mediaRecorder.state === "paused") {
+
+        mediaRecorder.resume();
+
+        document.getElementById("recordStatus").textContent =
+        "Recording resumed.";
+
+    }
+
 }
 
-if('serviceWorker' in navigator){
- window.addEventListener('load',()=>{
-  navigator.serviceWorker.register('./sw.js')
-   .catch(e=>console.log('Service worker error:',e));
- });
+function stopRecording() {
+
+    if (mediaRecorder &&
+        mediaRecorder.state !== "inactive") {
+
+        mediaRecorder.stop();
+
+    } else {
+
+        alert("There is no active recording.");
+
+    }
+
 }
+
+function downloadRecording() {
+
+    if (!recordedBlob) {
+        return alert("Record something first.");
+    }
+
+    const url = URL.createObjectURL(recordedBlob);
+
+    const link = document.createElement("a");
+
+    link.href = url;
+    link.download = "mega-creator-recording.webm";
+
+    link.click();
+
+    URL.revokeObjectURL(url);
+
+}
+
+// VOICE TO TEXT
+
+function startSpeechRecognition() {
+
+    const Recognition =
+    window.SpeechRecognition ||
+    window.webkitSpeechRecognition;
+
+    if (!Recognition) {
+        return alert("Voice-to-text is not supported by this browser.");
+    }
+
+    const recognition = new Recognition();
+
+    recognition.lang = "en-US";
+    recognition.continuous = true;
+    recognition.interimResults = true;
+
+    recognition.onresult = event => {
+
+        let text = "";
+
+        for (let i = 0; i < event.results.length; i++) {
+            text += event.results[i][0].transcript + " ";
+        }
+
+        document.getElementById("speechText").value = text;
+
+    };
+
+    recognition.onerror = () => {
+        alert("Voice recognition stopped. Check microphone permission.");
+    };
+
+    recognition.start();
+
+}
+
 </script>
+
 </body>
 </html>
