@@ -567,21 +567,113 @@ function getProject(topic){
   out+='IMAGE 5: The ten characters celebrating the happy ending.\n\n';
   out+='STYLE: Professional Nollywood cinematic photography. Maintain character consistency.\n\n';
  }
+const MEGA_API = "https://mega-creator-ai-api.michaellife456.workers.dev";
 
- if(chosen.includes('caption')){
-  out+='━━━━━━━━━━━━━━━━\n✍️ MOVIE CAPTION\n━━━━━━━━━━━━━━━━\n';
-  out+=title+' — A story of love, betrayal and destiny. Can true love survive when money and family stand in its way? Discover the shocking secret that changes everything!\n\n';
- }
+const TURNSTILE_SITE_KEY = "0x4AAAAAAHA5WeZdObiBK4_K";
 
- if(chosen.includes('hashtags')){
-  out+='━━━━━━━━━━━━━━━━\n# HASHTAGS\n━━━━━━━━━━━━━━━━\n';
-  out+='#ThePo orBoysDestiny #Nollywood #NigerianMovies #AfricanStories #LoveAndBetrayal #MovieDrama #MegaCreatorAI\n\n';
- }
+let megaTurnstileWidget = null;
 
- out+='━━━━━━━━━━━━━━━━\nCREATED WITH MEGA CREATOR AI\nCREATE. INSPIRE. GROW.\n\n';
- out+='NOTE: This version generates text and creative prompts using built-in templates. It does not yet create actual movie, image or audio files.\n';
+function renderMegaTurnstile() {
+    const container = document.getElementById("turnstile-container");
 
- display('allOutput',out);
+    if (!container || megaTurnstileWidget !== null) return;
+
+    if (typeof turnstile === "undefined") {
+        setTimeout(renderMegaTurnstile, 500);
+        return;
+    }
+
+    megaTurnstileWidget = turnstile.render(container, {
+        sitekey: TURNSTILE_SITE_KEY,
+        callback: function(token) {
+            console.log("Security verification completed.");
+        },
+        "expired-callback": function() {
+            console.log("Security verification expired.");
+        }
+    });
+}
+
+async function generateEverything() {
+
+    const topic = cleanTopic(
+        document.getElementById("allTopic").value
+    );
+
+    const chosen = getChosenSections();
+
+    if (!topic) {
+        return alert("Please describe what you want to create.");
+    }
+
+    if (chosen.length === 0) {
+        return alert("Please select at least one output.");
+    }
+
+    renderMegaTurnstile();
+
+    if (megaTurnstileWidget === null) {
+        return alert("Security verification is loading. Please wait and try again.");
+    }
+
+    const token = turnstile.getResponse(megaTurnstileWidget);
+
+    if (!token) {
+        return alert("Please complete the security verification first.");
+    }
+
+    const output = document.getElementById("allOutput");
+
+    output.classList.remove("hidden");
+    output.textContent = "Connecting to MEGA CREATOR AI... Please wait.";
+
+    try {
+
+        const response = await fetch(
+            MEGA_API + "/api/generate",
+            {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    type: "all_in_one",
+                    topic: topic + "\n\nRequired outputs: " + chosen.join(", "),
+                    turnstileToken: token
+                })
+            }
+        );
+
+        const result = await response.json();
+
+        if (result.disabled) {
+            output.textContent =
+                "MEGA CREATOR AI is successfully connected to its security service!\n\n" +
+                "AI generation is currently switched OFF to protect your budget.\n\n" +
+                "No paid AI generation request was made.\n\n" +
+                "Your creative studio is being prepared.";
+        } else if (!response.ok) {
+            output.textContent =
+                "Connection message: " +
+                (result.error || "Something went wrong. Please try again.");
+        } else {
+            display("allOutput", result.content || "No content was returned.");
+        }
+
+    } catch (error) {
+
+        output.textContent =
+            "Unable to connect to the MEGA CREATOR AI server.\n\n" +
+            "Please check your internet connection and try again.";
+
+    } finally {
+
+        if (typeof turnstile !== "undefined" &&
+            megaTurnstileWidget !== null) {
+            turnstile.reset(megaTurnstileWidget);
+        }
+
+    }
 }
 
 function makeTagString(s){
