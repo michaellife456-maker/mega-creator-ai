@@ -4,751 +4,892 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#080808">
-<meta name="description" content="MEGA CREATOR AI - Create captions, quotes, videos, nursery rhymes and children's stories.">
+<meta name="description" content="MEGA CREATOR AI - Your creative studio for social media, stories, nursery rhymes and video ideas.">
+
 <link rel="manifest" href="manifest.json">
+
 <title>MEGA CREATOR AI</title>
 
-
 <style>
-* { box-sizing:border-box; }
+* {
+  box-sizing: border-box;
+}
 
 body {
-  margin:0;
-  background:#080808;
-  color:white;
-  font-family:Arial,sans-serif;
+  margin: 0;
+  background: #080808;
+  color: white;
+  font-family: Arial, sans-serif;
 }
 
 header {
-  background:#111;
-  padding:22px 16px;
-  border-bottom:1px solid #b89538;
+  background: #111;
+  padding: 22px 16px;
+  border-bottom: 2px solid #d5aa43;
+  text-align: center;
 }
 
 .logo {
-  color:#e6bd55;
-  font-size:25px;
-  font-weight:bold;
+  color: #e6bd55;
+  font-size: 27px;
+  font-weight: bold;
 }
 
-header p { color:#aaa; }
+header p {
+  color: #aaa;
+}
 
 .container {
-  padding:18px;
-  max-width:700px;
-  margin:auto;
+  max-width: 750px;
+  margin: auto;
+  padding: 18px;
 }
 
-h2 { color:#e6bd55; }
+h2 {
+  color: #e6bd55;
+}
 
 .card {
-  background:#171717;
-  border:1px solid #393022;
-  padding:17px;
-  border-radius:13px;
-  margin-bottom:15px;
+  background: #171717;
+  border: 1px solid #393022;
+  padding: 17px;
+  border-radius: 13px;
+  margin-bottom: 15px;
 }
 
-.card h3 { color:#e6bd55; }
-
-button {
-  background:#d5aa43;
-  color:#111;
-  border:none;
-  padding:13px;
-  border-radius:8px;
-  font-weight:bold;
-  cursor:pointer;
+.card h3 {
+  color: #e6bd55;
 }
 
 .menu {
-  display:grid;
-  grid-template-columns:repeat(2,1fr);
-  gap:10px;
-  margin-bottom:20px;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin: 20px 0;
 }
 
-.menu button { width:100%; }
-
-input, textarea, select {
-  width:100%;
-  padding:13px;
-  margin:9px 0;
-  border-radius:8px;
-  border:1px solid #555;
-  background:#222;
-  color:white;
-  font-size:15px;
+button {
+  background: #d5aa43;
+  color: #111;
+  border: none;
+  padding: 13px;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+  font-size: 14px;
 }
 
-textarea { min-height:100px; }
+.menu button {
+  width: 100%;
+  min-height: 48px;
+}
+
+button:hover {
+  opacity: .85;
+}
+
+input,
+textarea,
+select {
+  width: 100%;
+  padding: 13px;
+  margin: 9px 0;
+  border-radius: 8px;
+  border: 1px solid #555;
+  background: #222;
+  color: white;
+  font-size: 15px;
+}
+
+textarea {
+  min-height: 110px;
+  resize: vertical;
+}
 
 .output {
-  background:#222;
-  padding:15px;
-  border-radius:8px;
-  margin-top:15px;
-  white-space:pre-wrap;
-  overflow-wrap:anywhere;
-  line-height:1.6;
+  background: #222;
+  padding: 15px;
+  border-radius: 8px;
+  margin-top: 15px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  line-height: 1.7;
 }
 
-.hidden { display:none; }
+.hidden {
+  display: none;
+}
+
+.back {
+  margin-top: 20px;
+  width: 100%;
+}
 
 footer {
-  text-align:center;
-  padding:25px;
-  color:#888;
+  text-align: center;
+  padding: 25px;
+  color: #888;
+  border-top: 1px solid #333;
+  margin-top: 30px;
 }
 
-button:hover { opacity:.85; }
+.small {
+  color: #aaa;
+  font-size: 13px;
+}
+
+@media(max-width: 380px) {
+  .menu {
+    grid-template-columns: 1fr;
+  }
+
+  .logo {
+    font-size: 23px;
+  }
+}
 </style>
 </head>
 
 <body>
 
 <header>
-<div class="logo">✦ MEGA CREATOR AI</div>
-<p>Your creativity. Your ideas. Your world.</p>
+  <div class="logo">✦ MEGA CREATOR AI</div>
+  <p>Your creativity. Your ideas. Your world.</p>
 </header>
 
 <div class="container">
 
+<!-- HOME -->
+
 <section id="home">
+
 <h2>Welcome, Creator! 👋</h2>
-<p>Create amazing content for your social media.</p>
+
+<p>Create amazing content and bring your ideas to life.</p>
 
 <div class="menu">
+
 <button onclick="show('caption')">✍️ Captions</button>
+
 <button onclick="show('quotes')">🔥 Quotes</button>
+
 <button onclick="show('scripts')">🎬 Video Scripts</button>
+
 <button onclick="show('hashtags')"># Hashtags</button>
+
 <button onclick="show('posts')">📱 Social Posts</button>
+
+<button onclick="show('story')">📖 Children's Stories</button>
+
 <button onclick="show('nursery')">🎵 Nursery Rhymes</button>
+
+<button onclick="show('animation')">🎨 Animation Prompts</button>
+
 <button onclick="show('images')">🖼️ Image Creator</button>
+
 <button onclick="show('video')">🎥 Video Creator</button>
-<button onclick="show('story')">📖 Children's Story Creator</button>
+
 </div>
 
 <div class="card">
 <h3>✨ Create Something Amazing</h3>
-<p>Choose a tool above and start creating.</p>
+<p>Choose any creative tool above and start creating.</p>
 </div>
+
 </section>
+
+
+<!-- CAPTION GENERATOR -->
 
 <section id="caption" class="hidden">
-<h2>Caption Generator</h2>
+
+<h2>✍️ Caption Generator</h2>
+
 <textarea id="captionTopic" placeholder="What is your post about?"></textarea>
+
 <button onclick="makeCaption()">Generate Caption</button>
+
 <div id="captionOut" class="output hidden"></div>
+
 </section>
 
+
+<!-- QUOTES -->
+
 <section id="quotes" class="hidden">
-<h2>Motivational Quotes</h2>
+
+<h2>🔥 Motivational Quotes</h2>
+
 <select id="quoteType">
 <option value="success">Success</option>
 <option value="business">Business</option>
 <option value="discipline">Discipline</option>
 <option value="mindset">Mindset</option>
+<option value="life">Life</option>
 </select>
+
 <button onclick="makeQuote()">Generate Quote</button>
+
 <div id="quoteOut" class="output hidden"></div>
+
 </section>
 
+
+<!-- VIDEO SCRIPTS -->
+
 <section id="scripts" class="hidden">
-<h2>Video Script Creator</h2>
+
+<h2>🎬 Video Script Creator</h2>
+
 <input id="scriptTopic" placeholder="Enter your video topic">
+
 <select id="platform">
 <option>TikTok</option>
 <option>YouTube Shorts</option>
 <option>Instagram Reels</option>
+<option>Facebook</option>
 </select>
+
 <button onclick="makeScript()">Create Script</button>
+
 <div id="scriptOut" class="output hidden"></div>
+
 </section>
+
+
+<!-- HASHTAGS -->
 
 <section id="hashtags" class="hidden">
-<h2>Hashtag Generator</h2>
+
+<h2># Hashtag Generator</h2>
+
 <input id="hashTopic" placeholder="Enter your topic">
+
 <button onclick="makeHashtags()">Generate Hashtags</button>
+
 <div id="hashOut" class="output hidden"></div>
+
 </section>
+
+
+<!-- SOCIAL POSTS -->
 
 <section id="posts" class="hidden">
-<h2>Social Media Post Creator</h2>
+
+<h2>📱 Social Media Post Creator</h2>
+
 <input id="postTopic" placeholder="What do you want to post about?">
+
 <button onclick="makePost()">Create Post</button>
+
 <div id="postOut" class="output hidden"></div>
+
 </section>
 
- <section id="story" class="hidden">
-<h2>Children's Story Creator 📖</h2>
+
+<!-- CHILDREN STORIES -->
+
+<section id="story" class="hidden">
+
+<h2>📖 Children's Story Creator</h2>
+
 <input id="storyTopic" placeholder="Example: The Brave Little Rabbit">
+
 <button onclick="makeStory()">Create Story</button>
+
 <div id="storyOut" class="output hidden"></div>
-</section
 
-  
+</section>
+
+
+<!-- NURSERY RHYMES -->
+
 <section id="nursery" class="hidden">
-<h2>Nursery Rhyme Creator 🎵</h2>
-<input id="nurseryTopic" placeholder="Example: Counting 1 to 10">
+
+<h2>🎵 Nursery Rhyme Creator</h2>
+
+<input id="nurseryTopic" placeholder="Example: Counting 1 to 10 on the Farm">
+
 <button onclick="makeNursery()">Create Rhyme</button>
+
 <div id="nurseryOut" class="output hidden"></div>
-<button onclick="makeAnimation()">🎬 Create Animation Prompts</button>
+
+</section>
+
+
+<!-- ANIMATION PROMPTS -->
+
+<section id="animation" class="hidden">
+
+<h2>🎨 Animation Prompt Creator</h2>
+
+<textarea id="animationTopic" placeholder="Describe the cartoon or animation you want to create"></textarea>
+
+<select id="animationStyle">
+<option>3D Cartoon Animation</option>
+<option>2D Cartoon Animation</option>
+<option>Children's Animation</option>
+<option>Fantasy Animation</option>
+<option>Educational Animation</option>
+</select>
+
+<button onclick="makeAnimation()">Create Animation Prompts</button>
+
 <div id="animationOut" class="output hidden"></div>
+
 </section>
 
 
-
-  <section id="images" class="hidden">
-  <h2>AI Image Creator 🖼️</h2>
-  <textarea id="imagePrompt" placeholder="Describe the image you want to create"></textarea>
-  <button onclick="makeImage()">Generate Image 🎨</button>
-  <div id="imageOut" class="output hidden"></div>
-</section>
-
-<section id="video" class="hidden">
-  <h2>AI Video Creator 🎥</h2>
-  <textarea id="videoTopic" placeholder="Describe the video you want to create"></textarea>
-
-  <select id="videoStyle">
-    <option value="3D cartoon animation">3D Cartoon Animation</option>
-    <option value="Realistic cinematic">Realistic Cinematic</option>
-    <option value="Children's animation">Children's Animation</option>
-    <option value="Comedy">Comedy</option>
-    <option value="Music video">Music Video</option>
-  </select>
-
-  <button onclick="makeVideo()">Create Video Prompts 🎬</button>
-  <div id="videoOut" class="output hidden"></div>
-</section>
-
-  <textarea id="videoTopic"
-    placeholder="Describe the video you want to create">
-  </textarea>
-
-  <select id="videoStyle">
-    <option value="3D cartoon animation">3D Cartoon Animation</option>
-    <option value="Realistic cinematic">Realistic Cinematic</option>
-    <option value="Children's animation">Children's Animation</option>
-    <option value="Comedy">Comedy</option>
-    <option value="Music video">Music Video</option>
-  </select>
-
-  <button onclick="makeVideo()">Create Video Prompts 🎬</button>
-
-  <div id="videoOut" class="output hidden"></div>
-</section>
-
-  <select id="videoStyle">
-    <option value="3D cartoon animation">3D Cartoon Animation</option>
-    <option value="Realistic cinematic">Realistic Cinematic</option>
-    <option value="Children's animation">Children's Animation</option>
-    <option value="Comedy">Comedy</option>
-    <option value="Music video">Music Video</option>
-  </select>
-
-  <button onclick="makeVideo()">Create Video Prompts 🎬</button>
-  <div id="videoOut" class="output hidden"></div>
-</section>
-  
-
-
-
-  <textarea id="videoTopic" placeholder="Describe the video you want to create"></textarea>
-
-  <select id="videoStyle">
-    <option value="3D cartoon animation">3D Cartoon Animation</option>
-    <option value="Realistic cinematic">Realistic Cinematic</option>
-    <option value="Children's animation">Children's Animation</option>
-    <option value="Comedy">Comedy</option>
-    <option value="Music video">Music Video</option>
-  </select>
-
-  <button onclick="makeVideo()">Create Video Prompts 🎬</button>
-  <div id="videoOut" class="output hidden"></div>
-</section>
-
-  <section id="video" class="hidden">
-  <h2>AI Video Creator 🎥</h2>  <textarea id="videoTopic" placeholder="Describe the video you want to create"></textarea>  <select id="videoStyle">
-    <option value="3D cartoon animation">3D Cartoon Animation</option>
-    <option value="Realistic cinematic">Realistic Cinematic</option>
-    <option value="Children's animation">Children's Animation</option>
-    <option value="Comedy">Comedy</option>
-    <option value="Music video">Music Video</option>
-  </select><button onclick="makeVideo()">Create Video Prompts 🎬</button>
-
-  <div id="videoOut" class="output hidden"></div>
-  </section>
+<!-- IMAGE CREATOR -->
 
 <section id="images" class="hidden">
-  <h2>AI Image Creator 🖼️</h2>
-  <textarea id="imagePrompt" placeholder="Describe the image you want to create"></textarea>
-  <button onclick="makeImage()">Generate Image 🎨</button>
-  <div id="imageOut" class="output hidden"></div>
+
+<h2>🖼️ AI Image Creator</h2>
+
+<textarea id="imagePrompt" placeholder="Describe the image you want to create"></textarea>
+
+<select id="imageStyle">
+<option>Realistic Digital Art</option>
+<option>3D Cartoon</option>
+<option>Anime</option>
+<option>Professional Photography</option>
+<option>Fantasy Art</option>
+<option>Children's Illustration</option>
+</select>
+
+<button onclick="makeImage()">Generate Image Prompt 🎨</button>
+
+<div id="imageOut" class="output hidden"></div>
+
 </section>
+
+
+<!-- VIDEO CREATOR -->
 
 <section id="video" class="hidden">
-  <h2>AI Video Creator 🎥</h2>
-  <textarea id="videoTopic" placeholder="Describe the video you want to create"></textarea>
 
-  <select id="videoStyle">
-    <option value="3D cartoon animation">3D Cartoon Animation</option>
-    <option value="Realistic cinematic">Realistic Cinematic</option>
-    <option value="Children's animation">Children's Animation</option>
-    <option value="Comedy">Comedy</option>
-    <option value="Music video">Music Video</option>
-  </select>
+<h2>🎥 AI Video Creator</h2>
 
-  <button onclick="makeVideo()">Create Video Prompts 🎬</button>
-  <div id="videoOut" class="output hidden"></div>
+<textarea id="videoTopic" placeholder="Describe the video you want to create"></textarea>
+
+<select id="videoStyle">
+<option>3D Cartoon Animation</option>
+<option>Realistic Cinematic</option>
+<option>Children's Animation</option>
+<option>Comedy</option>
+<option>Music Video</option>
+<option>Documentary</option>
+<option>Short Film</option>
+</select>
+
+<select id="videoFormat">
+<option>9:16 Vertical Video</option>
+<option>16:9 Landscape Video</option>
+<option>1:1 Square Video</option>
+</select>
+
+<button onclick="makeVideo()">Create Video Prompts 🎬</button>
+
+<div id="videoOut" class="output hidden"></div>
+
 </section>
 
-<section id="video" class="hidden">
-  <h2>AI Video Creator 🎥</h2>
-  <textarea id="videoTopic" placeholder="Describe the video you want to create"></textarea>
 
-  <select id="videoStyle">
-    <option value="3D cartoon animation">3D Cartoon Animation</option>
-    <option value="Realistic cinematic">Realistic Cinematic</option>
-    <option value="Children's animation">Children's Animation</option>
-    <option value="Comedy">Comedy</option>
-    <option value="Music video">Music Video</option>
-  </select>
-
-  <button onclick="makeVideo()">Create Video Prompts 🎬</button>
-  <div id="videoOut" class="output hidden"></div>
-</section>
-<button onclick="goHome()" style="margin-top:20px">← Back Home</button>
+<button class="back" onclick="goHome()">← Back Home</button>
 
 </div>
 
+
 <footer>
-MEGA CREATOR AI © 2026<br>
+MEGA CREATOR AI © 2026
+<br>
 Create. Inspire. Grow.
 </footer>
 
+
 <script>
+
+// NAVIGATION
+
 function show(id) {
-  document.getElementById('home').classList.add('hidden');
-  document.querySelectorAll('.container section').forEach(s => s.classList.add('hidden'));
+
+  document.querySelectorAll('.container section').forEach(section => {
+    section.classList.add('hidden');
+  });
+
   document.getElementById(id).classList.remove('hidden');
+
+  window.scrollTo(0, 0);
 }
 
 function goHome() {
-  document.querySelectorAll('.container section').forEach(s => s.classList.add('hidden'));
+
+  document.querySelectorAll('.container section').forEach(section => {
+    section.classList.add('hidden');
+  });
+
   document.getElementById('home').classList.remove('hidden');
+
+  window.scrollTo(0, 0);
 }
 
-function display(id,text) {
-  const el=document.getElementById(id);
-  el.textContent=text;
-  el.classList.remove('hidden');
+
+// DISPLAY AND COPY
+
+function display(id, text) {
+
+  const output = document.getElementById(id);
+
+  output.replaceChildren();
+
+  const content = document.createElement('div');
+  content.textContent = text;
+
+  const copyButton = document.createElement('button');
+
+  copyButton.textContent = '📋 Copy Content';
+
+  copyButton.style.marginTop = '15px';
+
+  copyButton.onclick = () => copyText(text);
+
+  output.appendChild(content);
+  output.appendChild(copyButton);
+
+  output.classList.remove('hidden');
 }
-function copyStory() {
-navigator.clipboard.writeText(window.savedStory)
-.then(() => alert('Story copied successfully! 📖'))
-.catch(() => alert('Copy failed. Please try again.'));
+
+function copyText(text) {
+
+  if (navigator.clipboard && window.isSecureContext) {
+
+    navigator.clipboard.writeText(text)
+      .then(() => alert('Copied successfully! 🎉'))
+      .catch(() => alert('Please select and copy the text manually.'));
+
+  } else {
+
+    const box = document.createElement('textarea');
+
+    box.value = text;
+
+    document.body.appendChild(box);
+
+    box.select();
+
+    try {
+      document.execCommand('copy');
+      alert('Copied successfully! 🎉');
+    } catch (error) {
+      alert('Please copy the text manually.');
+    }
+
+    box.remove();
+  }
 }
+
+
+// CAPTION GENERATOR
+
 function makeCaption() {
-  const topic=document.getElementById('captionTopic').value.trim();
-  if(!topic) return alert('Enter a topic first!');
-  display('captionOut',
-    `✨ ${topic} is worth sharing!\n\nEvery great journey starts with one step. Keep learning, keep growing and never stop believing in yourself.\n\nWhat do you think? Share your thoughts below! 👇`
-  );
+
+  const topic = document.getElementById('captionTopic').value.trim();
+
+  if (!topic) return alert('Enter a topic first!');
+
+  const caption = `✨ ${topic} is worth sharing!
+
+Every great journey starts with one step.
+
+Keep learning, keep growing and never stop believing in yourself.
+
+What do you think? Share your thoughts below! 👇
+
+#ContentCreator #Inspiration #Growth`;
+
+  display('captionOut', caption);
 }
 
-function makeStory() {
-const topic = document.getElementById('storyTopic').value.trim();
 
-if (!topic) return alert('Enter a story topic!');
-
-const title = topic.replace(/[.!?]+$/, '');
-
-let story = `📖 ${title}\n\n`;
-
-if (/rabbit/i.test(title)) {
-
-story += `Once upon a time, there lived a little rabbit named Ruby in a beautiful green forest.
-
-One morning, Ruby heard a tiny bird crying. The bird had fallen from its nest.
-
-Ruby quickly called her forest friends. Together, they carefully helped the little bird return to its family.
-
-The bird was so happy and thanked Ruby for her kindness.
-
-From that day, everyone knew Ruby as the kindest rabbit in the forest.`;
-
-} else if (/elephant/i.test(title)) {
-
-story += `In a sunny jungle lived a little elephant named Ellie.
-
-One day, Ellie discovered a small monkey who was lost and could not find his family.
-
-Ellie used her long trunk to help the monkey cross a little river. Then she walked with him until they found his family.
-
-The monkey hugged Ellie and thanked her for being a wonderful friend.
-
-Everyone learned that helping others makes us happy.`;
-
-} else if (/princess/i.test(title)) {
-
-story += `Once upon a time, there lived a kind princess in a beautiful castle.
-
-One sunny morning, she met a little girl who had lost her favourite teddy bear.
-
-The princess searched the garden, the palace and the village until she found it under a big tree.
-
-She returned the teddy bear, and the little girl smiled happily.
-
-The princess learned that kindness is more precious than a crown.`;
-
-} else {
-
-story += `Once upon a time, ${title} began a wonderful adventure.
-
-Along the way, a new friend needed help with a difficult problem.
-
-Instead of walking away, our hero decided to help.
-
-With courage, kindness and teamwork, they solved the problem together.
-
-Everyone celebrated and became the best of friends.`;
-
-}
-
-story += `\n\nTHE END 🌟\n\n`;
-story += `MORAL LESSON: Always be kind, brave and helpful.\n\n`;
-story += `AGE GROUP: 1–5 years.`;
-
-display('storyOut', story);
-
-window.savedStory = story;
-  
-document.getElementById('storyOut').innerHTML +=
-'<br><button onclick="copyStory()">📋 Copy Story</button>';
-}
+// QUOTES
 
 const quotes = {
- success:[
- "Success begins when you refuse to give up.",
- "Your future depends on what you do today.",
- "Dream big. Work hard. Stay consistent."
- ],
- business:[
- "Build something valuable and the money will follow.",
- "Small beginnings can create big businesses.",
- "Don't just chase money. Build solutions."
- ],
- discipline:[
- "Discipline takes you where motivation cannot.",
- "Consistency beats temporary excitement.",
- "Do it even when you don't feel like it."
- ],
- mindset:[
- "Your mindset is your biggest asset.",
- "Change your thinking and change your direction.",
- "Believe in your growth, even on difficult days."
- ]
+
+  success: [
+    "Success begins when you refuse to give up.",
+    "Your future depends on what you do today.",
+    "Dream big. Work hard. Stay consistent."
+  ],
+
+  business: [
+    "Build something valuable and the money will follow.",
+    "Small beginnings can create big businesses.",
+    "Don't just chase money. Build solutions."
+  ],
+
+  discipline: [
+    "Discipline takes you where motivation cannot.",
+    "Consistency beats temporary excitement.",
+    "Do it even when you don't feel like it."
+  ],
+
+  mindset: [
+    "Your mindset is your biggest asset.",
+    "Change your thinking and change your direction.",
+    "Believe in your growth, even on difficult days."
+  ],
+
+  life: [
+    "Every day is another chance to become better.",
+    "Your journey is yours. Keep moving forward.",
+    "Be patient with yourself. Growth takes time."
+  ]
+
 };
 
 function makeQuote() {
- const type=document.getElementById('quoteType').value;
- const list=quotes[type];
- display('quoteOut',list[Math.floor(Math.random()*list.length)]);
+
+  const type = document.getElementById('quoteType').value;
+
+  const list = quotes[type];
+
+  const quote = list[Math.floor(Math.random() * list.length)];
+
+  display('quoteOut', quote);
 }
+
+
+// VIDEO SCRIPT CREATOR
+
 function makeScript() {
- const topic = document.getElementById('scriptTopic').value.trim();
- const platform = document.getElementById('platform').value;
 
- if (!topic) return alert('Enter a video topic!');
+  const topic = document.getElementById('scriptTopic').value.trim();
 
- let script = '';
+  const platform = document.getElementById('platform').value;
 
- if (/dance|dancing|couple/i.test(topic)) {
+  if (!topic) return alert('Enter your video topic!');
 
- script = `
-🎬 PLATFORM: ${platform}
+  const script = `🎬 MEGA CREATOR AI
 
-TITLE: Couple Dancing at Home 💃🕺
-
-HOOK:
-"Who says you need to go outside to have fun?"
-
-SCENE 1: INTRODUCTION
-A man and woman stand together in their beautiful living room. Happy music starts playing.
-
-SCENE 2: THE DANCE
-The man holds the woman's hand and spins her around. They begin dancing happily.
-
-SCENE 3: FUN MOMENT
-They perform funny dance moves, clap their hands and laugh together.
-
-SCENE 4: DANCE CHALLENGE
-They try some exciting dance steps together.
-
-SCENE 5: ENDING
-They finish with a romantic dance pose and smile at the camera.
-
-BACKGROUND MUSIC:
-Upbeat, happy Afrobeat music.
-
-CAPTION:
-Good music, good vibes and someone special! ❤️💃
-
-HASHTAGS:
-#CoupleDance #HomeDance #DanceChallenge #Love #Reels
-`;
-
- } else if (/comedy|funny|joke/i.test(topic)) {
-
- script = `
-🎬 PLATFORM: ${platform}
-
-TITLE: Funny Home Moment 😂
-
-HOOK:
-"Wait until you see what happens next!"
-
-SCENE 1:
-Introduce the characters in a funny situation.
-
-SCENE 2:
-One character does something unexpected.
-
-SCENE 3:
-The other character reacts in a hilarious way.
-
-SCENE 4:
-Both characters burst into laughter.
-
-ENDING:
-"Tag someone who would do this!"
-
-`;
-
- } else if (/love|romance|romantic/i.test(topic)) {
-
- script = `
-🎬 PLATFORM: ${platform}
-
-TITLE: A Beautiful Love Story ❤️
-
-HOOK:
-"Love is found in the little things."
-
-SCENE 1:
-A man and woman meet and smile at each other.
-
-SCENE 2:
-They spend a happy moment together.
-
-SCENE 3:
-They share laughter and a warm embrace.
-
-SCENE 4:
-They walk together holding hands.
-
-ENDING:
-"Real love is about sharing life's little moments."
-`;
-
- } else {
-
- script = `
-🎬 PLATFORM: ${platform}
+PLATFORM: ${platform}
 
 TITLE: ${topic}
 
 HOOK:
-"Discover something amazing about ${topic}!"
+"Wait! You need to see this!"
 
 SCENE 1: INTRODUCTION
-Introduce the topic and capture viewers' attention.
+Introduce ${topic} in an interesting way.
 
 SCENE 2: MAIN ACTION
-Show the main activity related to ${topic}.
+Show the main activity clearly.
 
-SCENE 3: INTERESTING MOMENT
-Include an exciting or memorable moment.
+SCENE 3: EXCITING MOMENT
+Include an interesting and memorable moment.
 
 SCENE 4: CONCLUSION
 End with a satisfying conclusion.
 
 ENDING:
-"Follow for more amazing videos!"
-`;
- }
+"Follow for more amazing content!"
 
- display('scriptOut', script);
+`;
+
+  display('scriptOut', script);
 }
+
+
+// HASHTAGS
 
 function makeHashtags() {
- const topic=document.getElementById('hashTopic').value.trim();
- if(!topic) return alert('Enter a topic!');
- const clean=topic.replace(/[^a-zA-Z0-9 ]/g,'').trim().split(/\s+/).join('');
- display('hashOut',
- `#${clean} #ContentCreator #CreativeIdeas #Inspiration #Trending #SocialMedia #DigitalCreator #Motivation #Explore`
- );
+
+  const topic = document.getElementById('hashTopic').value.trim();
+
+  if (!topic) return alert('Enter a topic!');
+
+  const clean = topic
+    .replace(/[^a-zA-Z0-9 ]/g, '')
+    .trim()
+    .split(/\s+/)
+    .join('');
+
+  const hashtags = `#${clean} #ContentCreator #CreativeIdeas #Inspiration #Trending #SocialMedia #DigitalCreator #Explore #Motivation`;
+
+  display('hashOut', hashtags);
 }
+
+
+// SOCIAL POSTS
 
 function makePost() {
- const topic=document.getElementById('postTopic').value.trim();
- if(!topic) return alert('Enter a topic!');
- display('postOut',
- `✨ LET'S TALK ABOUT ${topic.toUpperCase()}!\n\nEvery day is another opportunity to learn, improve and grow.\n\nStart today. Stay consistent. Believe in yourself.\n\nWhat are your thoughts? Share below! 👇`
- );
+
+  const topic = document.getElementById('postTopic').value.trim();
+
+  if (!topic) return alert('Enter a topic!');
+
+  const post = `✨ LET'S TALK ABOUT ${topic.toUpperCase()}!
+
+Every day is another opportunity to learn, improve and grow.
+
+Start today. Stay consistent. Believe in yourself.
+
+What are your thoughts? Share below! 👇
+
+#Inspiration #Growth #ContentCreator`;
+
+  display('postOut', post);
 }
+
+
+// CHILDREN'S STORIES
+
+function makeStory() {
+
+  const topic = document.getElementById('storyTopic').value.trim();
+
+  if (!topic) return alert('Enter a story topic!');
+
+  const title = topic.replace(/[.!?]+$/, '');
+
+  let story = `📖 ${title}
+
+Once upon a time, there lived a little character who was ready for a wonderful adventure.
+
+One beautiful morning, something exciting happened.
+
+Along the way, our little hero met a new friend who needed help.
+
+Instead of walking away, the hero decided to be kind and helpful.
+
+Together, they faced a little challenge.
+
+With courage, kindness and teamwork, they solved the problem.
+
+Everyone was happy, and they became wonderful friends.
+
+THE END 🌟
+
+MORAL LESSON:
+Always be kind, brave and helpful.
+
+AGE GROUP:
+1–5 years.`;
+
+  display('storyOut', story);
+}
+
+
+// NURSERY RHYMES
+
 function makeNursery() {
-const topic = document.getElementById('nurseryTopic').value.trim();
-if (!topic) return alert('Enter a rhyme topic!');
 
-const isCounting = /count|1 to 10|numbers/i.test(topic);
-const isFarm = /farm|animal|cow|duck|sheep|pig/i.test(topic);
+  const topic = document.getElementById('nurseryTopic').value.trim();
 
-let rhyme = `🎵 ${topic} 🎵\n\n`;
+  if (!topic) return alert('Enter a rhyme topic!');
 
-if (isCounting && isFarm) {
-rhyme += "Come to the farm, let's sing and play,\nCount our animals along the way!\n\n";
+  const counting = /count|number|1 to 10/i.test(topic);
 
-const animals = [
-'One little cow says MOO, MOO, MOO!',
-'Two little ducks say QUACK, QUACK, QUACK!',
-'Three little sheep say BAA, BAA, BAA!',
-'Four little pigs say OINK, OINK, OINK!',
-'Five little horses go NEIGH, NEIGH, NEIGH!',
-'Six little chicks say CHEEP, CHEEP, CHEEP!',
-'Seven little goats say MAA, MAA, MAA!',
-'Eight little dogs say WOOF, WOOF, WOOF!',
-'Nine little cats say MEOW, MEOW, MEOW!',
-'Ten little rabbits hop, hop, hop!'
-];
+  let rhyme = `🎵 ${topic} 🎵
 
-animals.forEach((animal, index) => {
-rhyme += `${index + 1}! ${animal}\n`;
-});
-
-rhyme += "\nNow we counted one to ten,\nLet's sing the happy song again!\nClap your hands and stomp your feet,\nLearning numbers is such a treat!\n\n";
-
-} else {
-rhyme += "Come along and sing with me,\nA happy song for you and me!\nClap your hands and tap your feet,\nLearning together is such a treat!\n\n";
-}
-
-rhyme += "🎬 VIDEO SCENE IDEAS\n";
-rhyme += "1. Show a bright, colourful cartoon farm.\n";
-rhyme += "2. Introduce friendly cartoon animals.\n";
-rhyme += "3. Show each number with its animal and sound.\n";
-rhyme += "4. Finish with all the animals dancing together.\n\n";
-rhyme += "🎶 MELODY: Happy, playful children's music with a gentle, bouncy rhythm.\n";
-rhyme += "👶 AGE: 1–5 years.";
-
-
-display('nurseryOut', rhyme);
-
-window.savedRhyme = rhyme;
-
-document.getElementById('nurseryOut').innerHTML +=
-'<br><button onclick="copyRhyme()">📋 Copy Rhyme</button>';
-}
-function copyRhyme() {
- navigator.clipboard.writeText(window.savedRhyme)
- .then(() => alert('Rhyme copied successfully! 🎵'))
- .catch(() => alert('Copy failed. Please try again.'));
-}function makeAnimation() {
-const topic = document.getElementById('nurseryTopic').value.trim();
-
-if (!topic) return alert('Enter a rhyme topic first!');
-
-const prompts = `
-🎬 ANIMATION PROMPTS
-
-Topic: ${topic}
-
-SCENE 1: THE INTRODUCTION
-A colourful, beautiful cartoon farm. Bright sunshine, green grass, flowers and a happy blue sky. Friendly animals wave at the camera.
-
-SCENE 2: MEET THE ANIMALS
-A cute cartoon cow, duck, sheep, pig and horse appear one after another. They smile and dance.
-
-SCENE 3: COUNTING TIME
-Show big colourful numbers from 1 to 10. Each number appears with a friendly farm animal making its natural sound.
-
-SCENE 4: HAPPY DANCE
-All the farm animals dance together. The numbers appear on the screen as children sing along.
-
-SCENE 5: THE END
-The farmer waves goodbye. All the animals smile and say goodbye.
-
-STYLE: Bright 3D cartoon animation, soft colours, friendly characters, cheerful children's nursery-rhyme atmosphere.
-
-AGE GROUP: 1–5 years.
 `;
-display('animationOut', prompts);
 
-window.savedAnimation = prompts;
+  if (counting) {
 
-document.getElementById('animationOut').innerHTML +=
-'<br><button onclick="copyAnimation()">📋 Copy Animation Prompts</button>';
-}
+    rhyme += `Come along and sing with me,
+Let's count together happily!
 
-function copyAnimation() {
-navigator.clipboard.writeText(window.savedAnimation)
-.then(() => alert('Animation prompts copied successfully! 🎬'))
-.catch(() => alert('Copy failed. Please try again.'));
-}
-function makeImage() {
-  const prompt = document.getElementById("imagePrompt").value.trim();
-  const output = document.getElementById("imageOut");
+`;
 
-  if (!prompt) {
-    alert("Please describe your image first.");
-    return;
+    const numbers = [
+      'One little star shines bright.',
+      'Two little birds take flight.',
+      'Three little flowers grow.',
+      'Four little rabbits hop.',
+      'Five little ducks swim.',
+      'Six little butterflies fly.',
+      'Seven little bees buzz.',
+      'Eight little kittens play.',
+      'Nine little puppies run.',
+      'Ten little children clap!'
+    ];
+
+    numbers.forEach((line, index) => {
+      rhyme += `${index + 1}. ${line}\n`;
+    });
+
+    rhyme += `
+Now we counted one to ten,
+Let's sing our happy song again!
+
+Clap your hands and stomp your feet,
+Learning numbers is such a treat!`;
+
+  } else {
+
+    rhyme += `Come along and sing with me,
+A happy song for you and me!
+
+Clap your hands and tap your feet,
+Learning together is such a treat!
+
+Smile and laugh throughout the day,
+Let's have fun and sing and play!`;
+
   }
 
-  const detailedPrompt = `
-MEGA CREATOR AI - IMAGE PROMPT
+  rhyme += `
 
-Create an image based on this description:
+🎶 MELODY:
+Happy, playful children's music.
 
-${prompt}
+👶 AGE:
+1–5 years.`;
+
+  display('nurseryOut', rhyme);
+}
+
+
+// ANIMATION PROMPTS
+
+function makeAnimation() {
+
+  const topic = document.getElementById('animationTopic').value.trim();
+
+  const style = document.getElementById('animationStyle').value;
+
+  if (!topic) return alert('Describe your animation first!');
+
+  const prompts = `🎨 MEGA CREATOR AI - ANIMATION PROMPTS
+
+TOPIC:
+${topic}
 
 STYLE:
-High-quality digital artwork, beautiful composition,
-detailed characters, attractive lighting and vibrant colours.
+${style}
 
-IMPORTANT:
-Keep the image suitable for its intended audience.
+SCENE 1: INTRODUCTION
+Show a beautiful and colourful opening scene introducing ${topic}.
+
+SCENE 2: CHARACTERS
+Introduce the main characters with clear facial expressions.
+
+SCENE 3: MAIN ACTION
+Show the characters performing the main activities.
+
+SCENE 4: EXCITING MOMENT
+Include exciting movements and interesting camera angles.
+
+SCENE 5: FINAL SCENE
+End with a beautiful and memorable conclusion.
+
+VISUAL QUALITY:
+High-quality animation, attractive colours, smooth movement and consistent character designs.
+
 `;
 
-  output.innerHTML = "";
-  output.textContent = detailedPrompt;
-  output.classList.remove("hidden");
-
-  window.savedImagePrompt = detailedPrompt;
-
-  const button = document.createElement("button");
-  button.textContent = "📋 Copy Image Prompt";
-
-  button.onclick = function() {
-    navigator.clipboard.writeText(window.savedImagePrompt)
-      .then(() => alert("Image prompt copied!"))
-      .catch(() => alert("Please copy the text manually."));
-  };
-
-  output.appendChild(document.createElement("br"));
-  output.appendChild(button);
+  display('animationOut', prompts);
 }
+
+
+// IMAGE PROMPT CREATOR
+
+function makeImage() {
+
+  const topic = document.getElementById('imagePrompt').value.trim();
+
+  const style = document.getElementById('imageStyle').value;
+
+  if (!topic) return alert('Describe your image first!');
+
+  const prompt = `🖼️ MEGA CREATOR AI - IMAGE PROMPT
+
+IMAGE DESCRIPTION:
+${topic}
+
+ART STYLE:
+${style}
+
+DETAILS:
+Create a beautiful, high-quality image.
+
+Use attractive lighting, detailed subjects, balanced composition and professional visual quality.
+
+Make the image visually appealing and suitable for its intended audience.
+
+`;
+
+  display('imageOut', prompt);
+}
+
+
+// VIDEO PROMPT CREATOR
+
+function makeVideo() {
+
+  const topic = document.getElementById('videoTopic').value.trim();
+
+  const style = document.getElementById('videoStyle').value;
+
+  const format = document.getElementById('videoFormat').value;
+
+  if (!topic) return alert('Describe your video first!');
+
+  const prompt = `🎥 MEGA CREATOR AI - VIDEO CREATOR
+
+VIDEO TITLE:
+${topic}
+
+VIDEO STYLE:
+${style}
+
+VIDEO FORMAT:
+${format}
+
+SCENE 1: INTRODUCTION
+Create an attractive opening scene introducing ${topic}.
+
+SCENE 2: MAIN ACTION
+Show the main characters and activities clearly.
+
+SCENE 3: EXCITING MOMENT
+Include interesting movements, expressions and camera angles.
+
+SCENE 4: FINAL SCENE
+End with a memorable and beautiful conclusion.
+
+CAMERA:
+Use smooth camera movements and attractive angles.
+
+LIGHTING:
+Use beautiful lighting and clear visuals.
+
+AUDIO:
+Choose suitable background music and sound effects.
+
+QUALITY:
+High-quality visuals, smooth transitions and consistent characters.
+
+`;
+
+  display('videoOut', prompt);
+}
+
+
+// SERVICE WORKER
 
 if ('serviceWorker' in navigator) {
+
   window.addEventListener('load', () => {
+
     navigator.serviceWorker.register('./sw.js')
-      .then(() => console.log('App ready!'))
-      .catch(error => console.log('App setup error:', error));
+      .then(() => console.log('MEGA CREATOR AI is ready!'))
+      .catch(error => console.log('Service worker error:', error));
+
   });
+
 }
-  
+
 </script>
+
 </body>
 </html>
-  
-  
