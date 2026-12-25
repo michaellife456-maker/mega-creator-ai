@@ -358,28 +358,6 @@ function generateEverything(){
 
  if(!topic)return alert('Please describe what you want to create.');
 
-if(chosen.includes('story')){
-  out+='━━━━━━━━━━━━━━━━\n📖 COMPLETE STORY\n━━━━━━━━━━━━━━━━\n';
-
-  out+='TITLE: '+p.title+'\n\n';
-
-  out+='CHAPTER 1 — THE BEGINNING\n';
-  out+='In '+p.setting+', '+p.cast[0]+' and friends were enjoying a beautiful day. Everything seemed peaceful until an unexpected problem appeared.\n\n';
-
-  out+='CHAPTER 2 — THE PROBLEM\n';
-  out+='Suddenly, '+p.problem+'. Everyone became worried, but '+p.cast[0]+' encouraged the group not to give up.\n\n';
-
-  out+='CHAPTER 3 — THE ADVENTURE\n';
-  out+=p.cast[1]+' suggested that they work together. Each friend shared an idea. They searched, explored and faced challenges along the way.\n\n';
-
-  out+='CHAPTER 4 — THE SOLUTION\n';
-  out+='After working together, the friends discovered a clever way to solve the problem. Everyone played an important part in making things right.\n\n';
-
-  out+='CHAPTER 5 — THE HAPPY ENDING\n';
-  out+='At last, everything ended happily. The friends celebrated their success and learned an important lesson about '+p.lesson+'.\n\n';
-
-  out+='THE END 🎬\n\n';
-}
  
  const p=getProject(topic);
  const cast=p.cast;
