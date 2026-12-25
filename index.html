@@ -263,8 +263,9 @@ function titleCase(s){return s.replace(/\b\w/g,c=>c.toUpperCase())}
 
 function getProject(topic){
  const t=topic.toLowerCase();
+
  const kids=/children|child|kids|nursery|cartoon|toddler|baby|preschool/.test(t);
- const farm=/farm|farmer|cow|sheep|duck|pig|horse|chicken/.test(t);
+ const farm=/farm|farmer|cow|sheep|duck|pig|horse|chicken|animal/.test(t);
  const christmas=/christmas|xmas|santa|snowman/.test(t);
  const counting=/count|number|1 to 10|one to ten/.test(t);
  const comedy=/comedy|funny|joke|laugh/.test(t);
@@ -273,6 +274,68 @@ function getProject(topic){
  const action=/action|adventure|hero|superhero/.test(t);
  const drama=/drama|emotional|family|friendship/.test(t);
 
+ let genre=comedy?'comedy':
+ romance?'romance':
+ horror?'horror':
+ action?'adventure':
+ drama?'drama':
+ kids?'children’s adventure':
+ 'creative story';
+
+ let cast=farm?
+ ['Farmer Ben','Coco the Cow','Snowy the Sheep','Ducky the Duck','Pinky the Pig','Harry the Horse']:
+ kids?
+ ['Mimi the Explorer','Bobo the Brave','Lulu the Clever']:
+ ['The Main Character','The Trusted Friend','The Rival','The Wise Guide'];
+
+ let title=farm?
+ 'Farmer Ben and His Farm Friends':
+ christmas?
+ 'The Magical Christmas Adventure':
+ counting?
+ 'The Wonderful Counting Adventure':
+ comedy?
+ 'The Great Funny Adventure':
+ romance?
+ 'A Beautiful Story of Love':
+ horror?
+ 'The Mystery of the Haunted House':
+ action?
+ 'The Ultimate Adventure':
+ kids?
+ 'The Little Friends Adventure':
+ 'The Journey of '+titleCase(topic);
+
+ let setting=farm?
+ 'a beautiful farm with a red barn, green fields, trees and a sparkling pond':
+ christmas?
+ 'a magical Christmas village filled with lights and snow':
+ kids?
+ 'a colourful world full of imagination and adventure':
+ 'a detailed setting suitable for the story';
+
+ let problem=farm?
+ 'the farm animals discover that their food basket has disappeared':
+ christmas?
+ 'Santa’s special gift bag goes missing':
+ comedy?
+ 'a funny mistake creates unexpected trouble':
+ horror?
+ 'a mysterious sound comes from an abandoned building':
+ kids?
+ 'the friends discover a problem that requires teamwork':
+ 'an unexpected challenge changes their plans';
+
+ let lesson=kids?
+ 'friendship, kindness, courage and teamwork':
+ 'courage, determination, friendship and making wise decisions';
+
+ return {
+  kids,farm,christmas,counting,comedy,romance,
+  horror,action,drama,genre,cast,title,setting,problem,lesson
+ };
+}
+ 
  let genre=comedy?'comedy':
  romance?'romance':
  horror?'horror':
