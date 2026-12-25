@@ -7,184 +7,54 @@
 <meta name="description" content="MEGA CREATOR AI - Your worldwide creative studio.">
 <link rel="manifest" href="manifest.json">
 <title>MEGA CREATOR AI</title>
-
 <style>
-* { box-sizing: border-box; }
-
-body {
-  margin: 0;
-  background: #080808;
-  color: white;
-  font-family: Arial, sans-serif;
-}
-
-header {
-  background: #111;
-  padding: 22px 16px;
-  border-bottom: 2px solid #d5aa43;
-  text-align: center;
-}
-
-.logo {
-  color: #e6bd55;
-  font-size: 27px;
-  font-weight: bold;
-}
-
-header p { color: #aaa; }
-
-.container {
-  max-width: 750px;
-  margin: auto;
-  padding: 18px;
-}
-
-h2 { color: #e6bd55; }
-
-h3 { color: #e6bd55; }
-
-.card {
-  background: #171717;
-  border: 1px solid #393022;
-  padding: 17px;
-  border-radius: 13px;
-  margin-bottom: 15px;
-}
-
-.menu {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 10px;
-  margin: 20px 0;
-}
-
-button {
-  background: #d5aa43;
-  color: #111;
-  border: none;
-  padding: 13px;
-  border-radius: 8px;
-  font-weight: bold;
-  cursor: pointer;
-  font-size: 14px;
-}
-
-button:hover { opacity: .85; }
-
-.menu button {
-  width: 100%;
-  min-height: 48px;
-}
-
-input, textarea, select {
-  width: 100%;
-  padding: 13px;
-  margin: 9px 0;
-  border-radius: 8px;
-  border: 1px solid #555;
-  background: #222;
-  color: white;
-  font-size: 15px;
-}
-
-textarea {
-  min-height: 110px;
-  resize: vertical;
-}
-
-.output {
-  background: #222;
-  padding: 15px;
-  border-radius: 8px;
-  margin-top: 15px;
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
-  line-height: 1.7;
-}
-
-.hidden { display: none; }
-
-.back {
-  margin-top: 20px;
-  width: 100%;
-}
-
-.primary {
-  width: 100%;
-  margin-top: 10px;
-  padding: 16px;
-  font-size: 16px;
-}
-
-.small {
-  color: #aaa;
-  font-size: 13px;
-}
-
-.checklist {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 10px;
-  margin: 15px 0;
-}
-
-.checkitem {
-  background: #222;
-  padding: 12px;
-  border-radius: 8px;
-  border: 1px solid #444;
-}
-
-.checkitem label {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 14px;
-}
-
-.checkitem input {
-  width: auto;
-  margin: 0;
-}
-
-footer {
-  text-align: center;
-  padding: 25px;
-  color: #888;
-  border-top: 1px solid #333;
-  margin-top: 30px;
-}
-
-@media(max-width: 380px) {
-  .menu, .checklist { grid-template-columns: 1fr; }
-  .logo { font-size: 23px; }
+*{box-sizing:border-box}
+body{margin:0;background:#080808;color:#fff;font-family:Arial,sans-serif}
+header{background:#111;padding:22px 16px;border-bottom:2px solid #d5aa43;text-align:center}
+.logo{color:#e6bd55;font-size:27px;font-weight:bold}
+header p{color:#aaa}
+.container{max-width:750px;margin:auto;padding:18px}
+h2,h3{color:#e6bd55}
+.card{background:#171717;border:1px solid #393022;padding:17px;border-radius:13px;margin-bottom:15px}
+.menu{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:20px 0}
+button{background:#d5aa43;color:#111;border:0;padding:13px;border-radius:8px;font-weight:bold;cursor:pointer;font-size:14px}
+button:hover{opacity:.85}
+.menu button{width:100%;min-height:48px}
+input,textarea,select{width:100%;padding:13px;margin:9px 0;border-radius:8px;border:1px solid #555;background:#222;color:#fff;font-size:15px}
+textarea{min-height:110px;resize:vertical}
+.output{background:#222;padding:15px;border-radius:8px;margin-top:15px;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.7}
+.hidden{display:none}
+.back{margin-top:20px;width:100%}
+.primary{width:100%;margin-top:10px;padding:16px;font-size:16px}
+.small{color:#aaa;font-size:13px}
+.checklist{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:15px 0}
+.checkitem{background:#222;padding:12px;border-radius:8px;border:1px solid #444}
+.checkitem label{display:flex;align-items:center;gap:8px;font-size:14px}
+.checkitem input{width:auto;margin:0}
+footer{text-align:center;padding:25px;color:#888;border-top:1px solid #333;margin-top:30px}
+@media(max-width:380px){
+.menu,.checklist{grid-template-columns:1fr}
+.logo{font-size:23px}
 }
 </style>
 </head>
-
 <body>
 
 <header>
-  <div class="logo">✦ MEGA CREATOR AI</div>
-  <p>Your creativity. Your ideas. Your world.</p>
+<div class="logo">✦ MEGA CREATOR AI</div>
+<p>Your creativity. Your ideas. Your world.</p>
 </header>
 
 <div class="container">
 
-<!-- HOME -->
-
 <section id="home">
-
 <h2>Welcome, Creator! 👋</h2>
-
-<p>Turn your imagination into creative content.</p>
+<p>Describe your idea and turn it into a creative project.</p>
 
 <div class="card">
-<h3>🌍 MEGA AI ALL-IN-ONE CREATOR</h3>
-<p>Write one instruction and create a complete creative project.</p>
-<button class="primary" onclick="show('allinone')">
-🚀 CREATE ANYTHING WITH MEGA AI
-</button>
+<h3>🌍 MEGA ALL-IN-ONE CREATOR</h3>
+<p>Write what you want in your own words. Choose the content you need.</p>
+<button class="primary" onclick="show('allinone')">🚀 CREATE WITH MEGA</button>
 </div>
 
 <h2>Creative Studio</h2>
@@ -195,64 +65,44 @@ footer {
 <button onclick="show('scripts')">🎬 Video Scripts</button>
 <button onclick="show('hashtags')"># Hashtags</button>
 <button onclick="show('posts')">📱 Social Posts</button>
-<button onclick="show('story')">📖 Children's Stories</button>
+<button onclick="show('story')">📖 Stories</button>
 <button onclick="show('nursery')">🎵 Nursery Rhymes</button>
 <button onclick="show('animation')">🎨 Animation Prompts</button>
-<button onclick="show('images')">🖼️ Image Creator</button>
-<button onclick="show('video')">🎥 Video Creator</button>
+<button onclick="show('images')">🖼️ Image Prompts</button>
+<button onclick="show('video')">🎥 Video Prompts</button>
 </div>
 
 <div class="card">
 <h3>✨ Your Worldwide Creative Studio</h3>
-<p>Create stories, movies, cartoons, comedy, drama, music and social media content.</p>
+<p>Develop ideas for films, series, cartoons, comedy, drama, music, education and social media.</p>
 </div>
-
 </section>
-
-
-<!-- ALL IN ONE -->
 
 <section id="allinone" class="hidden">
+<h2>🌍 MEGA ALL-IN-ONE CREATOR</h2>
+<p>Tell MEGA what you want. Include details such as genre, country, language, age group, duration or platform if they matter.</p>
 
-<h2>🌍 MEGA AI ALL-IN-ONE CREATOR</h2>
+<textarea id="allTopic" placeholder="Example: Create a 10-minute Nigerian family comedy film in English and Nigerian Pidgin. Include a title, story, characters, dialogue, five scenes, image prompts and a YouTube description."></textarea>
 
-<p>Describe your idea. Be as detailed as you like.</p>
-
-<textarea id="allTopic"
-placeholder="Example: Create a 2-minute Christmas cartoon for children aged 1–5. Include a farmer, cow, sheep and duck. Write the story, song, script and five animation scenes."></textarea>
-
-<h3>Choose Your Creation</h3>
-
-<p class="small">All options are selected by default. Untick anything you don't need.</p>
+<h3>Choose your outputs</h3>
+<p class="small">Everything is selected. Untick anything you do not need.</p>
 
 <div class="checklist">
-
+<div class="checkitem"><label><input type="checkbox" class="allChoice" value="idea" checked> 💡 Idea and title</label></div>
 <div class="checkitem"><label><input type="checkbox" class="allChoice" value="story" checked> 📖 Story</label></div>
-
-<div class="checkitem"><label><input type="checkbox" class="allChoice" value="lyrics" checked> 🎵 Lyrics</label></div>
-
-<div class="checkitem"><label><input type="checkbox" class="allChoice" value="script" checked> 🎬 Video Script</label></div>
-
 <div class="checkitem"><label><input type="checkbox" class="allChoice" value="characters" checked> 👥 Characters</label></div>
-
-<div class="checkitem"><label><input type="checkbox" class="allChoice" value="animation" checked> 🎨 Animation Scenes</label></div>
-
-<div class="checkitem"><label><input type="checkbox" class="allChoice" value="image" checked> 🖼️ Image Prompts</label></div>
-
-<div class="checkitem"><label><input type="checkbox" class="allChoice" value="caption" checked> ✍️ Captions</label></div>
-
+<div class="checkitem"><label><input type="checkbox" class="allChoice" value="script" checked> 🎬 Script and dialogue</label></div>
+<div class="checkitem"><label><input type="checkbox" class="allChoice" value="scenes" checked> 🎞️ Scene breakdown</label></div>
+<div class="checkitem"><label><input type="checkbox" class="allChoice" value="lyrics" checked> 🎵 Song / lyrics</label></div>
+<div class="checkitem"><label><input type="checkbox" class="allChoice" value="animation" checked> 🎨 Animation prompts</label></div>
+<div class="checkitem"><label><input type="checkbox" class="allChoice" value="image" checked> 🖼️ Image prompts</label></div>
+<div class="checkitem"><label><input type="checkbox" class="allChoice" value="caption" checked> ✍️ Caption / description</label></div>
 <div class="checkitem"><label><input type="checkbox" class="allChoice" value="hashtags" checked> # Hashtags</label></div>
-
 </div>
 
-<button class="primary" onclick="generateEverything()">🚀 CREATE EVERYTHING</button>
-
+<button class="primary" onclick="generateEverything()">🚀 CREATE MY PROJECT</button>
 <div id="allOutput" class="output hidden"></div>
-
 </section>
-
-
-<!-- CAPTION -->
 
 <section id="caption" class="hidden">
 <h2>✍️ Caption Generator</h2>
@@ -261,18 +111,12 @@ placeholder="Example: Create a 2-minute Christmas cartoon for children aged 1–
 <div id="captionOut" class="output hidden"></div>
 </section>
 
-
-<!-- QUOTES -->
-
 <section id="quotes" class="hidden">
 <h2>🔥 Motivational Quotes</h2>
 <input id="quoteType" placeholder="Enter a topic">
 <button onclick="makeQuote()">Generate Quote</button>
 <div id="quoteOut" class="output hidden"></div>
 </section>
-
-
-<!-- SCRIPTS -->
 
 <section id="scripts" class="hidden">
 <h2>🎬 Video Script Creator</h2>
@@ -288,18 +132,12 @@ placeholder="Example: Create a 2-minute Christmas cartoon for children aged 1–
 <div id="scriptOut" class="output hidden"></div>
 </section>
 
-
-<!-- HASHTAGS -->
-
 <section id="hashtags" class="hidden">
 <h2># Hashtag Generator</h2>
 <input id="hashTopic" placeholder="Enter your topic">
 <button onclick="makeHashtags()">Generate Hashtags</button>
 <div id="hashOut" class="output hidden"></div>
 </section>
-
-
-<!-- POSTS -->
 
 <section id="posts" class="hidden">
 <h2>📱 Social Media Post Creator</h2>
@@ -308,9 +146,6 @@ placeholder="Example: Create a 2-minute Christmas cartoon for children aged 1–
 <div id="postOut" class="output hidden"></div>
 </section>
 
-
-<!-- STORIES -->
-
 <section id="story" class="hidden">
 <h2>📖 Children's Story Creator</h2>
 <input id="storyTopic" placeholder="Enter your story topic">
@@ -318,18 +153,12 @@ placeholder="Example: Create a 2-minute Christmas cartoon for children aged 1–
 <div id="storyOut" class="output hidden"></div>
 </section>
 
-
-<!-- NURSERY -->
-
 <section id="nursery" class="hidden">
 <h2>🎵 Nursery Rhyme Creator</h2>
 <input id="nurseryTopic" placeholder="Example: Counting 1 to 10 on the Farm">
 <button onclick="makeNursery()">Create Rhyme</button>
 <div id="nurseryOut" class="output hidden"></div>
 </section>
-
-
-<!-- ANIMATION -->
 
 <section id="animation" class="hidden">
 <h2>🎨 Animation Prompt Creator</h2>
@@ -345,9 +174,6 @@ placeholder="Example: Create a 2-minute Christmas cartoon for children aged 1–
 <div id="animationOut" class="output hidden"></div>
 </section>
 
-
-<!-- IMAGE -->
-
 <section id="images" class="hidden">
 <h2>🖼️ Image Prompt Creator</h2>
 <textarea id="imagePrompt" placeholder="Describe your image"></textarea>
@@ -362,9 +188,6 @@ placeholder="Example: Create a 2-minute Christmas cartoon for children aged 1–
 <button onclick="makeImage()">Generate Image Prompt</button>
 <div id="imageOut" class="output hidden"></div>
 </section>
-
-
-<!-- VIDEO -->
 
 <section id="video" class="hidden">
 <h2>🎥 Video Prompt Creator</h2>
@@ -388,887 +211,357 @@ placeholder="Example: Create a 2-minute Christmas cartoon for children aged 1–
 </section>
 
 <button class="back" onclick="goHome()">← Back Home</button>
-
 </div>
 
 <footer>
-MEGA CREATOR AI © 2026
-<br>
+MEGA CREATOR AI © 2026<br>
 Create. Inspire. Grow.
 </footer>
-
-
 <script>
+function show(id){
+ document.querySelectorAll('.container section').forEach(s=>s.classList.add('hidden'));
+ document.getElementById(id).classList.remove('hidden');
+ window.scrollTo(0,0);
+}
+function goHome(){show('home')}
 
-// NAVIGATION
+function display(id,text){
+ const out=document.getElementById(id);
+ out.replaceChildren();
+ const content=document.createElement('div');
+ content.textContent=text;
+ const b=document.createElement('button');
+ b.textContent='📋 Copy Content';
+ b.style.marginTop='15px';
+ b.onclick=()=>copyText(text);
+ out.append(content,b);
+ out.classList.remove('hidden');
+}
 
-function show(id) {
-  document.querySelectorAll('.container section').forEach(section => {
-    section.classList.add('hidden');
+function copyText(text){
+ if(navigator.clipboard&&window.isSecureContext){
+  navigator.clipboard.writeText(text)
+   .then(()=>alert('Copied successfully! 🎉'))
+   .catch(()=>alert('Please copy manually.'));
+ }else{
+  const box=document.createElement('textarea');
+  box.value=text;
+  document.body.appendChild(box);
+  box.select();
+  try{
+   document.execCommand('copy');
+   alert('Copied successfully! 🎉');
+  }catch(e){
+   alert('Please copy manually.');
+  }
+  box.remove();
+ }
+}
+
+function cleanTopic(s){return s.trim().replace(/\s+/g,' ')}
+function titleCase(s){return s.replace(/\b\w/g,c=>c.toUpperCase())}
+
+function getProject(topic){
+ const t=topic.toLowerCase();
+ const kids=/children|child|kids|nursery|cartoon|toddler|baby|preschool/.test(t);
+ const farm=/farm|farmer|cow|sheep|duck|pig|horse|chicken/.test(t);
+ const christmas=/christmas|xmas|santa|snowman/.test(t);
+ const counting=/count|number|1 to 10|one to ten/.test(t);
+ const comedy=/comedy|funny|joke|laugh/.test(t);
+ const romance=/romance|romantic|love story/.test(t);
+ const horror=/horror|scary|ghost|haunted|thriller/.test(t);
+ const action=/action|adventure|hero|superhero/.test(t);
+ const drama=/drama|emotional|family|friendship/.test(t);
+
+ let genre=comedy?'comedy':
+ romance?'romance':
+ horror?'horror':
+ action?'adventure':
+ drama?'drama':
+ kids?'children’s adventure':
+ 'creative story';
+
+ let cast=farm?
+ ['Farmer Ben','Coco the Cow','Snowy the Sheep','Ducky the Duck']:
+ kids?
+ ['Mimi, a curious young explorer','Bobo, a loyal friend','Lulu, a clever helper']:
+ ['The central character','A trusted friend','A challenging rival','A wise guide'];
+
+ return {kids,farm,christmas,counting,comedy,romance,horror,action,drama,genre,cast};
+}
+
+function generateEverything(){
+ const topic=cleanTopic(document.getElementById('allTopic').value);
+
+ if(!topic)return alert('Please describe what you want to create.');
+
+ const chosen=[...document.querySelectorAll('.allChoice:checked')].map(x=>x.value);
+
+ if(!chosen.length)return alert('Select at least one output.');
+
+ const p=getProject(topic);
+ const cast=p.cast;
+ const main=cast[0];
+ const friend=cast[1];
+
+ const audience=p.kids?'young children and families':'a general audience';
+
+ const setting=p.farm?
+ 'a colourful countryside farm with a red barn, open fields and a pond':
+ p.christmas?
+ 'a festive village filled with warm lights and decorated trees':
+ 'a setting that fits the requested world, location and time period';
+
+ const problem=p.comedy?
+ 'a funny misunderstanding causes an unexpected problem':
+ p.horror?
+ 'a strange discovery creates suspense and forces the characters to uncover the truth':
+ p.romance?
+ 'a misunderstanding tests the growing relationship':
+ p.kids?
+ 'the friends discover a small problem that they can solve together':
+ 'an unexpected challenge tests the characters’ courage and choices';
+
+ const solution=p.kids?
+ 'They listen, cooperate and solve the problem kindly.':
+ 'The characters combine their different strengths, make a difficult choice and work towards a believable solution.';
+
+ let out='✦ MEGA CREATOR AI — PROJECT\n\nYOUR REQUEST:\n'+topic+'\n\nPROJECT DEVELOPMENT\nGenre direction: '+p.genre+'\nIntended audience: '+audience+'\nSuggested setting: '+setting+'\n\n';
+
+ if(chosen.includes('idea')){
+  out+='━━━━━━━━━━━━━━━━\n💡 IDEA AND TITLE\n━━━━━━━━━━━━━━━━\n';
+  out+='Suggested title: '+titleCase(topic)+'\n';
+  out+='Concept: A creative project about '+topic+'. It explores '+p.genre+' through engaging characters, meaningful moments and a clear ending.\n\n';
+ }
+
+ if(chosen.includes('story')){
+  out+='━━━━━━━━━━━━━━━━\n📖 STORY\n━━━━━━━━━━━━━━━━\n';
+  out+='In '+setting+', '+main+' meets '+friend+'. Their journey begins with a simple goal, but '+problem+'. ';
+  out+=solution+' Along the way, they discover the importance of courage, friendship and working together. ';
+  out+='By the end, their experience changes how they see the world.\n\n';
+ }
+
+ if(chosen.includes('characters')){
+  out+='━━━━━━━━━━━━━━━━\n👥 CHARACTERS\n━━━━━━━━━━━━━━━━\n';
+  cast.forEach((c,i)=>{
+   out+=(i+1)+'. '+c+'\n';
+   out+=i===0?'Role: Main character. Personality: Curious, determined and full of ideas.\n':
+   i===1?'Role: Companion. Personality: Friendly, supportive and brave.\n':
+   'Role: Supporting character. Personality: Adds an important challenge or lesson to the story.\n';
+   out+='\n';
   });
+ }
 
-  document.getElementById(id).classList.remove('hidden');
-  window.scrollTo(0, 0);
+ if(chosen.includes('script')){
+  out+='━━━━━━━━━━━━━━━━\n🎬 SCRIPT AND DIALOGUE\n━━━━━━━━━━━━━━━━\n';
+  out+='OPENING:\nNarrator: “Welcome to our story about '+topic+'!”\n\n';
+  out+=main+': “I believe we can do this.”\n';
+  out+=friend+': “I will help you. Let us work together!”\n\n';
+  out+='CHALLENGE:\nNarrator: “Suddenly, '+problem+'. What will our friends do?”\n\n';
+  out+=main+': “We must not give up.”\n';
+  out+=friend+': “Together, we can find a solution.”\n\n';
+  out+='ENDING:\nNarrator: “And that is how they learned an important lesson.”\n\n';
+ }
+
+ if(chosen.includes('scenes')){
+  out+='━━━━━━━━━━━━━━━━\n🎞️ SCENE BREAKDOWN\n━━━━━━━━━━━━━━━━\n';
+  out+='SCENE 1 — OPENING:\nIntroduce the setting, main characters and the world of '+topic+'.\n\n';
+  out+='SCENE 2 — THE BEGINNING:\nShow the characters starting their journey and explaining their goal.\n\n';
+  out+='SCENE 3 — THE CHALLENGE:\nShow how '+problem+'. Build emotion, excitement or humour.\n\n';
+  out+='SCENE 4 — THE SOLUTION:\nThe characters work together. '+solution+'\n\n';
+  out+='SCENE 5 — THE ENDING:\nShow the result, a satisfying final moment and the lesson learned.\n\n';
+ }
+
+ if(chosen.includes('lyrics')){
+  out+='━━━━━━━━━━━━━━━━\n🎵 SONG / LYRICS\n━━━━━━━━━━━━━━━━\n';
+  out+='VERSE 1:\nCome along, let us begin,\nA brand-new day, a chance to win.\nStep by step, we find our way,\nLearning something new today.\n\n';
+  out+='CHORUS:\nWe can dream, we can try,\nReach our goals and touch the sky.\nHand in hand, we will go,\nThere is so much more to know!\n\n';
+  out+='VERSE 2:\nWhen the road is not so clear,\nWe can face it without fear.\nWith a friend beside our side,\nWe can take the world in stride.\n\n';
+ }
+
+ if(chosen.includes('animation')){
+  out+='━━━━━━━━━━━━━━━━\n🎨 ANIMATION PROMPTS\n━━━━━━━━━━━━━━━━\n';
+  out+='1. Opening shot: Establish '+setting+' in a polished visual style.\n';
+  out+='2. Character shot: Introduce '+main+' and '+friend+' with clear, memorable designs.\n';
+  out+='3. Action shot: Show the characters responding to the main challenge.\n';
+  out+='4. Emotional shot: Show their expressions as they work together.\n';
+  out+='5. Final shot: End with a memorable image that reflects the story.\n\n';
+  out+='Keep character designs, clothing, colours and locations consistent in every scene.\n\n';
+ }
+
+ if(chosen.includes('image')){
+  out+='━━━━━━━━━━━━━━━━\n🖼️ IMAGE PROMPTS\n━━━━━━━━━━━━━━━━\n';
+  out+='IMAGE 1: A cinematic establishing image of '+setting+'.\n\n';
+  out+='IMAGE 2: A detailed character portrait of '+main+' in the story world.\n\n';
+  out+='IMAGE 3: '+main+' and '+friend+' together during an important moment in the story.\n\n';
+  out+='IMAGE 4: An expressive image showing the main challenge.\n\n';
+  out+='IMAGE 5: A beautiful final scene showing the conclusion of the story.\n\n';
+ }
+
+ if(chosen.includes('caption')){
+  out+='━━━━━━━━━━━━━━━━\n✍️ CAPTION / DESCRIPTION\n━━━━━━━━━━━━━━━━\n';
+  out+='Discover an exciting creative journey about '+topic+'! Follow the characters as they face challenges, learn important lessons and create unforgettable moments. Share this project with someone who would enjoy it.\n\n';
+ }
+
+ if(chosen.includes('hashtags')){
+  out+='━━━━━━━━━━━━━━━━\n# HASHTAGS\n━━━━━━━━━━━━━━━━\n';
+  out+=makeTagString(topic)+' #MegaCreatorAI #CreativeStudio #Storytelling #DigitalCreator #Entertainment\n\n';
+ }
+   out+='━━━━━━━━━━━━━━━━\nCREATED WITH MEGA CREATOR AI\nCREATE. INSPIRE. GROW.\n\n';
+ out+='NOTE: This free version uses built-in templates. It does not yet understand every request like a connected AI model, and it does not directly create image, audio or video files. You can copy the prompts into other creative tools.\n';
+
+ display('allOutput',out);
 }
 
-function goHome() {
-  show('home');
+function makeTagString(s){
+ return '#'+s.toLowerCase()
+ .replace(/[^a-z0-9 ]/g,'')
+ .trim()
+ .split(/\s+/)
+ .filter(Boolean)
+ .join(' #');
 }
 
-
-// DISPLAY AND COPY
-
-function display(id, text) {
-  const output = document.getElementById(id);
-  output.replaceChildren();
-
-  const content = document.createElement('div');
-  content.textContent = text;
-
-  const copyButton = document.createElement('button');
-  copyButton.textContent = '📋 Copy Content';
-  copyButton.style.marginTop = '15px';
-  copyButton.onclick = () => copyText(text);
-
-  output.appendChild(content);
-  output.appendChild(copyButton);
-  output.classList.remove('hidden');
+function makeCaption(){
+ const t=cleanTopic(document.getElementById('captionTopic').value);
+ if(!t)return alert('Enter a topic first!');
+ display('captionOut',
+ '✨ '+t+'\n\nEvery great journey starts with an idea and the courage to take the first step. Keep learning, keep growing and keep sharing your story.\n\nWhat do you think? Share your thoughts below!\n\n'+makeTagString(t)+' #Inspiration #Growth'
+ );
 }
 
-function copyText(text) {
-  if (navigator.clipboard && window.isSecureContext) {
-    navigator.clipboard.writeText(text)
-      .then(() => alert('Copied successfully! 🎉'))
-      .catch(() => alert('Please copy manually.'));
-  } else {
-    const box = document.createElement('textarea');
-    box.value = text;
-    document.body.appendChild(box);
-    box.select();
-
-    try {
-      document.execCommand('copy');
-      alert('Copied successfully! 🎉');
-    } catch (error) {
-      alert('Please copy manually.');
-    }
-
-    box.remove();
-  }
-}
-
-
-// TOPIC DETECTION
-
-function getProject(topic) {
-  const t = topic.toLowerCase();
-
-  const christmas = /christmas|xmas|santa|snowman/.test(t);
-  const farm = /farm|farmer|cow|sheep|duck|pig|horse|chicken/.test(t);
-  const counting = /count|number|1 to 10|one to ten/.test(t);
-  const kids = /children|child|kids|nursery|cartoon|toddler|baby/.test(t);
-  const comedy = /comedy|funny|joke|laugh/.test(t);
-  const drama = /drama|emotional|friendship|family/.test(t);
-  const music = /music|song|sing|lyrics/.test(t);
-  const movie = /movie|film|short film/.test(t);
-
-  let characters = [];
-
-  if (farm) {
-    characters = ['Farmer Ben', 'Coco the Cow', 'Snowy the Sheep', 'Ducky the Duck'];
-  } else if (christmas) {
-    characters = ['Santa Claus', 'A little Christmas child', 'A friendly snowman', 'A magical reindeer'];
-  } else if (kids) {
-    characters = ['Mimi the little explorer', 'Bobo the friendly bear', 'Lulu the happy bird'];
-  } else {
-    characters = ['The main hero', 'A loyal friend', 'A helpful companion'];
-  }
-
-  return {
-    christmas,
-    farm,
-    counting,
-    kids,
-    comedy,
-    drama,
-    music,
-    movie,
-    characters
-  };
-}
-
-
-// ALL-IN-ONE CREATOR
-
-function generateEverything() {
-
-  const topic = document.getElementById('allTopic').value.trim();
-
-  if (!topic) {
-    alert('Please describe your idea first.');
-    return;
-  }
-
-  const selected = Array.from(
-    document.querySelectorAll('.allChoice:checked')
-  ).map(item => item.value);
-
-  if (!selected.length) {
-    alert('Please select at least one creation type.');
-    return;
-  }
-
-  const p = getProject(topic);
-
-  const names = p.characters;
-
-  let result = `🌍 MEGA CREATOR AI
-COMPLETE CREATIVE PROJECT
-
-YOUR IDEA:
-${topic}
-
-`;
-
-  // STORY
-
-  if (selected.includes('story')) {
-
-    let story = '';
-
-    if (p.christmas && p.farm) {
-      story = `
-One beautiful Christmas morning, Farmer Ben woke up on his little farm.
-
-He looked outside and saw snowflakes dancing in the air.
-
-"Coco! Snowy! Ducky! Christmas is here!" he called.
-
-Coco the Cow mooed happily. Snowy the Sheep bounced in the snow, while Ducky the Duck waddled around singing, "Quack, quack, Christmas is back!"
-
-Farmer Ben wanted to decorate the big Christmas tree, but a strong wind had scattered all the decorations.
-
-"Oh dear!" said Farmer Ben.
-
-His animal friends decided to help.
-
-Coco carried the colourful decorations. Snowy brought the soft golden ribbon. Ducky found the shiny Christmas star near the barn.
-
-Together, they decorated the tree.
-
-When evening came, the farm glowed with beautiful Christmas lights.
-
-The farmer and his animal friends sang, danced and celebrated together.
-
-"Merry Christmas, everyone!" they shouted.
-
-THE END 🎄`;
-    } else if (p.counting && p.farm) {
-      story = `
-Farmer Ben wanted to teach his animal friends how to count.
-
-He visited the farmyard and called everyone together.
-
-First came one little cow.
-
-Then two fluffy sheep came running.
-
-Three happy ducks splashed in the pond.
-
-The animals continued counting together until they reached ten.
-
-Everyone clapped and celebrated.
-
-Farmer Ben smiled. Learning numbers was fun when friends learned together!
-
-THE END 🌟`;
-    } else if (p.comedy) {
-      story = `
-One sunny morning, ${names[0]} decided to do something funny.
-
-Everything seemed to go wrong. A little mistake became a big surprise, and everyone started laughing.
-
-After several funny adventures, the friends discovered that laughter makes difficult days brighter.
-
-THE END 😂`;
-    } else {
-      story = `
-Once upon a time, ${names[0]} began a wonderful adventure.
-
-Along the way, ${names[0]} met ${names[1]}, who became a trusted friend.
-
-Together, they discovered a challenge that needed courage, patience and teamwork.
-
-Although things were difficult at first, they refused to give up.
-
-They worked together, helped one another and found a clever solution.
-
-By the end of the adventure, they had learned that friendship and kindness make every journey special.
-
-THE END 🌟`;
-    }
-
-    result += `
-━━━━━━━━━━━━━━━━
-📖 COMPLETE STORY
-━━━━━━━━━━━━━━━━
-${story}
-
-`;
-  }
-
-
-  // LYRICS
-
-  if (selected.includes('lyrics')) {
-
-    let lyrics = '';
-
-    if (p.christmas && p.farm) {
-      lyrics = `
-🎵 CHRISTMAS ON THE FARM 🎵
-
-Christmas bells are ringing bright,
-Stars are shining in the night.
-
-Farmer Ben says, "Come and play!"
-Christmas joy is here today!
-
-Coco says, "Moo, moo, hooray!"
-Snowy says, "Baa, let's play!"
-
-Ducky quacks beside the tree,
-Merry Christmas, one, two, three!
-
-CHORUS:
-
-Clap your hands and sing along,
-Christmas is our happy song!
-
-Dance around and shout with cheer,
-Merry Christmas, friends are here!
-
-🎶 END 🎶`;
-    } else if (p.counting && p.farm) {
-      lyrics = `
-🎵 COUNTING ON THE FARM 🎵
-
-One little cow goes moo, moo, moo!
-Two fluffy sheep say hello to you!
-
-Three little ducks go quack, quack, quack!
-Four happy horses run down the track!
-
-Five little pigs go oink, oink, oink!
-Six yellow chicks say cheep, cheep, cheep!
-
-Seven little goats jump up and down!
-Eight little hens walk around the town!
-
-Nine little calves come out to play!
-Ten happy friends shout hooray!
-
-🎵 We counted from one to ten,
-Let's sing our song again!`;
-    } else {
-      lyrics = `
-🎵 LET'S SING TOGETHER 🎵
-
-Come along and sing with me,
-Let's explore the world happily!
-
-Every day is full of fun,
-Learning together, everyone!
-
-Clap your hands and tap your feet,
-Life is such a lovely treat!
-
-Sing together, laugh and play,
-Let's enjoy this special day!
-
-🎶 END 🎶`;
-    }
-
-    result += `
-━━━━━━━━━━━━━━━━
-🎵 ORIGINAL SONG AND LYRICS
-━━━━━━━━━━━━━━━━
-${lyrics}
-
-MELODY:
-Cheerful, memorable and suitable for the intended audience.
-
-`;
-  }
-
-
-  // VIDEO SCRIPT
-
-  if (selected.includes('script')) {
-
-    result += `
-━━━━━━━━━━━━━━━━
-🎬 VIDEO SCRIPT
-━━━━━━━━━━━━━━━━
-
-TITLE:
-${p.christmas ? 'Christmas on the Farm' : topic}
-
-DURATION:
-Approximately 2 minutes.
-
-SCENE 1 — OPENING (0–20 seconds)
-Introduce the setting. Show a beautiful opening shot and introduce the main characters.
-
-SCENE 2 — THE ADVENTURE (20–45 seconds)
-Show the characters discovering something exciting.
-
-SCENE 3 — THE CHALLENGE (45–75 seconds)
-Introduce the main problem. Show the characters thinking about how to solve it.
-
-SCENE 4 — THE SOLUTION (75–100 seconds)
-The characters work together and overcome the challenge.
-
-SCENE 5 — HAPPY ENDING (100–120 seconds)
-End with music, laughter and a memorable final moment.
-
-`;
-
-  }
-
-
-  // CHARACTERS
-
-  if (selected.includes('characters')) {
-
-    let characterDetails = '';
-
-    if (p.christmas && p.farm) {
-      characterDetails = `
-FARMER BEN:
-A kind farmer wearing a green coat, brown boots and a red Christmas hat.
-
-COCO THE COW:
-A friendly black-and-white cow with a red Christmas scarf.
-
-SNOWY THE SHEEP:
-A fluffy white sheep wearing a green ribbon.
-
-DUCKY THE DUCK:
-A cheerful yellow duck wearing a tiny red Santa hat.`;
-    } else {
-      characterDetails = names.map((name, i) =>
-        `${i + 1}. ${name}: A friendly, expressive character with a memorable appearance and personality.`
-      ).join('\n\n');
-    }
-
-    result += `
-━━━━━━━━━━━━━━━━
-👥 CHARACTER DESCRIPTIONS
-━━━━━━━━━━━━━━━━
-
-${characterDetails}
-
-CHARACTER CONSISTENCY:
-Keep each character's face, clothing, colours and body proportions identical throughout every scene.
-
-`;
-  }
-
-
-  // ANIMATION
-
-  if (selected.includes('animation')) {
-
-    const setting = p.christmas
-      ? 'A beautiful Christmas village with colourful lights, snow and decorated trees.'
-      : p.farm
-      ? 'A colourful farm with green grass, a red barn, trees and a pond.'
-      : 'A beautiful colourful environment suitable for the story.';
-
-    const sceneActions = p.christmas && p.farm
-      ? [
-          'Farmer Ben welcomes his animal friends to the Christmas farm.',
-          'Coco the Cow, Snowy the Sheep and Ducky the Duck discover scattered decorations.',
-          'The friends collect Christmas decorations and help each other.',
-          'Together they decorate a beautiful Christmas tree.',
-          'Everyone dances and celebrates beneath glowing Christmas lights.'
-        ]
-      : [
-          'Introduce the beautiful environment and main characters.',
-          'Show the characters meeting and beginning their adventure.',
-          'Introduce an interesting challenge or exciting event.',
-          'Show the characters working together to solve the problem.',
-          'End with a happy celebration and memorable final shot.'
-        ];
-
-    result += `
-━━━━━━━━━━━━━━━━
-🎨 FIVE ANIMATION SCENES
-━━━━━━━━━━━━━━━━
-
-${sceneActions.map((action, i) => `
-SCENE ${i + 1}:
-${action}
-
-VISUAL SETTING:
-${setting}
-
-CAMERA:
-Use smooth camera movements and clear character expressions.
-`).join('\n')}
-
-STYLE:
-High-quality 3D cartoon animation, bright colours, smooth movements and consistent character designs.
-
-`;
-  }
-
-
-  // IMAGE PROMPTS
-
-  if (selected.includes('image')) {
-
-    result += `
-━━━━━━━━━━━━━━━━
-🖼️ IMAGE GENERATION PROMPTS
-━━━━━━━━━━━━━━━━
-
-MAIN POSTER:
-Create a beautiful cinematic poster showing ${names.join(', ')} in the world of ${topic}.
-
-SCENE IMAGE 1:
-A colourful establishing shot of the story environment.
-
-SCENE IMAGE 2:
-The main characters together, showing their emotions and personalities.
-
-SCENE IMAGE 3:
-The most exciting moment of the adventure.
-
-SCENE IMAGE 4:
-The characters working together.
-
-SCENE IMAGE 5:
-A beautiful happy ending.
-
-IMAGE STYLE:
-High-quality 3D cartoon illustration, detailed characters, beautiful lighting and professional composition.
-
-CHARACTER CONSISTENCY:
-Use the same character appearance in every image.
-
-`;
-  }
-
-
-  // CAPTION
-
-  if (selected.includes('caption')) {
-
-    result += `
-━━━━━━━━━━━━━━━━
-✍️ SOCIAL MEDIA CAPTION
-━━━━━━━━━━━━━━━━
-
-✨ Get ready for an amazing adventure!
-
-Discover ${topic} with MEGA CREATOR AI.
-
-Beautiful stories, wonderful characters and unforgettable moments!
-
-Share the excitement with your friends and family.
-
-Follow for more creative adventures!
-
-`;
-  }
-
-
-  // HASHTAGS
-
-  if (selected.includes('hashtags')) {
-
-    const tags = p.christmas
-      ? '#Christmas #ChristmasCartoon #ChristmasSongs #KidsEntertainment #NurseryRhymes'
-      : p.farm
-      ? '#FarmAnimals #KidsCartoons #NurseryRhymes #ChildrenStories #LearningForKids'
-      : '#CreativeContent #Storytelling #DigitalCreator #Animation #Entertainment';
-
-    result += `
-━━━━━━━━━━━━━━━━
-# HASHTAGS
-━━━━━━━━━━━━━━━━
-
-${tags} #MegaCreatorAI #CreativeIdeas #Trending #YouTubeKids
-
-`;
-  }
-
-
-  result += `
-━━━━━━━━━━━━━━━━
-CREATED WITH MEGA CREATOR AI
-CREATE. INSPIRE. GROW.
-`;
-
-  display('allOutput', result);
-}
-
-
-// CAPTIONS
-
-function makeCaption() {
-  const topic = document.getElementById('captionTopic').value.trim();
-  if (!topic) return alert('Enter a topic first!');
-
-  display('captionOut',
-`✨ ${topic} is worth sharing!
-
-Every great journey starts with one step.
-
-Keep learning, keep growing and never stop believing in yourself.
-
-What do you think? Share your thoughts below!
-
-#ContentCreator #Inspiration #Growth`);
-}
-
-
-// QUOTES
-
-const quotes = {
-  success: [
-    'Success begins when you refuse to give up.',
-    'Your future depends on what you do today.',
-    'Dream big. Work hard. Stay consistent.'
-  ],
-  business: [
-    'Build something valuable and the money will follow.',
-    'Small beginnings can create big businesses.',
-    'Do not just chase money. Build solutions.'
-  ],
-  discipline: [
-    'Discipline takes you where motivation cannot.',
-    'Consistency beats temporary excitement.',
-    'Do it even when you do not feel like it.'
-  ],
-  mindset: [
-    'Your mindset is your biggest asset.',
-    'Change your thinking and change your direction.',
-    'Believe in your growth, even on difficult days.'
-  ],
-  life: [
-    'Every day is another chance to become better.',
-    'Your journey is yours. Keep moving forward.',
-    'Be patient with yourself. Growth takes time.'
-  ]
+const quotes={
+ success:['Success begins when you refuse to give up.','Your future depends on what you do today.','Dream big. Work hard. Stay consistent.'],
+ business:['Build something valuable and the money will follow.','Small beginnings can create big businesses.','Do not just chase money. Build solutions.'],
+ discipline:['Discipline takes you where motivation cannot.','Consistency beats temporary excitement.','Do it even when you do not feel like it.'],
+ mindset:['Your mindset is your biggest asset.','Change your thinking and change your direction.','Believe in your growth, even on difficult days.'],
+ life:['Every day is another chance to become better.','Your journey is yours. Keep moving forward.','Be patient with yourself. Growth takes time.']
 };
 
-function makeQuote() {
-  const topic = document.getElementById('quoteType').value.trim().toLowerCase();
-
-  if (!topic) return alert('Enter a topic first.');
-
-  const list = quotes[topic];
-
-  const quote = list
-    ? list[Math.floor(Math.random() * list.length)]
-    : `Keep believing in yourself. Every step you take towards ${topic} brings you closer to your dreams.`;
-
-  display('quoteOut', `✨ TOPIC: ${topic}\n\n${quote}`);
+function makeQuote(){
+ const t=cleanTopic(document.getElementById('quoteType').value).toLowerCase();
+ if(!t)return alert('Enter a topic first.');
+ const a=quotes[t];
+ display('quoteOut',
+ '✨ TOPIC: '+t+'\n\n'+
+ (a?a[Math.floor(Math.random()*a.length)]:
+ 'Keep learning, stay consistent and take one meaningful step towards '+t+' every day.')
+ );
 }
 
-
-// VIDEO SCRIPT
-
-function makeScript() {
-  const topic = document.getElementById('scriptTopic').value.trim();
-  const platform = document.getElementById('platform').value;
-
-  if (!topic) return alert('Enter your video topic.');
-
-  display('scriptOut',
-`🎬 VIDEO SCRIPT
-
-PLATFORM: ${platform}
-
-TITLE: ${topic}
-
-HOOK:
-"Wait! You need to see this!"
-
-SCENE 1:
-Introduce ${topic}.
-
-SCENE 2:
-Show the main action.
-
-SCENE 3:
-Include an exciting moment.
-
-SCENE 4:
-End with a satisfying conclusion.
-
-ENDING:
-Follow for more amazing content!`);
+function makeScript(){
+ const t=cleanTopic(document.getElementById('scriptTopic').value);
+ const pl=document.getElementById('platform').value;
+ if(!t)return alert('Enter your video topic.');
+ display('scriptOut',
+ '🎬 VIDEO SCRIPT\nPLATFORM: '+pl+'\nTITLE: '+t+
+ '\n\nHOOK: “Stop scrolling — here is something worth knowing about '+t+'.”'+
+ '\n\nSCENE 1 — OPEN: Introduce the topic with a strong visual.'+
+ '\nSCENE 2 — CONTEXT: Explain why it matters.'+
+ '\nSCENE 3 — MAIN POINT: Show the most useful or entertaining part.'+
+ '\nSCENE 4 — PAYOFF: Give an example, reveal or conclusion.'+
+ '\n\nENDING: “What do you think? Follow for more.”'
+ );
 }
 
-
-// HASHTAGS
-
-function makeHashtags() {
-  const topic = document.getElementById('hashTopic').value.trim();
-  if (!topic) return alert('Enter a topic.');
-
-  const clean = topic.replace(/[^a-zA-Z0-9 ]/g, '')
-    .trim().split(/\s+/).join('');
-
-  display('hashOut',
-`#${clean} #ContentCreator #CreativeIdeas #Inspiration #Trending #SocialMedia #DigitalCreator #Explore #Motivation`);
+function makeHashtags(){
+ const t=cleanTopic(document.getElementById('hashTopic').value);
+ if(!t)return alert('Enter a topic.');
+ display('hashOut',
+ makeTagString(t)+' #ContentCreator #CreativeIdeas #Inspiration #Trending #SocialMedia #DigitalCreator #Explore #Motivation'
+ );
 }
 
-
-// POSTS
-
-function makePost() {
-  const topic = document.getElementById('postTopic').value.trim();
-  if (!topic) return alert('Enter a topic.');
-
-  display('postOut',
-`✨ LET'S TALK ABOUT ${topic.toUpperCase()}!
-
-Every day is another opportunity to learn, improve and grow.
-
-Start today. Stay consistent. Believe in yourself.
-
-What are your thoughts? Share below!
-
-#Inspiration #Growth #ContentCreator`);
+function makePost(){
+ const t=cleanTopic(document.getElementById('postTopic').value);
+ if(!t)return alert('Enter a topic.');
+ display('postOut',
+ '✨ LET’S TALK ABOUT '+t.toUpperCase()+'!\n\nEvery day is an opportunity to learn, improve and grow. Start where you are, use what you have and take the next step.\n\nWhat are your thoughts? Share below!\n\n'+makeTagString(t)+' #Inspiration #Growth'
+ );
 }
 
-
-// STORIES
-
-function makeStory() {
-  const topic = document.getElementById('storyTopic').value.trim();
-  if (!topic) return alert('Enter a story topic.');
-
-  display('storyOut',
-`📖 ${topic}
-
-Once upon a time, there lived a little character who was ready for a wonderful adventure.
-
-One beautiful morning, something exciting happened.
-
-Along the way, our little hero met a new friend who needed help.
-
-Together, they faced a little challenge.
-
-With courage, kindness and teamwork, they solved the problem.
-
-THE END 🌟
-
-MORAL:
-Always be kind, brave and helpful.
-
-AGE GROUP:
-1–5 years.`);
+function makeStory(){
+ const t=cleanTopic(document.getElementById('storyTopic').value);
+ if(!t)return alert('Enter a story topic.');
+ display('storyOut',
+ '📖 '+t+'\n\nOnce upon a time, a curious little hero set out on an adventure. Along the way, the hero met a new friend and discovered an unexpected problem. At first, the challenge seemed difficult. But the friends listened, shared ideas and helped one another. Together, they found a kind and clever solution. They returned home proud of what they had learned.\n\nTHE END 🌟\nMORAL: Be kind, brave and helpful.'
+ );
 }
 
+function makeNursery(){
+ const t=cleanTopic(document.getElementById('nurseryTopic').value);
+ if(!t)return alert('Enter a rhyme topic.');
 
-// NURSERY RHYMES
+ const p=getProject(t);
 
-function makeNursery() {
-  const topic = document.getElementById('nurseryTopic').value.trim();
-  if (!topic) return alert('Enter a rhyme topic.');
+ let r=p.counting&&p.farm?
+ 'One little cow says moo, moo, moo!\nTwo fluffy sheep say hello to you!\nThree little ducks go quack, quack, quack!\nFour little horses trot down the track!\nFive little pigs go oink, oink, oink!\nSix yellow chicks say cheep, cheep, cheep!\nSeven little goats jump up and down!\nEight little hens walk around the town!\nNine little calves come out to play!\nTen happy friends shout hooray!'
+ :
+ 'Come along and sing with me,\nThere is so much fun to see!\nClap your hands and tap your feet,\nLearning together is a treat!\nSmile and laugh throughout the day,\nLet us sing and dance and play!';
 
-  const p = getProject(topic);
-
-  let rhyme = '';
-
-  if (p.counting && p.farm) {
-    rhyme = `🎵 COUNTING ON THE FARM 🎵
-
-One little cow says moo, moo, moo!
-Two fluffy sheep say hello to you!
-Three little ducks go quack, quack, quack!
-Four little horses run down the track!
-Five little pigs go oink, oink, oink!
-Six yellow chicks say cheep, cheep, cheep!
-Seven little goats jump up and down!
-Eight little hens walk around the town!
-Nine little calves come out to play!
-Ten happy friends shout hooray!
-
-We counted from one to ten,
-Let's sing our song again!`;
-  } else if (p.christmas) {
-    rhyme = `🎄 CHRISTMAS IS HERE 🎄
-
-Jingle bells are ringing bright,
-Christmas stars are shining tonight.
-
-Santa brings a happy cheer,
-Wonderful Christmas time is here!
-
-Clap your hands and dance around,
-Happy Christmas all around!`;
-  } else {
-    rhyme = `🎵 ${topic} 🎵
-
-Come along and sing with me,
-A happy song for you and me!
-
-Clap your hands and tap your feet,
-Learning together is such a treat!
-
-Smile and laugh throughout the day,
-Let's have fun and sing and play!`;
-  }
-
-  display('nurseryOut',
-`${rhyme}
-
-MELODY:
-Happy, playful children's music.
-
-AGE:
-1–5 years.`);
+ display('nurseryOut',
+ '🎵 '+t+'\n\n'+r+'\n\nMELODY: Happy, playful children’s music.\nAGE: Suitable for young children; adjust to the requested age.'
+ );
 }
 
+function makeAnimation(){
+ const t=cleanTopic(document.getElementById('animationTopic').value);
+ const s=document.getElementById('animationStyle').value;
+ if(!t)return alert('Describe your animation first.');
 
-// ANIMATION
-
-function makeAnimation() {
-  const topic = document.getElementById('animationTopic').value.trim();
-  const style = document.getElementById('animationStyle').value;
-
-  if (!topic) return alert('Describe your animation first.');
-
-  const p = getProject(topic);
-
-  const prompts = p.characters.map((name, i) =>
-    `CHARACTER ${i + 1}: ${name}. Keep the character appearance consistent.`
-  ).join('\n\n');
-
-  display('animationOut',
-`🎨 ANIMATION PROMPTS
-
-TOPIC:
-${topic}
-
-STYLE:
-${style}
-
-CHARACTERS:
-${prompts}
-
-SCENE 1:
-Introduce the setting.
-
-SCENE 2:
-Introduce the characters.
-
-SCENE 3:
-Show the main action.
-
-SCENE 4:
-Show an exciting moment.
-
-SCENE 5:
-Create a happy ending.
-
-VISUAL QUALITY:
-High-quality animation, colourful environment and smooth movements.`);
+ display('animationOut',
+ '🎨 ANIMATION PROMPTS\nTOPIC: '+t+'\nSTYLE: '+s+
+ '\n\n1. OPENING: Establish the location, time, mood and visual style.'+
+ '\n2. INTRODUCTION: Reveal the main subject and its appearance.'+
+ '\n3. ACTION: Show the central action clearly with expressive movement.'+
+ '\n4. HIGH POINT: Show the most exciting or emotional moment.'+
+ '\n5. ENDING: Resolve the action with a memorable final shot.'+
+ '\n\nKeep subject appearance, clothing, colours, proportions and environment consistent across shots.'
+ );
 }
 
+function makeImage(){
+ const t=cleanTopic(document.getElementById('imagePrompt').value);
+ const s=document.getElementById('imageStyle').value;
+ if(!t)return alert('Describe your image first.');
 
-// IMAGE
-
-function makeImage() {
-  const topic = document.getElementById('imagePrompt').value.trim();
-  const style = document.getElementById('imageStyle').value;
-
-  if (!topic) return alert('Describe your image first.');
-
-  display('imageOut',
-`🖼️ IMAGE PROMPT
-
-DESCRIPTION:
-${topic}
-
-STYLE:
-${style}
-
-DETAILS:
-Beautiful lighting, detailed subjects, attractive colours, balanced composition and professional visual quality.
-
-CHARACTER CONSISTENCY:
-Keep the characters and their appearance consistent.`);
+ display('imageOut',
+ '🖼️ IMAGE PROMPT\nCreate an image showing: '+t+
+ '\n\nSTYLE: '+s+
+ '\nCOMPOSITION: Clear focal subject, balanced framing and readable background.'+
+ '\nLIGHTING: Purposeful lighting that suits the mood.'+
+ '\nDETAIL: High-quality textures, thoughtful colour palette and professional finish. Avoid unwanted text, watermarks and distorted details.'
+ );
 }
 
+function makeVideo(){
+ const t=cleanTopic(document.getElementById('videoTopic').value);
+ const s=document.getElementById('videoStyle').value;
+ const f=document.getElementById('videoFormat').value;
+ if(!t)return alert('Describe your video first.');
 
-// VIDEO
-
-function makeVideo() {
-  const topic = document.getElementById('videoTopic').value.trim();
-  const style = document.getElementById('videoStyle').value;
-  const format = document.getElementById('videoFormat').value;
-
-  if (!topic) return alert('Describe your video first.');
-
-  display('videoOut',
-`🎥 VIDEO CREATOR
-
-TITLE:
-${topic}
-
-STYLE:
-${style}
-
-FORMAT:
-${format}
-
-SCENE 1:
-Introduce the setting.
-
-SCENE 2:
-Show the main characters.
-
-SCENE 3:
-Show the main action.
-
-SCENE 4:
-Create an exciting moment.
-
-SCENE 5:
-End with a memorable conclusion.
-
-CAMERA:
-Smooth camera movements.
-
-LIGHTING:
-Beautiful cinematic lighting.
-
-AUDIO:
-Suitable background music and sound effects.
-
-QUALITY:
-High-quality visuals and consistent characters.`);
+ display('videoOut',
+ '🎥 VIDEO PROMPT\nSUBJECT: '+t+
+ '\nSTYLE: '+s+
+ '\nFORMAT: '+f+
+ '\n\nSHOT 1: Establish the location and atmosphere.'+
+ '\nSHOT 2: Introduce the subject.'+
+ '\nSHOT 3: Show the main action.'+
+ '\nSHOT 4: Build to the key moment.'+
+ '\nSHOT 5: End with a clear visual conclusion.'+
+ '\n\nCAMERA: Smooth intentional movement.'+
+ '\nLIGHTING: Match the mood and time of day.'+
+ '\nAUDIO: Suitable music, dialogue and sound effects.'+
+ '\nCONTINUITY: Keep subjects and setting consistent.'
+ );
 }
 
-
-// SERVICE WORKER
-
-if ('serviceWorker' in navigator) {
-  window.addEventListener('load', () => {
-    navigator.serviceWorker.register('./sw.js')
-      .catch(error => console.log('Service worker error:', error));
-  });
+if('serviceWorker' in navigator){
+ window.addEventListener('load',()=>{
+  navigator.serviceWorker.register('./sw.js')
+   .catch(e=>console.log('Service worker error:',e));
+ });
 }
-
 </script>
-
 </body>
 </html>
