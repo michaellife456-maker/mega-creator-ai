@@ -541,13 +541,29 @@ if(chosen.includes('story')){
 }
 
  if(chosen.includes('image')){
-  out+='━━━━━━━━━━━━━━━━\n🖼️ IMAGE PROMPTS\n━━━━━━━━━━━━━━━━\n';
-  out+='IMAGE 1: A cinematic establishing image of '+setting+'.\n\n';
-  out+='IMAGE 2: A detailed character portrait of '+main+' in the story world.\n\n';
-  out+='IMAGE 3: '+main+' and '+friend+' together during an important moment in the story.\n\n';
-  out+='IMAGE 4: An expressive image showing the main challenge.\n\n';
-  out+='IMAGE 5: A beautiful final scene showing the conclusion of the story.\n\n';
- }
+  out+='━━━━━━━━━━━━━━━━\n🖼️ PROFESSIONAL IMAGE GENERATION PROMPTS\n━━━━━━━━━━━━━━━━\n';
+
+  out+='IMAGE 1 — STORY ENVIRONMENT\n';
+  out+='PROMPT: Create a detailed image of '+p.setting+'. Show beautiful scenery, rich details, attractive lighting and a professional composition. Story title: '+p.title+'.\n\n';
+
+  out+='IMAGE 2 — MAIN CHARACTER\n';
+  out+='PROMPT: Create a detailed character portrait of '+p.cast[0]+'. Give the character a memorable appearance, expressive face, distinctive clothing and a clear personality. Style: '+(p.kids?'colourful 3D animated cartoon':'cinematic professional artwork')+'.\n\n';
+
+  out+='IMAGE 3 — FRIENDS TOGETHER\n';
+  out+='PROMPT: Show '+p.cast.join(', ')+' together in '+p.setting+'. Give every character a unique appearance and keep their designs consistent.\n\n';
+
+  out+='IMAGE 4 — THE MAIN CHALLENGE\n';
+  out+='PROMPT: Illustrate an exciting moment showing '+p.problem+'. Capture the characters’ emotions, body language and the atmosphere of the scene.\n\n';
+
+  out+='IMAGE 5 — THE HAPPY ENDING\n';
+  out+='PROMPT: Create a beautiful final illustration of '+p.cast[0]+' and friends celebrating in '+p.setting+'. Use attractive lighting, detailed backgrounds and a memorable composition.\n\n';
+
+  out+='IMAGE STYLE SETTINGS:\n';
+  out+='COMPOSITION: Professional cinematic composition.\n';
+  out+='LIGHTING: Detailed, balanced lighting.\n';
+  out+='QUALITY: High-resolution visual detail.\n';
+  out+='CONTINUITY: Keep character faces, clothing, colours and proportions consistent across all images.\n\n';
+}
 
  if(chosen.includes('caption')){
   out+='━━━━━━━━━━━━━━━━\n✍️ CAPTION / DESCRIPTION\n━━━━━━━━━━━━━━━━\n';
