@@ -268,11 +268,27 @@ button:hover { opacity:.85; }
   <div id="videoOut" class="output hidden"></div>
   </section>
 
-  <section id="images" class="hidden">
+<section id="images" class="hidden">
   <h2>AI Image Creator 🖼️</h2>
   <textarea id="imagePrompt" placeholder="Describe the image you want to create"></textarea>
   <button onclick="makeImage()">Generate Image 🎨</button>
   <div id="imageOut" class="output hidden"></div>
+</section>
+
+<section id="video" class="hidden">
+  <h2>AI Video Creator 🎥</h2>
+  <textarea id="videoTopic" placeholder="Describe the video you want to create"></textarea>
+
+  <select id="videoStyle">
+    <option value="3D cartoon animation">3D Cartoon Animation</option>
+    <option value="Realistic cinematic">Realistic Cinematic</option>
+    <option value="Children's animation">Children's Animation</option>
+    <option value="Comedy">Comedy</option>
+    <option value="Music video">Music Video</option>
+  </select>
+
+  <button onclick="makeVideo()">Create Video Prompts 🎬</button>
+  <div id="videoOut" class="output hidden"></div>
 </section>
 
 <section id="video" class="hidden">
