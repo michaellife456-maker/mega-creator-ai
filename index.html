@@ -699,6 +699,23 @@ function makeVideo(){
 
  if(!t)return alert('Describe your video first.');
 
+ display('videoOut',
+ '🎬 PROFESSIONAL VIDEO PRODUCTION PLAN\n\n'+
+ 'VIDEO SUBJECT:\n'+t+'\n\n'+
+ 'VISUAL STYLE:\n'+s+'\n\n'+
+ 'VIDEO FORMAT:\n'+f+'\n\n'+
+ 'SCENE 1 — OPENING:\nEstablish the location and atmosphere.\n\n'+
+ 'SCENE 2 — INTRODUCTION:\nIntroduce the main characters or subjects.\n\n'+
+ 'SCENE 3 — MAIN ACTION:\nShow the main activity with natural movements.\n\n'+
+ 'SCENE 4 — KEY MOMENT:\nShow the most exciting or emotional moment.\n\n'+
+ 'SCENE 5 — FINAL SCENE:\nCreate a memorable conclusion.\n\n'+
+ 'CAMERA: Wide shots, medium shots and close-ups.\n'+
+ 'LIGHTING: Professional lighting suitable for the mood.\n'+
+ 'AUDIO: Suitable music, dialogue and sound effects.\n'+
+ 'CONTINUITY: Keep characters and locations consistent.'
+ );
+}
+ 
  if('serviceWorker' in navigator){
  window.addEventListener('load',()=>{
   navigator.serviceWorker.register('./sw.js')
