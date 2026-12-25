@@ -461,13 +461,44 @@ if(chosen.includes('story')){
  }
 
  if(chosen.includes('scenes')){
-  out+='━━━━━━━━━━━━━━━━\n🎞️ SCENE BREAKDOWN\n━━━━━━━━━━━━━━━━\n';
-  out+='SCENE 1 — OPENING:\nIntroduce the setting, main characters and the world of '+topic+'.\n\n';
-  out+='SCENE 2 — THE BEGINNING:\nShow the characters starting their journey and explaining their goal.\n\n';
-  out+='SCENE 3 — THE CHALLENGE:\nShow how '+problem+'. Build emotion, excitement or humour.\n\n';
-  out+='SCENE 4 — THE SOLUTION:\nThe characters work together. '+solution+'\n\n';
-  out+='SCENE 5 — THE ENDING:\nShow the result, a satisfying final moment and the lesson learned.\n\n';
- }
+  out+='━━━━━━━━━━━━━━━━\n🎬 PROFESSIONAL SCENE BREAKDOWN\n━━━━━━━━━━━━━━━━\n';
+
+  out+='SCENE 1 — OPENING\n';
+  out+='LOCATION: '+p.setting+'\n';
+  out+='CAMERA: Wide establishing shot showing the environment.\n';
+  out+='ACTION: Introduce '+p.cast[0]+' and the other characters.\n';
+  out+='DIALOGUE: '+p.cast[0]+': "Welcome to our wonderful adventure!"\n';
+  out+='SOUND: Gentle background music and natural environment sounds.\n\n';
+
+  out+='SCENE 2 — INTRODUCTION\n';
+  out+='LOCATION: A place inside the story world.\n';
+  out+='CAMERA: Medium shots showing the characters talking.\n';
+  out+='ACTION: The characters explain their plans and begin their journey.\n';
+  out+='DIALOGUE: '+p.cast[1]+': "Let us work together!"\n';
+  out+='SOUND: Cheerful background music.\n\n';
+
+  out+='SCENE 3 — THE CHALLENGE\n';
+  out+='LOCATION: The place where the problem happens.\n';
+  out+='CAMERA: Close-ups showing the characters’ reactions.\n';
+  out+='ACTION: '+p.problem+'. The characters become determined to solve it.\n';
+  out+='DIALOGUE: '+p.cast[0]+': "We must find a way to fix this!"\n';
+  out+='SOUND: Music builds suspense and excitement.\n\n';
+
+  out+='SCENE 4 — THE SOLUTION\n';
+  out+='LOCATION: The place where the characters solve the problem.\n';
+  out+='CAMERA: Moving shots showing teamwork and action.\n';
+  out+='ACTION: The characters cooperate and discover a solution.\n';
+  out+='DIALOGUE: '+p.cast[1]+': "We did it together!"\n';
+  out+='SOUND: Exciting music changes to a happy tune.\n\n';
+
+  out+='SCENE 5 — THE ENDING\n';
+  out+='LOCATION: A beautiful final setting.\n';
+  out+='CAMERA: Wide shot followed by a final close-up.\n';
+  out+='ACTION: Everyone celebrates the happy ending.\n';
+  out+='DIALOGUE: '+p.cast[0]+': "Together, we can achieve great things!"\n';
+  out+='LESSON: '+p.lesson+'\n';
+  out+='SOUND: Happy ending music and a gentle fade-out.\n\n';
+}
 
  if(chosen.includes('lyrics')){
   out+='━━━━━━━━━━━━━━━━\n🎵 SONG / LYRICS\n━━━━━━━━━━━━━━━━\n';
