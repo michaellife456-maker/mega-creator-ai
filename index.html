@@ -4,8 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#080808">
-<meta name="description" content="MEGA CREATOR AI - Your creative studio for social media, stories, nursery rhymes and video ideas.">
-
+<meta name="description" content="MEGA CREATOR AI - Your worldwide creative studio.">
 <link rel="manifest" href="manifest.json">
 
 <title>MEGA CREATOR AI</title>
@@ -138,8 +137,42 @@ footer {
   font-size: 13px;
 }
 
+.checklist {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin: 15px 0;
+}
+
+.checkitem {
+  background: #222;
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid #444;
+}
+
+.checkitem label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+}
+
+.checkitem input {
+  width: auto;
+  margin: 0;
+}
+
+.primary {
+  width: 100%;
+  margin-top: 10px;
+  padding: 16px;
+  font-size: 16px;
+}
+
 @media(max-width: 380px) {
-  .menu {
+  .menu,
+  .checklist {
     grid-template-columns: 1fr;
   }
 
@@ -167,6 +200,16 @@ footer {
 
 <p>Create amazing content and bring your ideas to life.</p>
 
+<div class="card">
+<h3>🌍 MEGA AI ALL-IN-ONE CREATOR</h3>
+<p>Type your idea once. Create stories, scripts, lyrics, captions, image prompts and much more.</p>
+<button class="primary" onclick="show('allinone')">
+🚀 CREATE ANYTHING WITH MEGA AI
+</button>
+</div>
+
+<h2>Choose Your Creative Tool</h2>
+
 <div class="menu">
 
 <button onclick="show('caption')">✍️ Captions</button>
@@ -193,13 +236,73 @@ footer {
 
 <div class="card">
 <h3>✨ Create Something Amazing</h3>
-<p>Choose any creative tool above and start creating.</p>
+<p>Choose any creative tool and start creating.</p>
 </div>
 
 </section>
 
 
-<!-- CAPTION GENERATOR -->
+<!-- ALL IN ONE CREATOR -->
+
+<section id="allinone" class="hidden">
+
+<h2>🌍 MEGA AI ALL-IN-ONE CREATOR</h2>
+
+<p>Describe everything you want to create in one instruction.</p>
+
+<textarea id="allTopic"
+placeholder="Example: Create a 2-minute Christmas cartoon for children aged 1–5. Include a farmer, cow, sheep and duck. Write the story, nursery rhyme, lyrics, video script, characters and animation scenes."></textarea>
+
+<h3>What should MEGA AI create?</h3>
+
+<p class="small">All options are selected automatically. Untick anything you don't need.</p>
+
+<div class="checklist">
+
+<div class="checkitem">
+<label><input type="checkbox" class="allChoice" value="story" checked> 📖 Story</label>
+</div>
+
+<div class="checkitem">
+<label><input type="checkbox" class="allChoice" value="lyrics" checked> 🎵 Lyrics and Rhyme</label>
+</div>
+
+<div class="checkitem">
+<label><input type="checkbox" class="allChoice" value="script" checked> 🎬 Video Script</label>
+</div>
+
+<div class="checkitem">
+<label><input type="checkbox" class="allChoice" value="characters" checked> 👥 Characters</label>
+</div>
+
+<div class="checkitem">
+<label><input type="checkbox" class="allChoice" value="animation" checked> 🎨 Animation Scenes</label>
+</div>
+
+<div class="checkitem">
+<label><input type="checkbox" class="allChoice" value="image" checked> 🖼️ Image Prompts</label>
+</div>
+
+<div class="checkitem">
+<label><input type="checkbox" class="allChoice" value="caption" checked> ✍️ Social Captions</label>
+</div>
+
+<div class="checkitem">
+<label><input type="checkbox" class="allChoice" value="hashtags" checked> # Hashtags</label>
+</div>
+
+</div>
+
+<button class="primary" onclick="generateEverything()">
+🚀 CREATE EVERYTHING
+</button>
+
+<div id="allOutput" class="output hidden"></div>
+
+</section>
+
+
+<!-- CAPTIONS -->
 
 <section id="caption" class="hidden">
 
@@ -220,11 +323,7 @@ footer {
 
 <h2>🔥 Motivational Quotes</h2>
 
-<input
-  type="text"
-  id="quoteType"
-  placeholder="Enter any topic, e.g. Discipline, Love, Success"
->
+<input type="text" id="quoteType" placeholder="Enter any topic, e.g. Discipline, Love, Success">
 
 <button onclick="makeQuote()">Generate Quote</button>
 
@@ -246,6 +345,7 @@ footer {
 <option>YouTube Shorts</option>
 <option>Instagram Reels</option>
 <option>Facebook</option>
+<option>YouTube</option>
 </select>
 
 <button onclick="makeScript()">Create Script</button>
@@ -315,13 +415,13 @@ footer {
 </section>
 
 
-<!-- ANIMATION PROMPTS -->
+<!-- ANIMATION -->
 
 <section id="animation" class="hidden">
 
 <h2>🎨 Animation Prompt Creator</h2>
 
-<textarea id="animationTopic" placeholder="Describe the cartoon or animation you want to create"></textarea>
+<textarea id="animationTopic" placeholder="Describe your animation"></textarea>
 
 <select id="animationStyle">
 <option>3D Cartoon Animation</option>
@@ -410,32 +510,22 @@ Create. Inspire. Grow.
 // NAVIGATION
 
 function show(id) {
-
   document.querySelectorAll('.container section').forEach(section => {
     section.classList.add('hidden');
   });
 
   document.getElementById(id).classList.remove('hidden');
-
   window.scrollTo(0, 0);
 }
 
 function goHome() {
-
-  document.querySelectorAll('.container section').forEach(section => {
-    section.classList.add('hidden');
-  });
-
-  document.getElementById('home').classList.remove('hidden');
-
-  window.scrollTo(0, 0);
+  show('home');
 }
 
 
 // DISPLAY AND COPY
 
 function display(id, text) {
-
   const output = document.getElementById(id);
 
   output.replaceChildren();
@@ -444,11 +534,8 @@ function display(id, text) {
   content.textContent = text;
 
   const copyButton = document.createElement('button');
-
   copyButton.textContent = '📋 Copy Content';
-
   copyButton.style.marginTop = '15px';
-
   copyButton.onclick = () => copyText(text);
 
   output.appendChild(content);
@@ -458,21 +545,14 @@ function display(id, text) {
 }
 
 function copyText(text) {
-
   if (navigator.clipboard && window.isSecureContext) {
-
     navigator.clipboard.writeText(text)
       .then(() => alert('Copied successfully! 🎉'))
       .catch(() => alert('Please select and copy the text manually.'));
-
   } else {
-
     const box = document.createElement('textarea');
-
     box.value = text;
-
     document.body.appendChild(box);
-
     box.select();
 
     try {
@@ -487,10 +567,224 @@ function copyText(text) {
 }
 
 
-// CAPTION GENERATOR
+// ALL-IN-ONE CREATOR
+
+function generateEverything() {
+
+  const topic = document.getElementById('allTopic').value.trim();
+
+  if (!topic) {
+    alert('Please describe what you want MEGA AI to create.');
+    return;
+  }
+
+  const selected = Array.from(
+    document.querySelectorAll('.allChoice:checked')
+  ).map(item => item.value);
+
+  if (selected.length === 0) {
+    alert('Please select at least one type of content.');
+    return;
+  }
+
+  let result = `🌍 MEGA CREATOR AI
+ALL-IN-ONE CREATION
+
+YOUR IDEA:
+${topic}
+
+`;
+
+  if (selected.includes('story')) {
+    result += `
+━━━━━━━━━━━━━━━━
+📖 COMPLETE STORY
+━━━━━━━━━━━━━━━━
+
+Once upon a time, there was a wonderful world where ${topic}.
+
+One beautiful day, an exciting adventure began.
+
+The main characters discovered something special. They worked together, faced a challenge and learned the importance of courage, kindness and friendship.
+
+After their adventure, everyone celebrated their success.
+
+THE END 🌟
+
+MORAL:
+Believe in yourself, help others and never stop learning.
+
+`;
+  }
+
+  if (selected.includes('lyrics')) {
+    result += `
+━━━━━━━━━━━━━━━━
+🎵 SONG AND LYRICS
+━━━━━━━━━━━━━━━━
+
+Come along and sing with me,
+Let's explore the world happily!
+
+Every day is full of fun,
+Learning together, everyone!
+
+Clap your hands and tap your feet,
+Life is such a lovely treat!
+
+Sing together, laugh and play,
+Let's enjoy this special day!
+
+MELODY:
+Happy, cheerful and memorable children's music.
+
+`;
+  }
+
+  if (selected.includes('script')) {
+    result += `
+━━━━━━━━━━━━━━━━
+🎬 VIDEO SCRIPT
+━━━━━━━━━━━━━━━━
+
+TITLE:
+${topic}
+
+HOOK:
+"Get ready for something amazing!"
+
+SCENE 1 - INTRODUCTION:
+Introduce the topic and welcome the audience.
+
+SCENE 2 - MAIN ACTION:
+Show the characters and activities.
+
+SCENE 3 - EXCITING MOMENT:
+Create an interesting and memorable moment.
+
+SCENE 4 - CONCLUSION:
+End with a satisfying conclusion.
+
+ENDING:
+"Follow for more amazing content!"
+
+`;
+  }
+
+  if (selected.includes('characters')) {
+    result += `
+━━━━━━━━━━━━━━━━
+👥 CHARACTER DESCRIPTIONS
+━━━━━━━━━━━━━━━━
+
+MAIN CHARACTER:
+A friendly, expressive and memorable character connected to the topic.
+
+SUPPORTING CHARACTER:
+A cheerful companion who helps move the story forward.
+
+ADDITIONAL CHARACTERS:
+Create suitable supporting characters based on the idea.
+
+CHARACTER STYLE:
+Keep faces, clothing, colours and appearances consistent throughout the project.
+
+`;
+  }
+
+  if (selected.includes('animation')) {
+    result += `
+━━━━━━━━━━━━━━━━
+🎨 ANIMATION SCENE PROMPTS
+━━━━━━━━━━━━━━━━
+
+SCENE 1:
+A beautiful opening scene introducing ${topic}.
+
+SCENE 2:
+Introduce the main characters with clear expressions.
+
+SCENE 3:
+Show the characters performing the main activities.
+
+SCENE 4:
+Create an exciting moment with expressive movements.
+
+SCENE 5:
+End with a beautiful and memorable conclusion.
+
+ANIMATION STYLE:
+High-quality 3D cartoon animation, colourful environment, smooth movements and consistent characters.
+
+`;
+  }
+
+  if (selected.includes('image')) {
+    result += `
+━━━━━━━━━━━━━━━━
+🖼️ IMAGE GENERATION PROMPTS
+━━━━━━━━━━━━━━━━
+
+Create a beautiful image based on:
+
+${topic}
+
+STYLE:
+High-quality digital artwork.
+
+DETAILS:
+Beautiful lighting, detailed characters, attractive colours, balanced composition and professional visual quality.
+
+`;
+  }
+
+  if (selected.includes('caption')) {
+    result += `
+━━━━━━━━━━━━━━━━
+✍️ SOCIAL MEDIA CAPTION
+━━━━━━━━━━━━━━━━
+
+✨ Something amazing is happening!
+
+Discover the wonderful world of ${topic}.
+
+Enjoy the journey, share the experience and spread the happiness!
+
+What do you think? Share your thoughts below!
+
+`;
+  }
+
+  if (selected.includes('hashtags')) {
+    const clean = topic
+      .replace(/[^a-zA-Z0-9 ]/g, '')
+      .trim()
+      .split(/\s+/)
+      .join('');
+
+    result += `
+━━━━━━━━━━━━━━━━
+# HASHTAGS
+━━━━━━━━━━━━━━━━
+
+#${clean} #MegaCreatorAI #CreativeIdeas #ContentCreator #Entertainment #Trending #DigitalCreator #Explore
+
+`;
+  }
+
+  result += `
+━━━━━━━━━━━━━━━━
+CREATED WITH MEGA CREATOR AI
+Create. Inspire. Grow.
+`;
+
+  display('allOutput', result);
+}
+
+
+// CAPTIONS
 
 function makeCaption() {
-
   const topic = document.getElementById('captionTopic').value.trim();
 
   if (!topic) return alert('Enter a topic first!');
@@ -544,13 +838,9 @@ const quotes = {
 };
 
 function makeQuote() {
-  const input = document.getElementById('quoteType');
-  const topic = input.value.trim().toLowerCase();
+  const topic = document.getElementById('quoteType').value.trim().toLowerCase();
 
-  if (!topic) {
-    alert("Please enter a topic first.");
-    return;
-  }
+  if (!topic) return alert('Please enter a topic first.');
 
   const list = quotes[topic];
 
@@ -566,12 +856,10 @@ function makeQuote() {
 }
 
 
-// VIDEO SCRIPT CREATOR
+// VIDEO SCRIPT
 
 function makeScript() {
-
   const topic = document.getElementById('scriptTopic').value.trim();
-
   const platform = document.getElementById('platform').value;
 
   if (!topic) return alert('Enter your video topic!');
@@ -598,9 +886,7 @@ SCENE 4: CONCLUSION
 End with a satisfying conclusion.
 
 ENDING:
-"Follow for more amazing content!"
-
-`;
+"Follow for more amazing content!"`;
 
   display('scriptOut', script);
 }
@@ -609,7 +895,6 @@ ENDING:
 // HASHTAGS
 
 function makeHashtags() {
-
   const topic = document.getElementById('hashTopic').value.trim();
 
   if (!topic) return alert('Enter a topic!');
@@ -629,7 +914,6 @@ function makeHashtags() {
 // SOCIAL POSTS
 
 function makePost() {
-
   const topic = document.getElementById('postTopic').value.trim();
 
   if (!topic) return alert('Enter a topic!');
@@ -651,14 +935,13 @@ What are your thoughts? Share below! 👇
 // CHILDREN'S STORIES
 
 function makeStory() {
-
   const topic = document.getElementById('storyTopic').value.trim();
 
   if (!topic) return alert('Enter a story topic!');
 
   const title = topic.replace(/[.!?]+$/, '');
 
-  let story = `📖 ${title}
+  const story = `📖 ${title}
 
 Once upon a time, there lived a little character who was ready for a wonderful adventure.
 
@@ -689,19 +972,15 @@ AGE GROUP:
 // NURSERY RHYMES
 
 function makeNursery() {
-
   const topic = document.getElementById('nurseryTopic').value.trim();
 
   if (!topic) return alert('Enter a rhyme topic!');
 
   const counting = /count|number|1 to 10/i.test(topic);
 
-  let rhyme = `🎵 ${topic} 🎵
-
-`;
+  let rhyme = `🎵 ${topic} 🎵\n\n`;
 
   if (counting) {
-
     rhyme += `Come along and sing with me,
 Let's count together happily!
 
@@ -732,7 +1011,6 @@ Clap your hands and stomp your feet,
 Learning numbers is such a treat!`;
 
   } else {
-
     rhyme += `Come along and sing with me,
 A happy song for you and me!
 
@@ -741,7 +1019,6 @@ Learning together is such a treat!
 
 Smile and laugh throughout the day,
 Let's have fun and sing and play!`;
-
   }
 
   rhyme += `
@@ -759,9 +1036,7 @@ Happy, playful children's music.
 // ANIMATION PROMPTS
 
 function makeAnimation() {
-
   const topic = document.getElementById('animationTopic').value.trim();
-
   const style = document.getElementById('animationStyle').value;
 
   if (!topic) return alert('Describe your animation first!');
@@ -790,20 +1065,16 @@ SCENE 5: FINAL SCENE
 End with a beautiful and memorable conclusion.
 
 VISUAL QUALITY:
-High-quality animation, attractive colours, smooth movement and consistent character designs.
-
-`;
+High-quality animation, attractive colours, smooth movement and consistent character designs.`;
 
   display('animationOut', prompts);
 }
 
 
-// IMAGE PROMPT CREATOR
+// IMAGE PROMPTS
 
 function makeImage() {
-
   const topic = document.getElementById('imagePrompt').value.trim();
-
   const style = document.getElementById('imageStyle').value;
 
   if (!topic) return alert('Describe your image first!');
@@ -821,22 +1092,17 @@ Create a beautiful, high-quality image.
 
 Use attractive lighting, detailed subjects, balanced composition and professional visual quality.
 
-Make the image visually appealing and suitable for its intended audience.
-
-`;
+Make the image visually appealing and suitable for its intended audience.`;
 
   display('imageOut', prompt);
 }
 
 
-// VIDEO PROMPT CREATOR
+// VIDEO PROMPTS
 
 function makeVideo() {
-
   const topic = document.getElementById('videoTopic').value.trim();
-
   const style = document.getElementById('videoStyle').value;
-
   const format = document.getElementById('videoFormat').value;
 
   if (!topic) return alert('Describe your video first!');
@@ -874,9 +1140,7 @@ AUDIO:
 Choose suitable background music and sound effects.
 
 QUALITY:
-High-quality visuals, smooth transitions and consistent characters.
-
-`;
+High-quality visuals, smooth transitions and consistent characters.`;
 
   display('videoOut', prompt);
 }
@@ -885,15 +1149,11 @@ High-quality visuals, smooth transitions and consistent characters.
 // SERVICE WORKER
 
 if ('serviceWorker' in navigator) {
-
   window.addEventListener('load', () => {
-
     navigator.serviceWorker.register('./sw.js')
       .then(() => console.log('MEGA CREATOR AI is ready!'))
       .catch(error => console.log('Service worker error:', error));
-
   });
-
 }
 
 </script>
