@@ -344,6 +344,7 @@ function getProject(topic){
 function generateEverything(){
  const topic=cleanTopic(document.getElementById('allTopic').value);
 const chosen=getChosenSections();
+if(chosen.length===0)return alert('Please select at least one output.');
  
  if(!topic)return alert('Please describe what you want to create.');
 
