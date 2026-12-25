@@ -370,7 +370,8 @@ function getProject(topic){
  
 function generateEverything(){
  const topic=cleanTopic(document.getElementById('allTopic').value);
-
+const chosen=getChosenSections();
+ 
  if(!topic)return alert('Please describe what you want to create.');
 
  
