@@ -501,11 +501,41 @@ if(chosen.includes('story')){
 }
 
  if(chosen.includes('lyrics')){
-  out+='━━━━━━━━━━━━━━━━\n🎵 SONG / LYRICS\n━━━━━━━━━━━━━━━━\n';
-  out+='VERSE 1:\nCome along, let us begin,\nA brand-new day, a chance to win.\nStep by step, we find our way,\nLearning something new today.\n\n';
-  out+='CHORUS:\nWe can dream, we can try,\nReach our goals and touch the sky.\nHand in hand, we will go,\nThere is so much more to know!\n\n';
-  out+='VERSE 2:\nWhen the road is not so clear,\nWe can face it without fear.\nWith a friend beside our side,\nWe can take the world in stride.\n\n';
- }
+  out+='━━━━━━━━━━━━━━━━\n🎵 ORIGINAL SONG / LYRICS\n━━━━━━━━━━━━━━━━\n';
+
+  out+='SONG TITLE: '+p.title+'\n';
+  out+='THEME: '+p.lesson+'\n\n';
+
+  out+='VERSE 1:\n';
+  out+='A brand-new day is shining bright,\n';
+  out+='We are ready for delight.\n';
+  out+='With '+p.cast[0]+' leading the way,\n';
+  out+='We will make the most of today.\n\n';
+
+  out+='CHORUS:\n';
+  out+='Come together, sing along,\n';
+  out+='Every heart can share a song.\n';
+  out+='Dream together, reach up high,\n';
+  out+='Let our happy spirits fly!\n\n';
+
+  out+='VERSE 2:\n';
+  out+='When a challenge comes our way,\n';
+  out+='We will never run away.\n';
+  out+='With our friends, we stand up tall,\n';
+  out+='Working together, we can do it all.\n\n';
+
+  out+='FINAL CHORUS:\n';
+  out+='Come together, sing along,\n';
+  out+='Friendship makes our hearts strong.\n';
+  out+='Every day brings something new,\n';
+  out+='There is nothing we cannot do!\n\n';
+
+  out+='MUSIC STYLE:\n';
+  out+=(p.kids?'Cheerful children’s nursery-rhyme music with playful melodies.':'Emotional and uplifting music suitable for the story.')+'\n\n';
+
+  out+='SOUND EFFECTS: Add suitable sounds that match the story.\n';
+  out+='VOICE: Clear, expressive and easy to understand.\n\n';
+}
 
  if(chosen.includes('animation')){
   out+='━━━━━━━━━━━━━━━━\n🎨 PROFESSIONAL ANIMATION PROMPTS\n━━━━━━━━━━━━━━━━\n';
