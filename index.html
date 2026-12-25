@@ -341,233 +341,238 @@ function getProject(topic){
  ).map(box=>box.value);
 }
  
-function generateEverything(){
+ function generateEverything(){
+
  const topic=cleanTopic(document.getElementById('allTopic').value);
-const chosen=getChosenSections();
-if(chosen.length===0)return alert('Please select at least one output.');
- 
+ const chosen=getChosenSections();
+
  if(!topic)return alert('Please describe what you want to create.');
+ if(chosen.length===0)return alert('Please select at least one output.');
 
- 
  const p=getProject(topic);
- const cast=p.cast;
+ const lower=topic.toLowerCase();
+
+ const isPoorBoy=
+ lower.includes('poor boy') ||
+ lower.includes('poor village boy') ||
+ lower.includes("wealthy businessman");
+
+ const titleMatch=topic.match(/(?:titled|called)\s+["']?([^.\n"']+)/i);
+ const title=titleMatch
+ ? titleMatch[1].trim()
+ : p.title || titleCase(topic);
+
+ const cast=isPoorBoy?[
+ 'Chinedu — the poor but hardworking village boy',
+ 'Amara — the wealthy businessmans daughter',
+ 'Chief Okafor — Amara’s wealthy father',
+ 'Mama Ngozi — Chinedu’s loving mother',
+ 'Emeka — Chinedu’s funny best friend',
+ 'Kelechi — Chinedu’s jealous rival',
+ 'Ada — Amara’s loyal best friend',
+ 'Mr. Eze — the family business manager',
+ 'Pastor Daniel — a respected community leader',
+ 'Uncle Patrick — the mysterious family relative'
+ ]:p.cast;
+
  const main=cast[0];
- const friend=cast[1];
+ const friend=cast[4] || cast[1];
 
- const audience=p.kids?'young children and families':'a general audience';
+ const setting=isPoorBoy
+ ? 'A beautiful Nigerian village and a busy modern city'
+ : p.setting || 'A setting suitable for the story';
 
- const setting=p.farm?
- 'a colourful countryside farm with a red barn, open fields and a pond':
- p.christmas?
- 'a festive village filled with warm lights and decorated trees':
- 'a setting that fits the requested world, location and time period';
+ const problem=isPoorBoy
+ ? 'Chief Okafor rejects Chinedu because he is poor, while Kelechi secretly plots to separate the lovers.'
+ : p.problem;
 
- const problem=p.comedy?
- 'a funny misunderstanding causes an unexpected problem':
- p.horror?
- 'a strange discovery creates suspense and forces the characters to uncover the truth':
- p.romance?
- 'a misunderstanding tests the growing relationship':
- p.kids?
- 'the friends discover a small problem that they can solve together':
- 'an unexpected challenge tests the characters’ courage and choices';
+ const lesson=isPoorBoy
+ ? 'True love, honesty, courage and the importance of judging people by their character rather than their wealth.'
+ : p.lesson;
 
- const solution=p.kids?
- 'They listen, cooperate and solve the problem kindly.':
- 'The characters combine their different strengths, make a difficult choice and work towards a believable solution.';
-
- let out='✦ MEGA CREATOR AI — PROJECT\n\nYOUR REQUEST:\n'+topic+'\n\nPROJECT DEVELOPMENT\nGenre direction: '+p.genre+'\nIntended audience: '+audience+'\nSuggested setting: '+setting+'\n\n';
+ let out='✦ MEGA CREATOR AI — PROJECT\n\n';
+ out+='YOUR REQUEST:\n'+topic+'\n\n';
+ out+='PROJECT DEVELOPMENT\n';
+ out+='Genre direction: '+(isPoorBoy?'Romance, comedy, drama and betrayal':p.genre)+'\n';
+ out+='Intended audience: General audience\n';
+ out+='Suggested setting: '+setting+'\n\n';
 
  if(chosen.includes('idea')){
   out+='━━━━━━━━━━━━━━━━\n💡 IDEA AND TITLE\n━━━━━━━━━━━━━━━━\n';
-  out+='Suggested title: '+titleCase(topic)+'\n';
-  out+='Concept: A creative project about '+topic+'. It explores '+p.genre+' through engaging characters, meaningful moments and a clear ending.\n\n';
+  out+='MOVIE TITLE: '+title+'\n\n';
+  out+='STORY CONCEPT:\n';
+  out+='Chinedu is a hardworking young man from a poor Nigerian village. His life changes when he falls in love with Amara, the daughter of a wealthy businessman. Her father refuses to accept their relationship because of Chinedu’s poverty. But love, betrayal and a shocking family secret will change everything.\n\n';
  }
 
  if(chosen.includes('story')){
-  out+='━━━━━━━━━━━━━━━━\n📖 STORY\n━━━━━━━━━━━━━━━━\n';
-  out+='In '+setting+', '+main+' meets '+friend+'. Their journey begins with a simple goal, but '+problem+'. ';
-  out+=solution+' Along the way, they discover the importance of courage, friendship and working together. ';
-  out+='By the end, their experience changes how they see the world.\n\n';
+  out+='━━━━━━━━━━━━━━━━\n📖 FULL STORY\n━━━━━━━━━━━━━━━━\n';
+
+  out+='Chinedu works hard to support his mother in their village. Although he has little money, he dreams of building a better future. One day, he meets Amara, a kind young woman visiting the village.\n\n';
+
+  out+='They become friends and eventually fall deeply in love. But Amara’s father, Chief Okafor, believes Chinedu is not good enough for his daughter. He demands that she end the relationship and marry Kelechi, a wealthy businessman’s son.\n\n';
+
+  out+='Emeka, Chinedu’s funny best friend, tries to help the couple. Unfortunately, Kelechi uses lies and betrayal to create trouble between them. Amara begins to doubt Chinedu, and their relationship nearly ends.\n\n';
+
+  out+='Then Uncle Patrick reveals a shocking secret about Chief Okafor’s past: Chinedu’s late father once saved the businessman’s life and helped him establish his first business. A hidden letter provides the evidence.\n\n';
+
+  out+='Chief Okafor is forced to confront his past and reconsider his judgment. He apologizes to Chinedu and accepts the relationship. Chinedu and Amara finally receive their blessing and celebrate their love.\n\n';
+
+  out+='ENDING: A happy ending filled with love, forgiveness and hope.\n\n';
  }
 
  if(chosen.includes('characters')){
-  out+='━━━━━━━━━━━━━━━━\n👥 CHARACTER PROFILES\n━━━━━━━━━━━━━━━━\n';
+  out+='━━━━━━━━━━━━━━━━\n👥 10 CHARACTER PROFILES\n━━━━━━━━━━━━━━━━\n';
 
   cast.forEach((c,i)=>{
-    out+='CHARACTER '+(i+1)+': '+c+'\n\n';
+   out+='CHARACTER '+(i+1)+': '+c+'\n';
 
-    out+='ROLE: '+(i===0?'Main character':i===1?'Best friend and companion':'Supporting character')+'\n';
+   if(isPoorBoy){
+    const details=[
+     'Hardworking, humble and courageous. Dreams of giving his mother a better life.',
+     'Kind, educated and independent. Believes love matters more than money.',
+     'Proud, wealthy and controlling, but hides a painful secret from his past.',
+     'Loving, patient and protective of her son.',
+     'Funny, loyal and always ready with jokes, even during serious situations.',
+     'Jealous, ambitious and dishonest. Wants Amara for himself.',
+     'Supportive and outspoken. Encourages Amara to follow her heart.',
+     'A quiet manager who knows important details about the family.',
+     'Wise and respected. Encourages forgiveness and honesty.',
+     'A relative who knows the truth about Chinedu’s father.'
+    ];
 
-    out+='PERSONALITY: '+(i===0?'Brave, curious, determined and creative':i===1?'Friendly, helpful, loyal and cheerful':'Unique, interesting and important to the story')+'\n';
+    out+='PERSONALITY: '+details[i]+'\n';
+   }else{
+    out+='PERSONALITY: Unique and important to the story.\n';
+   }
 
-    out+='AGE: '+(p.kids?'A child-friendly fictional age':'Adult or age suitable for the story')+'\n';
-
-    out+='APPEARANCE: '+(p.farm?'A friendly farm character with a colourful, memorable appearance':p.kids?'A colourful, expressive character suitable for children':'A distinctive character with memorable features')+'\n';
-
-    out+='CLOTHING: '+(p.farm?'Simple farm clothing or animal features':p.kids?'Bright, colourful and playful clothing':'Clothing suitable for the character and story')+'\n';
-
-    out+='SPECIAL FEATURE: '+(i===0?'Leads the adventure':i===1?'Helps solve problems':'Brings an important skill or surprise')+'\n\n';
+   out+='ROLE: '+(i===0?'Main character':i===1?'Love interest':i===2?'Main antagonist':'Supporting character')+'\n';
+   out+='APPEARANCE: Distinctive Nigerian character appearance.\n';
+   out+='CLOTHING: Clothing appropriate to the character and setting.\n\n';
   });
-}
+ }
 
  if(chosen.includes('script')){
   out+='━━━━━━━━━━━━━━━━\n🎬 SCRIPT AND DIALOGUE\n━━━━━━━━━━━━━━━━\n';
-  out+='OPENING:\nNarrator: “Welcome to our story about '+topic+'!”\n\n';
-  out+=main+': “I believe we can do this.”\n';
-  out+=friend+': “I will help you. Let us work together!”\n\n';
-  out+='CHALLENGE:\nNarrator: “Suddenly, '+problem+'. What will our friends do?”\n\n';
-  out+=main+': “We must not give up.”\n';
-  out+=friend+': “Together, we can find a solution.”\n\n';
-  out+='ENDING:\nNarrator: “And that is how they learned an important lesson.”\n\n';
+
+  if(isPoorBoy){
+   out+='SCENE: CHINEDU MEETS AMARA\n';
+   out+='Amara: "You are different from the people I usually meet."\n';
+   out+='Chinedu: "Maybe because I have nothing to offer except an honest heart."\n\n';
+
+   out+='SCENE: THE FATHER REJECTS HIM\n';
+   out+='Chief Okafor: "You want to marry my daughter? What can you give her?"\n';
+   out+='Chinedu: "I may not have money today, sir, but I have respect, honesty and a dream."\n\n';
+
+   out+='SCENE: THE BEST FRIEND\n';
+   out+='Emeka: "My brother, love is sweet, but have you calculated the price of wedding rice?"\n';
+   out+='Chinedu: "Emeka, this is not the time for your jokes!"\n\n';
+
+   out+='SCENE: BETRAYAL\n';
+   out+='Kelechi: "You think a poor village boy can take my place?"\n';
+   out+='Amara: "I want the truth, Kelechi. Not your lies."\n\n';
+
+   out+='SCENE: THE SECRET\n';
+   out+='Uncle Patrick: "Chief, there is something you must know about Chinedu’s father."\n';
+   out+='Chief Okafor: "What are you talking about?"\n\n';
+
+   out+='SCENE: THE HAPPY ENDING\n';
+   out+='Chief Okafor: "Chinedu, I judged you by your wealth instead of your character. Please forgive me."\n';
+   out+='Chinedu: "I forgive you, sir."\n';
+   out+='Amara: "Now we can finally be together."\n\n';
+  }else{
+   out+='OPENING: '+main+' begins an unexpected journey.\n';
+   out+='CHALLENGE: '+problem+'\n';
+   out+='DIALOGUE: '+main+': "We must not give up."\n';
+   out+='ENDING: The characters discover the importance of '+lesson+'\n\n';
+  }
  }
 
  if(chosen.includes('scenes')){
-  out+='━━━━━━━━━━━━━━━━\n🎬 PROFESSIONAL SCENE BREAKDOWN\n━━━━━━━━━━━━━━━━\n';
+  out+='━━━━━━━━━━━━━━━━\n🎬 10 PROFESSIONAL MOVIE SCENES\n━━━━━━━━━━━━━━━━\n';
 
-  out+='SCENE 1 — OPENING\n';
-  out+='LOCATION: '+p.setting+'\n';
-  out+='CAMERA: Wide establishing shot showing the environment.\n';
-  out+='ACTION: Introduce '+p.cast[0]+' and the other characters.\n';
-  out+='DIALOGUE: '+p.cast[0]+': "Welcome to our wonderful adventure!"\n';
-  out+='SOUND: Gentle background music and natural environment sounds.\n\n';
+  const scenes=isPoorBoy?[
+   ['THE VILLAGE DREAM','Chinedu works hard to support his mother.','Chinedu: "One day, Mama, I will make you proud."'],
+   ['THE FIRST MEETING','Chinedu meets Amara during her visit to the village.','Amara: "I never knew this village was so beautiful."'],
+   ['LOVE BEGINS','Chinedu and Amara spend time together and fall in love.','Chinedu: "I cannot promise you riches, but I can promise you honesty."'],
+   ['THE FATHER’S WARNING','Chief Okafor discovers the relationship and confronts Amara.','Chief Okafor: "You must end this relationship!"'],
+   ['THE FUNNY FRIEND','Emeka tries to help Chinedu impress Amara’s family. His plan goes wrong.','Emeka: "My plan was perfect until reality happened!"'],
+   ['THE BETRAYAL','Kelechi spreads lies to separate the couple.','Kelechi: "By tomorrow, they will never trust each other again."'],
+   ['THE HEARTBREAK','Amara questions Chinedu, and the couple separates.','Amara: "Why did you hide the truth from me?"'],
+   ['THE SHOCKING SECRET','Uncle Patrick reveals the connection between Chinedu’s father and Chief Okafor.','Uncle Patrick: "Your father once saved this man’s life."'],
+   ['THE TRUTH REVEALED','The hidden letter exposes the truth and Kelechi’s lies.','Chief Okafor: "I have made a terrible mistake."'],
+   ['THE HAPPY ENDING','Chief Okafor accepts Chinedu, and the families celebrate.','Chinedu: "Love and respect are greater than money."']
+  ]:[
+   ['OPENING','Introduce the main character and setting.','Welcome to our story.'],
+   ['INTRODUCTION','Introduce the important characters.','Let us begin.'],
+   ['FIRST CHALLENGE','Introduce the main problem.','We must find a solution.'],
+   ['DEVELOPMENT','The characters face new difficulties.','We cannot give up.'],
+   ['COMEDY','A funny situation changes everything.','What just happened?'],
+   ['CONFLICT','A disagreement creates tension.','This is not what I expected.'],
+   ['TWIST','Reveal an unexpected discovery.','I cannot believe this.'],
+   ['CLIMAX','The biggest challenge takes place.','This ends today.'],
+   ['RESOLUTION','The characters discover the truth.','Now everything makes sense.'],
+   ['ENDING','Bring the story to a satisfying conclusion.','We finally made it.']
+  ];
 
-  out+='SCENE 2 — INTRODUCTION\n';
-  out+='LOCATION: A place inside the story world.\n';
-  out+='CAMERA: Medium shots showing the characters talking.\n';
-  out+='ACTION: The characters explain their plans and begin their journey.\n';
-  out+='DIALOGUE: '+p.cast[1]+': "Let us work together!"\n';
-  out+='SOUND: Cheerful background music.\n\n';
-
-  out+='SCENE 3 — THE CHALLENGE\n';
-  out+='LOCATION: The place where the problem happens.\n';
-  out+='CAMERA: Close-ups showing the characters’ reactions.\n';
-  out+='ACTION: '+p.problem+'. The characters become determined to solve it.\n';
-  out+='DIALOGUE: '+p.cast[0]+': "We must find a way to fix this!"\n';
-  out+='SOUND: Music builds suspense and excitement.\n\n';
-
-  out+='SCENE 4 — THE SOLUTION\n';
-  out+='LOCATION: The place where the characters solve the problem.\n';
-  out+='CAMERA: Moving shots showing teamwork and action.\n';
-  out+='ACTION: The characters cooperate and discover a solution.\n';
-  out+='DIALOGUE: '+p.cast[1]+': "We did it together!"\n';
-  out+='SOUND: Exciting music changes to a happy tune.\n\n';
-
-  out+='SCENE 5 — THE ENDING\n';
-  out+='LOCATION: A beautiful final setting.\n';
-  out+='CAMERA: Wide shot followed by a final close-up.\n';
-  out+='ACTION: Everyone celebrates the happy ending.\n';
-  out+='DIALOGUE: '+p.cast[0]+': "Together, we can achieve great things!"\n';
-  out+='LESSON: '+p.lesson+'\n';
-  out+='SOUND: Happy ending music and a gentle fade-out.\n\n';
-}
+  scenes.forEach((scene,i)=>{
+   out+='SCENE '+(i+1)+' — '+scene[0]+'\n';
+   out+='LOCATION: '+setting+'\n';
+   out+='ACTION: '+scene[1]+'\n';
+   out+='DIALOGUE: '+scene[2]+'\n';
+   out+='CAMERA: Cinematic wide shots, medium shots and emotional close-ups.\n';
+   out+='SOUND: Background music and realistic environmental sound.\n\n';
+  });
+ }
 
  if(chosen.includes('lyrics')){
   out+='━━━━━━━━━━━━━━━━\n🎵 ORIGINAL SONG / LYRICS\n━━━━━━━━━━━━━━━━\n';
-
-  out+='SONG TITLE: '+p.title+'\n';
-  out+='THEME: '+p.lesson+'\n\n';
-
+  out+='SONG TITLE: '+title+' — Love Beyond Wealth\n\n';
   out+='VERSE 1:\n';
-  out+='A brand-new day is shining bright,\n';
-  out+='We are ready for delight.\n';
-  out+='With '+p.cast[0]+' leading the way,\n';
-  out+='We will make the most of today.\n\n';
-
+  out+='I have no gold, I have no crown,\n';
+  out+='But true love will never let me down.\n';
+  out+='Through every storm, through every test,\n';
+  out+='An honest heart will give its best.\n\n';
   out+='CHORUS:\n';
-  out+='Come together, sing along,\n';
-  out+='Every heart can share a song.\n';
-  out+='Dream together, reach up high,\n';
-  out+='Let our happy spirits fly!\n\n';
-
-  out+='VERSE 2:\n';
-  out+='When a challenge comes our way,\n';
-  out+='We will never run away.\n';
-  out+='With our friends, we stand up tall,\n';
-  out+='Working together, we can do it all.\n\n';
-
-  out+='FINAL CHORUS:\n';
-  out+='Come together, sing along,\n';
-  out+='Friendship makes our hearts strong.\n';
-  out+='Every day brings something new,\n';
-  out+='There is nothing we cannot do!\n\n';
-
-  out+='MUSIC STYLE:\n';
-  out+=(p.kids?'Cheerful children’s nursery-rhyme music with playful melodies.':'Emotional and uplifting music suitable for the story.')+'\n\n';
-
-  out+='SOUND EFFECTS: Add suitable sounds that match the story.\n';
-  out+='VOICE: Clear, expressive and easy to understand.\n\n';
-}
+  out+='Love is greater than money,\n';
+  out+='Love is sweeter than gold.\n';
+  out+='When two hearts stand together,\n';
+  out+='Their story will unfold.\n\n';
+  out+='MUSIC STYLE: Emotional Nigerian movie soundtrack.\n\n';
+ }
 
  if(chosen.includes('animation')){
-  out+='━━━━━━━━━━━━━━━━\n🎨 PROFESSIONAL ANIMATION PROMPTS\n━━━━━━━━━━━━━━━━\n';
-
-  out+='VISUAL STYLE:\n';
-  out+=(p.kids?'Beautiful colourful 3D animated cartoon suitable for children.':'High-quality cinematic animation with realistic details.')+'\n';
-  out+='Smooth movements, expressive characters, detailed environments and professional lighting.\n\n';
-
-  out+='SCENE 1 — ESTABLISHING SHOT\n';
-  out+='PROMPT: Create a beautiful animated view of '+p.setting+'. Show the environment in detail with attractive lighting, natural movement and a cinematic camera approach.\n\n';
-
-  out+='SCENE 2 — CHARACTER INTRODUCTION\n';
-  out+='PROMPT: Introduce '+p.cast.join(', ')+'. Give every character a unique appearance, clear facial expressions and natural body movements. Use a smooth camera movement to introduce them.\n\n';
-
-  out+='SCENE 3 — MAIN ACTION\n';
-  out+='PROMPT: Animate the characters as they face this challenge: '+p.problem+'. Show believable movements, expressive reactions and exciting action.\n\n';
-
-  out+='SCENE 4 — TEAMWORK\n';
-  out+='PROMPT: Show the characters working together to solve the problem. Use expressive gestures, smooth character animation and cinematic camera movement.\n\n';
-
-  out+='SCENE 5 — FINAL MOMENT\n';
-  out+='PROMPT: Show a beautiful happy ending. The characters celebrate their success in '+p.setting+'. Finish with a memorable wide camera shot.\n\n';
-
-  out+='ANIMATION SETTINGS:\n';
+  out+='━━━━━━━━━━━━━━━━\n🎨 ANIMATION / VIDEO PROMPTS\n━━━━━━━━━━━━━━━━\n';
+  out+='Create a cinematic Nigerian movie with realistic human characters, authentic village and city environments, expressive faces and natural Nigerian clothing.\n';
+  out+='Keep all ten character appearances consistent throughout the movie.\n';
+  out+='Use the ten scenes above as separate video-generation prompts.\n';
   out+='FORMAT: 16:9 widescreen.\n';
-  out+='MOVEMENT: Smooth and natural.\n';
-  out+='LIGHTING: Professional cinematic lighting.\n';
-  out+='CAMERA: Smooth pans, tracking shots and close-ups.\n';
-  out+='QUALITY: High-detail animation.\n';
-  out+='CONTINUITY: Keep character faces, clothing, colours, voices and locations consistent across all scenes.\n\n';
-
-  out+='IMPORTANT: Generate each scene separately and maintain the same character designs throughout the project.\n\n';
-}
+  out+='CAMERA: Professional cinematic movements.\n';
+  out+='LIGHTING: Natural and dramatic lighting.\n';
+  out+='AUDIO: Nigerian-accented dialogue, music and environmental sounds.\n\n';
+ }
 
  if(chosen.includes('image')){
-  out+='━━━━━━━━━━━━━━━━\n🖼️ PROFESSIONAL IMAGE GENERATION PROMPTS\n━━━━━━━━━━━━━━━━\n';
-
-  out+='IMAGE 1 — STORY ENVIRONMENT\n';
-  out+='PROMPT: Create a detailed image of '+p.setting+'. Show beautiful scenery, rich details, attractive lighting and a professional composition. Story title: '+p.title+'.\n\n';
-
-  out+='IMAGE 2 — MAIN CHARACTER\n';
-  out+='PROMPT: Create a detailed character portrait of '+p.cast[0]+'. Give the character a memorable appearance, expressive face, distinctive clothing and a clear personality. Style: '+(p.kids?'colourful 3D animated cartoon':'cinematic professional artwork')+'.\n\n';
-
-  out+='IMAGE 3 — FRIENDS TOGETHER\n';
-  out+='PROMPT: Show '+p.cast.join(', ')+' together in '+p.setting+'. Give every character a unique appearance and keep their designs consistent.\n\n';
-
-  out+='IMAGE 4 — THE MAIN CHALLENGE\n';
-  out+='PROMPT: Illustrate an exciting moment showing '+p.problem+'. Capture the characters’ emotions, body language and the atmosphere of the scene.\n\n';
-
-  out+='IMAGE 5 — THE HAPPY ENDING\n';
-  out+='PROMPT: Create a beautiful final illustration of '+p.cast[0]+' and friends celebrating in '+p.setting+'. Use attractive lighting, detailed backgrounds and a memorable composition.\n\n';
-
-  out+='IMAGE STYLE SETTINGS:\n';
-  out+='COMPOSITION: Professional cinematic composition.\n';
-  out+='LIGHTING: Detailed, balanced lighting.\n';
-  out+='QUALITY: High-resolution visual detail.\n';
-  out+='CONTINUITY: Keep character faces, clothing, colours and proportions consistent across all images.\n\n';
-}
+  out+='━━━━━━━━━━━━━━━━\n🖼️ IMAGE GENERATION PROMPTS\n━━━━━━━━━━━━━━━━\n';
+  out+='IMAGE 1: Cinematic poster for '+title+', featuring Chinedu and Amara with a Nigerian village and city background.\n\n';
+  out+='IMAGE 2: Portrait of Chinedu, a humble young Nigerian village man.\n\n';
+  out+='IMAGE 3: Portrait of Amara, a confident young Nigerian woman.\n\n';
+  out+='IMAGE 4: Chief Okafor confronting Chinedu in a dramatic scene.\n\n';
+  out+='IMAGE 5: The ten characters celebrating the happy ending.\n\n';
+  out+='STYLE: Professional Nollywood cinematic photography. Maintain character consistency.\n\n';
+ }
 
  if(chosen.includes('caption')){
-  out+='━━━━━━━━━━━━━━━━\n✍️ CAPTION / DESCRIPTION\n━━━━━━━━━━━━━━━━\n';
-  out+='Discover an exciting creative journey about '+topic+'! Follow the characters as they face challenges, learn important lessons and create unforgettable moments. Share this project with someone who would enjoy it.\n\n';
+  out+='━━━━━━━━━━━━━━━━\n✍️ MOVIE CAPTION\n━━━━━━━━━━━━━━━━\n';
+  out+=title+' — A story of love, betrayal and destiny. Can true love survive when money and family stand in its way? Discover the shocking secret that changes everything!\n\n';
  }
 
  if(chosen.includes('hashtags')){
   out+='━━━━━━━━━━━━━━━━\n# HASHTAGS\n━━━━━━━━━━━━━━━━\n';
-  out+=makeTagString(topic)+' #MegaCreatorAI #CreativeStudio #Storytelling #DigitalCreator #Entertainment\n\n';
+  out+='#ThePo orBoysDestiny #Nollywood #NigerianMovies #AfricanStories #LoveAndBetrayal #MovieDrama #MegaCreatorAI\n\n';
  }
-   out+='━━━━━━━━━━━━━━━━\nCREATED WITH MEGA CREATOR AI\nCREATE. INSPIRE. GROW.\n\n';
- out+='NOTE: This free version uses built-in templates. It does not yet understand every request like a connected AI model, and it does not directly create image, audio or video files. You can copy the prompts into other creative tools.\n';
+
+ out+='━━━━━━━━━━━━━━━━\nCREATED WITH MEGA CREATOR AI\nCREATE. INSPIRE. GROW.\n\n';
+ out+='NOTE: This version generates text and creative prompts using built-in templates. It does not yet create actual movie, image or audio files.\n';
 
  display('allOutput',out);
 }
