@@ -508,14 +508,37 @@ if(chosen.includes('story')){
  }
 
  if(chosen.includes('animation')){
-  out+='━━━━━━━━━━━━━━━━\n🎨 ANIMATION PROMPTS\n━━━━━━━━━━━━━━━━\n';
-  out+='1. Opening shot: Establish '+setting+' in a polished visual style.\n';
-  out+='2. Character shot: Introduce '+main+' and '+friend+' with clear, memorable designs.\n';
-  out+='3. Action shot: Show the characters responding to the main challenge.\n';
-  out+='4. Emotional shot: Show their expressions as they work together.\n';
-  out+='5. Final shot: End with a memorable image that reflects the story.\n\n';
-  out+='Keep character designs, clothing, colours and locations consistent in every scene.\n\n';
- }
+  out+='━━━━━━━━━━━━━━━━\n🎨 PROFESSIONAL ANIMATION PROMPTS\n━━━━━━━━━━━━━━━━\n';
+
+  out+='VISUAL STYLE:\n';
+  out+=(p.kids?'Beautiful colourful 3D animated cartoon suitable for children.':'High-quality cinematic animation with realistic details.')+'\n';
+  out+='Smooth movements, expressive characters, detailed environments and professional lighting.\n\n';
+
+  out+='SCENE 1 — ESTABLISHING SHOT\n';
+  out+='PROMPT: Create a beautiful animated view of '+p.setting+'. Show the environment in detail with attractive lighting, natural movement and a cinematic camera approach.\n\n';
+
+  out+='SCENE 2 — CHARACTER INTRODUCTION\n';
+  out+='PROMPT: Introduce '+p.cast.join(', ')+'. Give every character a unique appearance, clear facial expressions and natural body movements. Use a smooth camera movement to introduce them.\n\n';
+
+  out+='SCENE 3 — MAIN ACTION\n';
+  out+='PROMPT: Animate the characters as they face this challenge: '+p.problem+'. Show believable movements, expressive reactions and exciting action.\n\n';
+
+  out+='SCENE 4 — TEAMWORK\n';
+  out+='PROMPT: Show the characters working together to solve the problem. Use expressive gestures, smooth character animation and cinematic camera movement.\n\n';
+
+  out+='SCENE 5 — FINAL MOMENT\n';
+  out+='PROMPT: Show a beautiful happy ending. The characters celebrate their success in '+p.setting+'. Finish with a memorable wide camera shot.\n\n';
+
+  out+='ANIMATION SETTINGS:\n';
+  out+='FORMAT: 16:9 widescreen.\n';
+  out+='MOVEMENT: Smooth and natural.\n';
+  out+='LIGHTING: Professional cinematic lighting.\n';
+  out+='CAMERA: Smooth pans, tracking shots and close-ups.\n';
+  out+='QUALITY: High-detail animation.\n';
+  out+='CONTINUITY: Keep character faces, clothing, colours, voices and locations consistent across all scenes.\n\n';
+
+  out+='IMPORTANT: Generate each scene separately and maintain the same character designs throughout the project.\n\n';
+}
 
  if(chosen.includes('image')){
   out+='━━━━━━━━━━━━━━━━\n🖼️ IMAGE PROMPTS\n━━━━━━━━━━━━━━━━\n';
