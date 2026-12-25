@@ -474,22 +474,40 @@ function goHome(){
 showPage("home");
 }
 
-function renderMegaTurnstile(){
+function renderMegaTurnstile() {
+  const container = document.getElementById("turnstile-container");
 
-const container =
-document.getElementById("turnstile-container");
+  if (!container || megaTurnstileWidget !== null) return;
 
-if(!container || megaTurnstileWidget!==null)return;
+  if (typeof turnstile === "undefined") {
+    container.textContent = "Loading security verification...";
+    setTimeout(renderMegaTurnstile, 500);
+    return;
+  }
 
-if(typeof turnstile==="undefined"){
-setTimeout(renderMegaTurnstile,500);
-return;
+  container.textContent = "";
+
+  try {
+    megaTurnstileWidget = turnstile.render(container, {
+      sitekey: TURNSTILE_SITE_KEY,
+      callback: function(token) {
+        console.log("Security verification completed.");
+      },
+      "expired-callback": function() {
+        console.log("Security verification expired. Please verify again.");
+      },
+      "error-callback": function() {
+        container.textContent = "Security verification could not load. Refresh and try again.";
+        megaTurnstileWidget = null;
+      }
+    });
+  } catch (error) {
+    console.error("Turnstile error:", error);
+    container.textContent = "Security verification could not load.";
+    megaTurnstileWidget = null;
+  }
 }
 
-megaTurnstileWidget=turnstile.render(container,{
-sitekey:TURNSTILE_SITE_KEY
-});
-}
 
 function getChosenSections(){
 
