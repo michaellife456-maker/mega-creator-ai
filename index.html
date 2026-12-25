@@ -568,11 +568,16 @@ output.textContent=
 "AI generation is currently switched OFF to protect your budget.\n\n"+
 "No paid AI generation request was made.";
 
-}else if(!response.ok){
+  }else if(!response.ok){
 
-output.textContent=result.error||"Something went wrong.";
+output.textContent =
+(result.error || "Something went wrong.") +
+(result.diagnostic ? "\n\nDiagnostic: " + result.diagnostic : "") +
+(result.errorCodes && result.errorCodes.length
+? "\nCloudflare codes: " + result.errorCodes.join(", ")
+: "");
 
-}else{
+}
 
 output.textContent=result.content||"No content returned.";
 
