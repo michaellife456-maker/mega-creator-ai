@@ -430,15 +430,24 @@ if(chosen.includes('story')){
  }
 
  if(chosen.includes('characters')){
-  out+='━━━━━━━━━━━━━━━━\n👥 CHARACTERS\n━━━━━━━━━━━━━━━━\n';
+  out+='━━━━━━━━━━━━━━━━\n👥 CHARACTER PROFILES\n━━━━━━━━━━━━━━━━\n';
+
   cast.forEach((c,i)=>{
-   out+=(i+1)+'. '+c+'\n';
-   out+=i===0?'Role: Main character. Personality: Curious, determined and full of ideas.\n':
-   i===1?'Role: Companion. Personality: Friendly, supportive and brave.\n':
-   'Role: Supporting character. Personality: Adds an important challenge or lesson to the story.\n';
-   out+='\n';
+    out+='CHARACTER '+(i+1)+': '+c+'\n\n';
+
+    out+='ROLE: '+(i===0?'Main character':i===1?'Best friend and companion':'Supporting character')+'\n';
+
+    out+='PERSONALITY: '+(i===0?'Brave, curious, determined and creative':i===1?'Friendly, helpful, loyal and cheerful':'Unique, interesting and important to the story')+'\n';
+
+    out+='AGE: '+(p.kids?'A child-friendly fictional age':'Adult or age suitable for the story')+'\n';
+
+    out+='APPEARANCE: '+(p.farm?'A friendly farm character with a colourful, memorable appearance':p.kids?'A colourful, expressive character suitable for children':'A distinctive character with memorable features')+'\n';
+
+    out+='CLOTHING: '+(p.farm?'Simple farm clothing or animal features':p.kids?'Bright, colourful and playful clothing':'Clothing suitable for the character and story')+'\n';
+
+    out+='SPECIAL FEATURE: '+(i===0?'Leads the adventure':i===1?'Helps solve problems':'Brings an important skill or surprise')+'\n\n';
   });
- }
+}
 
  if(chosen.includes('script')){
   out+='━━━━━━━━━━━━━━━━\n🎬 SCRIPT AND DIALOGUE\n━━━━━━━━━━━━━━━━\n';
