@@ -336,19 +336,10 @@ function getProject(topic){
  };
 }
  function getChosenSections(){
- return [
-  'idea',
-  'story',
-  'characters',
-  'script',
-  'scenes',
-  'lyrics',
-  'animation',
-  'image',
-  'caption',
-  'hashtags'
- ];
- }
+ return Array.from(
+  document.querySelectorAll('.allChoice:checked')
+ ).map(box=>box.value);
+}
  
 function generateEverything(){
  const topic=cleanTopic(document.getElementById('allTopic').value);
