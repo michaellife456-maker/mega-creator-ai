@@ -238,6 +238,12 @@ select option {
   border-color:var(--gold);
 }
 
+.btn-danger {
+  background:#351515;
+  color:#ffb2b2;
+  border:1px solid #713333;
+}
+
 .btn:disabled {
   opacity:.5;
   cursor:not-allowed;
@@ -308,19 +314,58 @@ select option {
 }
 
 .history-item {
-  padding:12px;
+  padding:13px;
   background:#181818;
   border:1px solid var(--border);
-  border-radius:9px;
-  margin-top:10px;
-  white-space:pre-wrap;
+  border-radius:10px;
+  margin-top:12px;
   overflow-wrap:anywhere;
 }
 
 .history-item strong {
   color:var(--gold);
   display:block;
-  margin-bottom:5px;
+  margin-bottom:4px;
+}
+
+.history-date {
+  color:var(--muted);
+  font-size:11px;
+  margin-bottom:9px;
+}
+
+.history-preview {
+  color:#ddd;
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+  font-size:13px;
+  line-height:1.6;
+  max-height:90px;
+  overflow:hidden;
+}
+
+.history-actions {
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  margin-top:12px;
+}
+
+.history-actions .btn {
+  padding:8px 13px;
+  font-size:12px;
+}
+
+.history-empty {
+  color:var(--muted);
+  padding:15px 0;
+  font-size:13px;
+}
+
+.history-warning {
+  color:var(--muted);
+  font-size:12px;
+  margin-top:8px;
 }
 
 #turnstile-container {
@@ -380,6 +425,11 @@ footer {
 
   .button-row .btn {
     width:100%;
+  }
+
+  .history-actions .btn {
+    width:auto;
+    flex:1;
   }
 }
 </style>
@@ -535,15 +585,22 @@ footer {
     <h2 class="section-title">04. <span>Creative History</span></h2>
 
     <p class="info">
-      Your recent conversation and creation responses stay in this
-      browser session.
+      Your creations are saved in this browser and remain available
+      after refreshing or closing the app.
     </p>
+
+    <p class="history-warning">
+      Entries older than 90 days are automatically deleted when you
+      open the app. History is stored on this device and browser.
+    </p>
+
+    <div id="historyStatus" class="status"></div>
 
     <div id="historyOutput"></div>
 
     <div class="button-row">
       <button class="btn btn-secondary" id="clearHistoryButton">
-        Clear History
+        Clear All History
       </button>
     </div>
   </section>
@@ -591,7 +648,12 @@ const CONFIG = {
   turnstileSiteKey: "0x4AAAAAAHA5WeZdObiBK4_K",
   maxMessageLength: 1000,
   maxHistoryLength: 10000,
-  sessionStorageKey: "mega_creator_ai_verified_session"
+  sessionStorageKey: "mega_creator_ai_verified_session",
+
+  // CREATIVE HISTORY SETTINGS
+  historyStorageKey: "mega_creator_ai_creative_history",
+  maxHistoryItems: 50,
+  historyRetentionDays: 90
 };
 
 /* =========================================
@@ -683,6 +745,306 @@ function initialiseStudios() {
       selectStudio(button.dataset.studio);
     });
   });
+}
+
+/* =========================================
+   PERSISTENT CREATIVE HISTORY
+========================================= */
+
+function saveHistory() {
+  try {
+    localStorage.setItem(
+      CONFIG.historyStorageKey,
+      JSON.stringify(state.history)
+    );
+
+    return true;
+
+  } catch (error) {
+    console.error("History storage error:", error);
+
+    setStatus(
+      "historyStatus",
+      "Your browser could not save the history. Check available device storage.",
+      "error"
+    );
+
+    return false;
+  }
+}
+
+function cleanOldHistory() {
+  const now = Date.now();
+  const retentionMilliseconds =
+    CONFIG.historyRetentionDays * 24 * 60 * 60 * 1000;
+
+  const previousLength = state.history.length;
+
+  state.history = state.history.filter(item => {
+    if (!item || typeof item !== "object") return false;
+
+    const timestamp = Number(item.timestamp);
+
+    if (!Number.isFinite(timestamp) || timestamp <= 0) {
+      return false;
+    }
+
+    return (now - timestamp) < retentionMilliseconds;
+  });
+
+  // Keep only the newest 50 entries.
+  state.history.sort((a, b) => b.timestamp - a.timestamp);
+
+  if (state.history.length > CONFIG.maxHistoryItems) {
+    state.history = state.history.slice(
+      0,
+      CONFIG.maxHistoryItems
+    );
+  }
+
+  if (state.history.length !== previousLength) {
+    saveHistory();
+  }
+}
+
+function loadHistory() {
+  try {
+    const saved = localStorage.getItem(CONFIG.historyStorageKey);
+
+    if (!saved) {
+      state.history = [];
+      return;
+    }
+
+    const parsed = JSON.parse(saved);
+
+    if (!Array.isArray(parsed)) {
+      state.history = [];
+      saveHistory();
+      return;
+    }
+
+    state.history = parsed.filter(item => {
+      return (
+        item &&
+        typeof item === "object" &&
+        typeof item.id === "string" &&
+        typeof item.title === "string" &&
+        typeof item.content === "string" &&
+        typeof item.timestamp === "number"
+      );
+    });
+
+    cleanOldHistory();
+
+  } catch (error) {
+    console.error("Unable to load creative history:", error);
+
+    state.history = [];
+
+    setStatus(
+      "historyStatus",
+      "Saved history could not be read. New creations can still be saved.",
+      "error"
+    );
+  }
+}
+
+function addHistory(title, content, type) {
+  const item = {
+    id: (
+      Date.now().toString(36) +
+      Math.random().toString(36).slice(2, 10)
+    ),
+    title: title,
+    content: content,
+    type: type,
+    studio: state.studio,
+    timestamp: Date.now()
+  };
+
+  state.history.unshift(item);
+
+  if (state.history.length > CONFIG.maxHistoryItems) {
+    state.history = state.history.slice(
+      0,
+      CONFIG.maxHistoryItems
+    );
+  }
+
+  saveHistory();
+  renderHistory();
+}
+
+function formatHistoryDate(timestamp) {
+  try {
+    return new Date(timestamp).toLocaleString();
+  } catch (error) {
+    return "Date unavailable";
+  }
+}
+
+function renderHistory() {
+  const output = getElement("historyOutput");
+  output.replaceChildren();
+
+  if (state.history.length === 0) {
+    const empty = document.createElement("div");
+    empty.className = "history-empty";
+    empty.textContent = "No creative history yet.";
+
+    output.appendChild(empty);
+    return;
+  }
+
+  state.history.forEach(item => {
+    const box = document.createElement("div");
+    box.className = "history-item";
+
+    const heading = document.createElement("strong");
+    heading.textContent = item.title;
+
+    const date = document.createElement("div");
+    date.className = "history-date";
+    date.textContent =
+      formatHistoryDate(item.timestamp) +
+      " · " +
+      (studioDescriptions[item.studio]
+        ? item.studio
+        : "general");
+
+    const preview = document.createElement("div");
+    preview.className = "history-preview";
+
+    preview.textContent = item.content;
+
+    const actions = document.createElement("div");
+    actions.className = "history-actions";
+
+    const openButton = document.createElement("button");
+    openButton.className = "btn btn-secondary";
+    openButton.textContent = "Open";
+    openButton.dataset.action = "open";
+    openButton.dataset.id = item.id;
+
+    const deleteButton = document.createElement("button");
+    deleteButton.className = "btn btn-danger";
+    deleteButton.textContent = "Delete";
+    deleteButton.dataset.action = "delete";
+    deleteButton.dataset.id = item.id;
+
+    actions.appendChild(openButton);
+    actions.appendChild(deleteButton);
+
+    box.appendChild(heading);
+    box.appendChild(date);
+    box.appendChild(preview);
+    box.appendChild(actions);
+
+    output.appendChild(box);
+  });
+}
+
+function openHistoryItem(id) {
+  const item = state.history.find(entry => entry.id === id);
+
+  if (!item) {
+    setStatus(
+      "historyStatus",
+      "This history entry could not be found.",
+      "error"
+    );
+    return;
+  }
+
+  selectStudio(item.studio || "general");
+
+  if (item.type === "conversation") {
+    getElement("conversationOutput").textContent = item.content;
+
+    document.querySelector("#conversationOutput").scrollIntoView({
+      behavior: "smooth",
+      block: "center"
+    });
+
+  } else {
+    getElement("creationOutput").textContent = item.content;
+
+    document.querySelector("#creationOutput").scrollIntoView({
+      behavior: "smooth",
+      block: "center"
+    });
+  }
+
+  setStatus(
+    "historyStatus",
+    "Previous creation opened successfully.",
+    "success"
+  );
+}
+
+function deleteHistoryItem(id) {
+  const item = state.history.find(entry => entry.id === id);
+
+  if (!item) return;
+
+  const confirmed = window.confirm(
+    "Delete this history entry permanently?"
+  );
+
+  if (!confirmed) return;
+
+  state.history = state.history.filter(entry => entry.id !== id);
+
+  saveHistory();
+  renderHistory();
+
+  setStatus(
+    "historyStatus",
+    "History entry deleted.",
+    "success"
+  );
+}
+
+function clearHistory() {
+  if (state.history.length === 0) {
+    setStatus(
+      "historyStatus",
+      "Your history is already empty.",
+      "waiting"
+    );
+    return;
+  }
+
+  const confirmed = window.confirm(
+    "Are you sure you want to delete ALL your saved creative history?"
+  );
+
+  if (!confirmed) return;
+
+  state.history = [];
+
+  try {
+    localStorage.removeItem(CONFIG.historyStorageKey);
+  } catch (error) {
+    console.error("Unable to clear history:", error);
+  }
+
+  renderHistory();
+
+  setStatus(
+    "historyStatus",
+    "All creative history has been cleared.",
+    "success"
+  );
+}
+
+function getConversationHistory() {
+  return state.history
+    .slice(0, 15)
+    .map(item => item.title + ":\n" + item.content)
+    .join("\n\n")
+    .slice(0, CONFIG.maxHistoryLength);
 }
 
 /* =========================================
@@ -787,8 +1149,6 @@ function createVerificationPromise() {
     state.verificationReject = reject;
   });
 
-  // Prevent an unhandled rejection if verification happens
-  // before the user starts a creative request.
   state.verificationPromise.catch(() => {});
 
   return state.verificationPromise;
@@ -882,7 +1242,6 @@ async function completeSecurityVerification(token) {
 
   state.verificationInProgress = true;
 
-  // Always create the promise before processing the token.
   createVerificationPromise();
 
   setStatus(
@@ -921,7 +1280,6 @@ async function completeSecurityVerification(token) {
       );
     }
 
-    // Save and verify the 24-hour session before hiding the box.
     saveSession(data.sessionToken, data.expiresAt);
 
     const resolve = state.verificationResolve;
@@ -975,7 +1333,6 @@ async function completeSecurityVerification(token) {
       reject(error);
     }
 
-    // A fresh promise is ready for the next verification attempt.
     createVerificationPromise();
   }
 }
@@ -1001,62 +1358,6 @@ async function ensureVerified() {
   initialiseTurnstile();
 
   return state.verificationPromise;
-}
-
-/* =========================================
-   HISTORY
-========================================= */
-
-function addHistory(title, content) {
-  state.history.push({
-    title: title,
-    content: content,
-    time: new Date().toLocaleString()
-  });
-
-  if (state.history.length > 30) {
-    state.history.shift();
-  }
-
-  renderHistory();
-}
-
-function renderHistory() {
-  const output = getElement("historyOutput");
-  output.replaceChildren();
-
-  if (state.history.length === 0) {
-    output.textContent = "No creative history yet.";
-    return;
-  }
-
-  [...state.history].reverse().forEach(item => {
-    const box = document.createElement("div");
-    box.className = "history-item";
-
-    const heading = document.createElement("strong");
-    heading.textContent = item.title + " — " + item.time;
-
-    const content = document.createElement("div");
-    content.textContent = item.content;
-
-    box.appendChild(heading);
-    box.appendChild(content);
-
-    output.appendChild(box);
-  });
-}
-
-/* =========================================
-   CONVERSATION HISTORY
-========================================= */
-
-function getConversationHistory() {
-  return state.history
-    .slice(-15)
-    .map(item => item.title + ":\n" + item.content)
-    .join("\n\n")
-    .slice(0, CONFIG.maxHistoryLength);
 }
 
 /* =========================================
@@ -1111,9 +1412,7 @@ async function sendWorkerRequest(endpoint, payload) {
 
     if (data.sessionExpired && attempt === 0) {
       clearSavedSession();
-
       sessionToken = await ensureVerified();
-
       continue;
     }
 
@@ -1176,7 +1475,7 @@ async function talkToAI() {
 
     getElement("conversationOutput").textContent = content;
 
-    addHistory("Conversation", content);
+    addHistory("Conversation", content, "conversation");
 
     setStatus(
       "conversationStatus",
@@ -1227,7 +1526,7 @@ async function createContent() {
 
     getElement("creationOutput").textContent = content;
 
-    addHistory("Creative Production", content);
+    addHistory("Creative Production", content, "creation");
 
     setStatus(
       "creationStatus",
@@ -1289,9 +1588,32 @@ function clearMessage() {
   getElement("userMessage").value = "";
 }
 
-function clearHistory() {
-  state.history = [];
-  renderHistory();
+/* =========================================
+   HISTORY BUTTON EVENTS
+========================================= */
+
+function initialiseHistoryEvents() {
+  getElement("historyOutput").addEventListener("click", event => {
+    const button = event.target.closest("button[data-action]");
+
+    if (!button) return;
+
+    const id = button.dataset.id;
+    const action = button.dataset.action;
+
+    if (action === "open") {
+      openHistoryItem(id);
+    }
+
+    if (action === "delete") {
+      deleteHistoryItem(id);
+    }
+  });
+
+  getElement("clearHistoryButton").addEventListener(
+    "click",
+    clearHistory
+  );
 }
 
 /* =========================================
@@ -1300,6 +1622,8 @@ function clearHistory() {
 
 function initialiseApplication() {
   initialiseStudios();
+
+  initialiseHistoryEvents();
 
   getElement("talkButton").addEventListener(
     "click",
@@ -1321,10 +1645,8 @@ function initialiseApplication() {
     clearMessage
   );
 
-  getElement("clearHistoryButton").addEventListener(
-    "click",
-    clearHistory
-  );
+  // Load saved history and remove entries older than 90 days.
+  loadHistory();
 
   renderHistory();
 
@@ -1335,8 +1657,6 @@ function initialiseApplication() {
   } else {
     showSecurityVerification();
 
-    // Create the waiting promise BEFORE loading Turnstile.
-    // This allows verification to work immediately on page load.
     createVerificationPromise();
 
     initialiseTurnstile();
