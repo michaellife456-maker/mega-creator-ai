@@ -324,8 +324,29 @@ select option {
 }
 
 #turnstile-container {
-  margin-top:15px;
+  margin:20px auto;
+  max-width:400px;
   min-height:0;
+  padding:15px;
+  background:#111;
+  border:1px solid var(--border);
+  border-radius:12px;
+}
+
+#turnstile-container.hidden {
+  display:none !important;
+}
+
+.security-heading {
+  color:var(--gold);
+  font-weight:bold;
+  margin-bottom:8px;
+}
+
+.security-description {
+  color:var(--muted);
+  font-size:13px;
+  margin-bottom:12px;
 }
 
 footer {
@@ -541,7 +562,15 @@ footer {
     </p>
   </section>
 
-  <div id="turnstile-container"></div>
+  <div id="turnstile-container" class="hidden">
+    <div class="security-heading">Security Verification</div>
+    <p class="security-description">
+      Please verify that you are human to access MEGA CREATOR AI.
+      Verification remains valid for 24 hours.
+    </p>
+    <div id="turnstile-widget"></div>
+    <div id="securityStatus" class="status"></div>
+  </div>
 
 </main>
 
@@ -561,7 +590,8 @@ const CONFIG = {
   workerUrl: "https://mega-creator-ai-api.michaellife456.workers.dev",
   turnstileSiteKey: "0x4AAAAAAHA5WeZdObiBK4_K",
   maxMessageLength: 1000,
-  maxHistoryLength: 10000
+  maxHistoryLength: 10000,
+  sessionStorageKey: "mega_creator_ai_verified_session"
 };
 
 /* =========================================
@@ -572,9 +602,13 @@ const state = {
   studio: "general",
   history: [],
   turnstileWidgetId: null,
-  turnstileToken: "",
   turnstileReady: false,
-  busy: false
+  turnstileToken: "",
+  busy: false,
+  verificationPromise: null,
+  verificationResolve: null,
+  verificationReject: null,
+  verificationStarted: false
 };
 
 const studioDescriptions = {
@@ -600,14 +634,12 @@ function getElement(id) {
 
 function setStatus(id, message, type) {
   const element = getElement(id);
-
   element.textContent = message;
   element.className = "status show " + type;
 }
 
 function clearStatus(id) {
   const element = getElement(id);
-
   element.textContent = "";
   element.className = "status";
 }
@@ -630,9 +662,7 @@ function setBusy(value) {
 ========================================= */
 
 function selectStudio(studio) {
-  if (!studioDescriptions[studio]) {
-    return;
-  }
+  if (!studioDescriptions[studio]) return;
 
   state.studio = studio;
 
@@ -656,8 +686,74 @@ function initialiseStudios() {
 }
 
 /* =========================================
-   TURNSTILE SECURITY
+   SAVED SECURITY SESSION
 ========================================= */
+
+function getSavedSession() {
+  try {
+    const saved = localStorage.getItem(CONFIG.sessionStorageKey);
+
+    if (!saved) return null;
+
+    const session = JSON.parse(saved);
+
+    if (
+      !session ||
+      typeof session.token !== "string" ||
+      typeof session.expiresAt !== "number" ||
+      session.expiresAt <= Math.floor(Date.now() / 1000)
+    ) {
+      localStorage.removeItem(CONFIG.sessionStorageKey);
+      return null;
+    }
+
+    return session;
+
+  } catch (error) {
+    localStorage.removeItem(CONFIG.sessionStorageKey);
+    return null;
+  }
+}
+
+function saveSession(token, expiresAt) {
+  if (
+    typeof token !== "string" ||
+    !token ||
+    typeof expiresAt !== "number"
+  ) {
+    throw new Error("The security server returned an invalid session.");
+  }
+
+  localStorage.setItem(
+    CONFIG.sessionStorageKey,
+    JSON.stringify({
+      token: token,
+      expiresAt: expiresAt
+    })
+  );
+}
+
+function clearSavedSession() {
+  localStorage.removeItem(CONFIG.sessionStorageKey);
+}
+
+/* =========================================
+   TURNSTILE INITIALISATION
+========================================= */
+
+function showSecurityVerification() {
+  getElement("turnstile-container").classList.remove("hidden");
+
+  getElement("turnstile-container").scrollIntoView({
+    behavior: "smooth",
+    block: "center"
+  });
+}
+
+function hideSecurityVerification() {
+  getElement("turnstile-container").classList.add("hidden");
+  clearStatus("securityStatus");
+}
 
 function initialiseTurnstile() {
   if (!window.turnstile) {
@@ -665,45 +761,166 @@ function initialiseTurnstile() {
     return;
   }
 
-  if (state.turnstileWidgetId !== null) {
-    return;
-  }
+  if (state.turnstileWidgetId !== null) return;
 
   try {
     state.turnstileWidgetId = window.turnstile.render(
-      "#turnstile-container",
+      "#turnstile-widget",
       {
         sitekey: CONFIG.turnstileSiteKey,
         theme: "dark",
+
         callback: function(token) {
           state.turnstileToken = token;
           state.turnstileReady = true;
+
+          completeSecurityVerification(token);
         },
+
         "expired-callback": function() {
           state.turnstileToken = "";
           state.turnstileReady = false;
+
+          if (state.verificationReject) {
+            state.verificationReject(
+              new Error("Your verification expired. Please try again.")
+            );
+
+            state.verificationPromise = null;
+          }
         },
+
         "error-callback": function() {
           state.turnstileToken = "";
           state.turnstileReady = false;
+
+          if (state.verificationReject) {
+            state.verificationReject(
+              new Error("Security verification failed. Please try again.")
+            );
+
+            state.verificationPromise = null;
+          }
         }
       }
     );
+
   } catch (error) {
     console.error("Turnstile error:", error);
+
+    setStatus(
+      "securityStatus",
+      "Unable to load security verification. Please refresh the page.",
+      "error"
+    );
   }
 }
 
-function resetTurnstile() {
-  state.turnstileToken = "";
-  state.turnstileReady = false;
+/* =========================================
+   SERVER VERIFICATION
+========================================= */
 
-  if (
-    window.turnstile &&
-    state.turnstileWidgetId !== null
-  ) {
-    window.turnstile.reset(state.turnstileWidgetId);
+async function completeSecurityVerification(token) {
+  if (!token || !state.verificationPromise) return;
+
+  const resolve = state.verificationResolve;
+  const reject = state.verificationReject;
+
+  state.verificationResolve = null;
+  state.verificationReject = null;
+
+  try {
+    setStatus(
+      "securityStatus",
+      "Checking your verification...",
+      "waiting"
+    );
+
+    const response = await fetch(
+      CONFIG.workerUrl + "/api/verify",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          turnstileToken: token
+        })
+      }
+    );
+
+    const data = await response.json();
+
+    if (!response.ok || !data.success) {
+      throw new Error(
+        data.error || "Security verification failed."
+      );
+    }
+
+    saveSession(data.sessionToken, data.expiresAt);
+
+    hideSecurityVerification();
+
+    state.turnstileToken = "";
+    state.turnstileReady = false;
+
+    if (window.turnstile && state.turnstileWidgetId !== null) {
+      window.turnstile.reset(state.turnstileWidgetId);
+    }
+
+    state.verificationPromise = null;
+
+    if (resolve) resolve(data.sessionToken);
+
+  } catch (error) {
+    clearSavedSession();
+
+    state.verificationPromise = null;
+
+    setStatus(
+      "securityStatus",
+      error.message || "Verification failed. Please try again.",
+      "error"
+    );
+
+    if (window.turnstile && state.turnstileWidgetId !== null) {
+      window.turnstile.reset(state.turnstileWidgetId);
+    }
+
+    if (reject) reject(error);
   }
+}
+
+/* =========================================
+   ENSURE VALID SECURITY SESSION
+========================================= */
+
+async function ensureVerified() {
+  const saved = getSavedSession();
+
+  if (saved) {
+    hideSecurityVerification();
+    return saved.token;
+  }
+
+  if (state.verificationPromise) {
+    return state.verificationPromise;
+  }
+
+  showSecurityVerification();
+
+  state.verificationPromise = new Promise((resolve, reject) => {
+    state.verificationResolve = resolve;
+    state.verificationReject = reject;
+  });
+
+  if (window.turnstile) {
+    initialiseTurnstile();
+  } else {
+    initialiseTurnstile();
+  }
+
+  return state.verificationPromise;
 }
 
 /* =========================================
@@ -726,7 +943,6 @@ function addHistory(title, content) {
 
 function renderHistory() {
   const output = getElement("historyOutput");
-
   output.replaceChildren();
 
   if (state.history.length === 0) {
@@ -782,72 +998,72 @@ function getMessage(id) {
 }
 
 /* =========================================
-   SECURITY TOKEN
-========================================= */
-
-async function getSecurityToken() {
-  if (!window.turnstile) {
-    throw new Error(
-      "Security verification is still loading. Please wait and try again."
-    );
-  }
-
-  if (!state.turnstileToken) {
-    throw new Error(
-      "Please complete the security verification below before continuing."
-    );
-  }
-
-  return state.turnstileToken;
-}
-
-/* =========================================
    WORKER REQUEST
 ========================================= */
 
 async function sendWorkerRequest(endpoint, payload) {
-  const response = await fetch(
-    CONFIG.workerUrl + endpoint,
-    {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json"
-      },
-      body: JSON.stringify(payload)
-    }
-  );
+  let sessionToken = await ensureVerified();
 
-  let data;
+  for (let attempt = 0; attempt < 2; attempt++) {
 
-  try {
-    data = await response.json();
-  } catch (error) {
-    throw new Error(
-      "The server returned an invalid response. Please try again."
+    const response = await fetch(
+      CONFIG.workerUrl + endpoint,
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          ...payload,
+          sessionToken: sessionToken
+        })
+      }
     );
-  }
 
-  if (!response.ok || data.success === false) {
-    if (data.disabled) {
+    let data;
+
+    try {
+      data = await response.json();
+    } catch (error) {
       throw new Error(
-        "AI generation is currently OFF. Your app is connected, but AI requests are disabled until you decide to activate them."
+        "The server returned an invalid response. Please try again."
       );
     }
 
-    throw new Error(
-      data.error ||
-      data.message ||
-      "The request could not be completed."
-    );
+    if (data.sessionExpired && attempt === 0) {
+      clearSavedSession();
+
+      sessionToken = await ensureVerified();
+
+      continue;
+    }
+
+    if (!response.ok || data.success === false) {
+      if (data.disabled) {
+        throw new Error(
+          "AI generation is currently OFF. Your app is connected, but AI requests are disabled until you decide to activate them."
+        );
+      }
+
+      throw new Error(
+        data.error ||
+        data.message ||
+        "The request could not be completed."
+      );
+    }
+
+    if (typeof data.content !== "string") {
+      throw new Error(
+        "The server did not return the expected creative response."
+      );
+    }
+
+    return data.content;
   }
 
-  if (typeof data.content !== "string") {
-    throw new Error(
-      "The server did not return the expected creative response."
-    );
-  }
-
-  return data.content;
+  throw new Error(
+    "Your security session needs refreshing. Please try again."
+  );
 }
 
 /* =========================================
@@ -855,16 +1071,12 @@ async function sendWorkerRequest(endpoint, payload) {
 ========================================= */
 
 async function talkToAI() {
-  if (state.busy) {
-    return;
-  }
+  if (state.busy) return;
 
   clearStatus("conversationStatus");
 
-  let message;
-
   try {
-    message = getMessage("userMessage");
+    const message = getMessage("userMessage");
 
     setBusy(true);
 
@@ -874,21 +1086,12 @@ async function talkToAI() {
       "waiting"
     );
 
-    const token = await getSecurityToken();
-
-    setStatus(
-      "conversationStatus",
-      "Connecting to MEGA CREATOR AI...",
-      "waiting"
-    );
-
     const content = await sendWorkerRequest(
       "/api/conversation",
       {
         message: message,
         studio: state.studio,
-        history: getConversationHistory(),
-        turnstileToken: token
+        history: getConversationHistory()
       }
     );
 
@@ -910,7 +1113,6 @@ async function talkToAI() {
     );
 
   } finally {
-    resetTurnstile();
     setBusy(false);
   }
 }
@@ -920,16 +1122,12 @@ async function talkToAI() {
 ========================================= */
 
 async function createContent() {
-  if (state.busy) {
-    return;
-  }
+  if (state.busy) return;
 
   clearStatus("creationStatus");
 
-  let message;
-
   try {
-    message = getMessage("creationMessage");
+    const message = getMessage("creationMessage");
 
     setBusy(true);
 
@@ -939,21 +1137,12 @@ async function createContent() {
       "waiting"
     );
 
-    const token = await getSecurityToken();
-
-    setStatus(
-      "creationStatus",
-      "Sending your instructions to the creative production system...",
-      "waiting"
-    );
-
     const content = await sendWorkerRequest(
       "/api/create",
       {
         message: message,
         studio: state.studio,
-        history: getConversationHistory(),
-        turnstileToken: token
+        history: getConversationHistory()
       }
     );
 
@@ -975,7 +1164,6 @@ async function createContent() {
     );
 
   } finally {
-    resetTurnstile();
     setBusy(false);
   }
 }
@@ -1061,7 +1249,14 @@ function initialiseApplication() {
 
   renderHistory();
 
-  initialiseTurnstile();
+  const saved = getSavedSession();
+
+  if (!saved) {
+    showSecurityVerification();
+    initialiseTurnstile();
+  } else {
+    hideSecurityVerification();
+  }
 }
 
 /* =========================================
