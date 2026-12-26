@@ -603,11 +603,11 @@ const state = {
   history: [],
   turnstileWidgetId: null,
   turnstileReady: false,
-  turnstileToken: "",
   busy: false,
   verificationPromise: null,
   verificationResolve: null,
   verificationReject: null,
+  verificationInProgress: false,
   verificationStarted: false
 };
 
@@ -700,7 +700,9 @@ function getSavedSession() {
     if (
       !session ||
       typeof session.token !== "string" ||
+      !session.token ||
       typeof session.expiresAt !== "number" ||
+      !Number.isFinite(session.expiresAt) ||
       session.expiresAt <= Math.floor(Date.now() / 1000)
     ) {
       localStorage.removeItem(CONFIG.sessionStorageKey);
@@ -710,7 +712,14 @@ function getSavedSession() {
     return session;
 
   } catch (error) {
-    localStorage.removeItem(CONFIG.sessionStorageKey);
+    console.error("Unable to read saved session:", error);
+
+    try {
+      localStorage.removeItem(CONFIG.sessionStorageKey);
+    } catch (storageError) {
+      console.error(storageError);
+    }
+
     return null;
   }
 }
@@ -719,35 +728,44 @@ function saveSession(token, expiresAt) {
   if (
     typeof token !== "string" ||
     !token ||
-    typeof expiresAt !== "number"
+    typeof expiresAt !== "number" ||
+    !Number.isFinite(expiresAt) ||
+    expiresAt <= Math.floor(Date.now() / 1000)
   ) {
     throw new Error("The security server returned an invalid session.");
   }
 
+  const session = {
+    token: token,
+    expiresAt: expiresAt
+  };
+
   localStorage.setItem(
     CONFIG.sessionStorageKey,
-    JSON.stringify({
-      token: token,
-      expiresAt: expiresAt
-    })
+    JSON.stringify(session)
   );
+
+  const saved = getSavedSession();
+
+  if (!saved || saved.token !== token) {
+    throw new Error("Your security session could not be saved in this browser.");
+  }
 }
 
 function clearSavedSession() {
-  localStorage.removeItem(CONFIG.sessionStorageKey);
+  try {
+    localStorage.removeItem(CONFIG.sessionStorageKey);
+  } catch (error) {
+    console.error("Unable to clear saved session:", error);
+  }
 }
 
 /* =========================================
-   TURNSTILE INITIALISATION
+   SECURITY VERIFICATION DISPLAY
 ========================================= */
 
 function showSecurityVerification() {
   getElement("turnstile-container").classList.remove("hidden");
-
-  getElement("turnstile-container").scrollIntoView({
-    behavior: "smooth",
-    block: "center"
-  });
 }
 
 function hideSecurityVerification() {
@@ -755,9 +773,48 @@ function hideSecurityVerification() {
   clearStatus("securityStatus");
 }
 
+/* =========================================
+   VERIFICATION PROMISE
+========================================= */
+
+function createVerificationPromise() {
+  if (state.verificationPromise) {
+    return state.verificationPromise;
+  }
+
+  state.verificationPromise = new Promise((resolve, reject) => {
+    state.verificationResolve = resolve;
+    state.verificationReject = reject;
+  });
+
+  // Prevent an unhandled rejection if verification happens
+  // before the user starts a creative request.
+  state.verificationPromise.catch(() => {});
+
+  return state.verificationPromise;
+}
+
+function resetVerificationPromise() {
+  state.verificationPromise = null;
+  state.verificationResolve = null;
+  state.verificationReject = null;
+}
+
+/* =========================================
+   TURNSTILE INITIALISATION
+========================================= */
+
 function initialiseTurnstile() {
   if (!window.turnstile) {
-    setTimeout(initialiseTurnstile, 500);
+    if (!state.verificationStarted) {
+      state.verificationStarted = true;
+
+      setTimeout(() => {
+        state.verificationStarted = false;
+        initialiseTurnstile();
+      }, 500);
+    }
+
     return;
   }
 
@@ -771,36 +828,36 @@ function initialiseTurnstile() {
         theme: "dark",
 
         callback: function(token) {
-          state.turnstileToken = token;
           state.turnstileReady = true;
-
           completeSecurityVerification(token);
         },
 
         "expired-callback": function() {
-          state.turnstileToken = "";
           state.turnstileReady = false;
 
-          if (state.verificationReject) {
-            state.verificationReject(
-              new Error("Your verification expired. Please try again.")
-            );
+          if (state.verificationInProgress) return;
 
-            state.verificationPromise = null;
+          setStatus(
+            "securityStatus",
+            "Your verification expired. Please complete it again.",
+            "error"
+          );
+
+          if (!state.verificationPromise) {
+            createVerificationPromise();
           }
         },
 
         "error-callback": function() {
-          state.turnstileToken = "";
           state.turnstileReady = false;
 
-          if (state.verificationReject) {
-            state.verificationReject(
-              new Error("Security verification failed. Please try again.")
-            );
+          if (state.verificationInProgress) return;
 
-            state.verificationPromise = null;
-          }
+          setStatus(
+            "securityStatus",
+            "Security verification encountered an error. Please try again.",
+            "error"
+          );
         }
       }
     );
@@ -821,21 +878,20 @@ function initialiseTurnstile() {
 ========================================= */
 
 async function completeSecurityVerification(token) {
-  if (!token || !state.verificationPromise) return;
+  if (!token || state.verificationInProgress) return;
 
-  const resolve = state.verificationResolve;
-  const reject = state.verificationReject;
+  state.verificationInProgress = true;
 
-  state.verificationResolve = null;
-  state.verificationReject = null;
+  // Always create the promise before processing the token.
+  createVerificationPromise();
+
+  setStatus(
+    "securityStatus",
+    "Checking your verification...",
+    "waiting"
+  );
 
   try {
-    setStatus(
-      "securityStatus",
-      "Checking your verification...",
-      "waiting"
-    );
-
     const response = await fetch(
       CONFIG.workerUrl + "/api/verify",
       {
@@ -849,33 +905,57 @@ async function completeSecurityVerification(token) {
       }
     );
 
-    const data = await response.json();
+    let data;
+
+    try {
+      data = await response.json();
+    } catch (error) {
+      throw new Error("The security server returned an invalid response.");
+    }
 
     if (!response.ok || !data.success) {
       throw new Error(
-        data.error || "Security verification failed."
+        data.error ||
+        data.message ||
+        "Security verification failed."
       );
     }
 
+    // Save and verify the 24-hour session before hiding the box.
     saveSession(data.sessionToken, data.expiresAt);
+
+    const resolve = state.verificationResolve;
+
+    resetVerificationPromise();
+
+    state.turnstileReady = false;
+    state.verificationInProgress = false;
 
     hideSecurityVerification();
 
-    state.turnstileToken = "";
-    state.turnstileReady = false;
-
     if (window.turnstile && state.turnstileWidgetId !== null) {
-      window.turnstile.reset(state.turnstileWidgetId);
+      try {
+        window.turnstile.reset(state.turnstileWidgetId);
+      } catch (resetError) {
+        console.warn("Turnstile reset warning:", resetError);
+      }
     }
 
-    state.verificationPromise = null;
-
-    if (resolve) resolve(data.sessionToken);
+    if (resolve) {
+      resolve(data.sessionToken);
+    }
 
   } catch (error) {
-    clearSavedSession();
+    console.error("Verification error:", error);
 
-    state.verificationPromise = null;
+    const reject = state.verificationReject;
+
+    state.verificationInProgress = false;
+    state.turnstileReady = false;
+
+    resetVerificationPromise();
+
+    clearSavedSession();
 
     setStatus(
       "securityStatus",
@@ -884,10 +964,19 @@ async function completeSecurityVerification(token) {
     );
 
     if (window.turnstile && state.turnstileWidgetId !== null) {
-      window.turnstile.reset(state.turnstileWidgetId);
+      try {
+        window.turnstile.reset(state.turnstileWidgetId);
+      } catch (resetError) {
+        console.warn("Turnstile reset warning:", resetError);
+      }
     }
 
-    if (reject) reject(error);
+    if (reject) {
+      reject(error);
+    }
+
+    // A fresh promise is ready for the next verification attempt.
+    createVerificationPromise();
   }
 }
 
@@ -903,22 +992,13 @@ async function ensureVerified() {
     return saved.token;
   }
 
-  if (state.verificationPromise) {
-    return state.verificationPromise;
-  }
-
   showSecurityVerification();
 
-  state.verificationPromise = new Promise((resolve, reject) => {
-    state.verificationResolve = resolve;
-    state.verificationReject = reject;
-  });
-
-  if (window.turnstile) {
-    initialiseTurnstile();
-  } else {
-    initialiseTurnstile();
+  if (!state.verificationPromise) {
+    createVerificationPromise();
   }
+
+  initialiseTurnstile();
 
   return state.verificationPromise;
 }
@@ -1005,7 +1085,6 @@ async function sendWorkerRequest(endpoint, payload) {
   let sessionToken = await ensureVerified();
 
   for (let attempt = 0; attempt < 2; attempt++) {
-
     const response = await fetch(
       CONFIG.workerUrl + endpoint,
       {
@@ -1251,11 +1330,16 @@ function initialiseApplication() {
 
   const saved = getSavedSession();
 
-  if (!saved) {
-    showSecurityVerification();
-    initialiseTurnstile();
-  } else {
+  if (saved) {
     hideSecurityVerification();
+  } else {
+    showSecurityVerification();
+
+    // Create the waiting promise BEFORE loading Turnstile.
+    // This allows verification to work immediately on page load.
+    createVerificationPromise();
+
+    initialiseTurnstile();
   }
 }
 
