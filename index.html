@@ -4,1691 +4,1074 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#080808">
-<meta name="description" content="MEGA CREATOR AI - Your creative studio for stories, films, rhymes and social content.">
+<meta name="description" content="MEGA CREATOR AI — Your worldwide creative studio for videos, films, stories, images, voice and social media.">
 <title>MEGA CREATOR AI</title>
+
+<link rel="manifest" href="manifest.json">
+<link rel="preconnect" href="https://challenges.cloudflare.com">
 
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
 
 <style>
-:root{
---bg:#080808;
---panel:#151515;
---gold:#e7b83f;
---text:#f5f5f5;
---muted:#aaa;
---line:#333;
+:root {
+  --bg:#080808;
+  --panel:#111;
+  --panel2:#181818;
+  --gold:#e9b949;
+  --gold2:#ffd979;
+  --text:#f5f5f5;
+  --muted:#aaa;
+  --border:#303030;
+  --danger:#ff6666;
+  --success:#67d99a;
 }
 
-*{box-sizing:border-box}
-
-body{
-margin:0;
-background:var(--bg);
-color:var(--text);
-font-family:Arial,Helvetica,sans-serif;
-line-height:1.5;
+* {
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
 }
 
-body.locked{overflow:hidden}
-
-body.locked header,
-body.locked nav,
-body.locked main,
-body.locked footer{visibility:hidden}
-
-header{
-padding:22px 16px;
-text-align:center;
-border-bottom:1px solid var(--line);
-background:#0d0d0d;
+body {
+  background:var(--bg);
+  color:var(--text);
+  font-family:Arial,Helvetica,sans-serif;
+  min-height:100vh;
+  line-height:1.5;
 }
 
-header h1{
-margin:0;
-color:var(--gold);
-font-size:clamp(25px,5vw,38px);
-letter-spacing:1px;
+button,input,textarea,select {
+  font:inherit;
 }
 
-header p{margin:6px 0 0;color:var(--muted)}
-
-nav{
-display:flex;
-gap:8px;
-overflow-x:auto;
-padding:12px;
-background:#101010;
-position:sticky;
-top:0;
-z-index:5;
-border-bottom:1px solid var(--line);
+button {
+  cursor:pointer;
 }
 
-nav button{white-space:nowrap}
-
-button,.btn{
-border:1px solid #765b1b;
-background:var(--gold);
-color:#111;
-font-weight:700;
-border-radius:9px;
-padding:11px 15px;
-cursor:pointer;
+header {
+  padding:18px 16px;
+  border-bottom:1px solid var(--border);
+  background:#0c0c0c;
+  position:sticky;
+  top:0;
+  z-index:10;
 }
 
-button:hover{filter:brightness(1.08)}
-
-button.secondary{
-background:#242424;
-color:var(--text);
-border-color:#444;
+.header-inner {
+  max-width:1100px;
+  margin:auto;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
 }
 
-button:disabled{opacity:.5;cursor:not-allowed}
-
-main{
-max-width:1100px;
-margin:auto;
-padding:20px 14px 50px;
+.logo {
+  color:var(--gold);
+  font-size:21px;
+  font-weight:900;
+  letter-spacing:1px;
 }
 
-.page{display:none}
-.page.active{display:block}
-
-.hero{
-padding:28px 20px;
-border:1px solid #4d3c17;
-border-radius:16px;
-background:linear-gradient(135deg,#19150b,#111);
-text-align:center;
+.logo span {
+  color:white;
 }
 
-.hero h2{
-color:var(--gold);
-font-size:clamp(24px,4vw,34px);
-margin:0 0 8px;
+.header-status {
+  color:var(--muted);
+  font-size:12px;
 }
 
-.grid{
-display:grid;
-grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
-gap:14px;
-margin-top:18px;
+main {
+  width:100%;
+  max-width:1100px;
+  margin:auto;
+  padding:22px 15px 50px;
 }
 
-.card,.studio{
-background:var(--panel);
-border:1px solid var(--line);
-border-radius:13px;
-padding:17px;
+.hero {
+  text-align:center;
+  padding:32px 12px;
 }
 
-.card h3,.studio h2{
-color:var(--gold);
-margin-top:0;
+.hero h1 {
+  font-size:clamp(27px,5vw,43px);
+  margin-bottom:10px;
 }
 
-.card p{color:var(--muted)}
-.card button{width:100%}
-
-.studio{
-max-width:850px;
-margin:auto;
+.hero h1 span {
+  color:var(--gold);
 }
 
-.studio h2{font-size:25px}
-
-.field{margin:14px 0}
-
-.field label{
-display:block;
-font-weight:700;
-margin-bottom:6px;
+.hero p {
+  color:var(--muted);
+  max-width:650px;
+  margin:auto;
 }
 
-.field input,
-.field textarea,
-.field select{
-width:100%;
-background:#090909;
-color:var(--text);
-border:1px solid #454545;
-border-radius:8px;
-padding:12px;
-font:inherit;
+.badge {
+  display:inline-block;
+  color:var(--gold);
+  border:1px solid #6b5420;
+  background:#211a0b;
+  border-radius:30px;
+  padding:6px 13px;
+  font-size:12px;
+  margin-bottom:16px;
 }
 
-.field textarea{
-min-height:100px;
-resize:vertical;
+.panel {
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:15px;
+  padding:19px;
+  margin-bottom:20px;
 }
 
-.row{
-display:grid;
-grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
-gap:12px;
+.section-title {
+  font-size:19px;
+  margin-bottom:13px;
 }
 
-.actions{
-display:flex;
-gap:9px;
-flex-wrap:wrap;
-margin-top:14px;
+.section-title span {
+  color:var(--gold);
 }
 
-.output{
-white-space:pre-wrap;
-background:#090909;
-border:1px solid #454545;
-border-radius:10px;
-padding:15px;
-min-height:110px;
-margin-top:16px;
-overflow-wrap:anywhere;
+.studio-grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(145px,1fr));
+  gap:10px;
 }
 
-.hint{color:var(--muted);font-size:13px}
-
-.checkgrid{
-display:flex;
-gap:12px;
-flex-wrap:wrap;
+.studio-button {
+  background:var(--panel2);
+  color:white;
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:13px 9px;
+  text-align:left;
+  min-height:67px;
+  transition:.2s;
 }
 
-.checkgrid label{font-weight:400}
-
-.security{
-position:fixed;
-inset:0;
-background:#080808;
-z-index:1000;
-display:flex;
-align-items:center;
-justify-content:center;
-padding:20px;
+.studio-button:hover,
+.studio-button.active {
+  border-color:var(--gold);
+  background:#29200e;
 }
 
-.security-box{
-width:min(440px,100%);
-padding:25px;
-border:1px solid #6a521d;
-border-radius:15px;
-background:#151515;
-text-align:center;
+.studio-button strong {
+  display:block;
+  color:var(--gold);
+  font-size:14px;
 }
 
-.security-box h2{color:var(--gold)}
-
-.turnstile-wrap{
-display:flex;
-justify-content:center;
-margin:20px 0;
-min-height:65px;
+.studio-button small {
+  display:block;
+  color:var(--muted);
+  font-size:11px;
+  margin-top:3px;
 }
 
-.security-status{
-color:var(--muted);
-font-size:14px;
-min-height:22px;
+label {
+  display:block;
+  font-weight:bold;
+  margin:14px 0 7px;
+  font-size:14px;
 }
 
-footer{
-text-align:center;
-color:var(--muted);
-padding:25px;
-border-top:1px solid var(--line);
+input,textarea,select {
+  width:100%;
+  background:#090909;
+  color:white;
+  border:1px solid var(--border);
+  border-radius:9px;
+  padding:13px;
+  outline:none;
 }
 
-.tag{
-display:inline-block;
-border:1px solid #6a521d;
-color:var(--gold);
-border-radius:20px;
-padding:4px 9px;
-font-size:12px;
-margin:3px;
+input:focus,
+textarea:focus,
+select:focus {
+  border-color:var(--gold);
 }
 
-@media(max-width:600px){
-main{padding:14px 10px 35px}
-.studio{padding:14px}
-nav{padding:9px}
-.hero{padding:22px 14px}
+textarea {
+  min-height:130px;
+  resize:vertical;
+}
+
+select option {
+  background:#111;
+}
+
+.button-row {
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-top:15px;
+}
+
+.btn {
+  border:0;
+  border-radius:9px;
+  padding:12px 18px;
+  font-weight:bold;
+}
+
+.btn-primary {
+  background:var(--gold);
+  color:#111;
+}
+
+.btn-primary:hover {
+  background:var(--gold2);
+}
+
+.btn-secondary {
+  background:#252525;
+  color:white;
+  border:1px solid var(--border);
+}
+
+.btn-secondary:hover {
+  border-color:var(--gold);
+}
+
+.btn:disabled {
+  opacity:.5;
+  cursor:not-allowed;
+}
+
+.info {
+  color:var(--muted);
+  font-size:12px;
+  margin-top:10px;
+}
+
+.notice {
+  border:1px solid #59451c;
+  background:#1c170b;
+  color:#f2d58d;
+  border-radius:9px;
+  padding:12px;
+  margin-top:13px;
+  font-size:13px;
+}
+
+.status {
+  margin-top:13px;
+  padding:12px;
+  border-radius:9px;
+  display:none;
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+  font-size:13px;
+}
+
+.status.show {
+  display:block;
+}
+
+.status.error {
+  background:#2a1111;
+  border:1px solid #713333;
+  color:#ffb2b2;
+}
+
+.status.success {
+  background:#102318;
+  border:1px solid #285c3c;
+  color:#a5f0bd;
+}
+
+.status.waiting {
+  background:#211b0d;
+  border:1px solid #6b5420;
+  color:#f5d98c;
+}
+
+.output-box {
+  background:#090909;
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:15px;
+  min-height:100px;
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+  line-height:1.7;
+}
+
+.output-box:empty::before {
+  content:"Your AI response will appear here.";
+  color:#777;
+}
+
+.history-item {
+  padding:12px;
+  background:#181818;
+  border:1px solid var(--border);
+  border-radius:9px;
+  margin-top:10px;
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+}
+
+.history-item strong {
+  color:var(--gold);
+  display:block;
+  margin-bottom:5px;
+}
+
+#turnstile-container {
+  margin-top:15px;
+  min-height:0;
+}
+
+footer {
+  text-align:center;
+  color:#777;
+  font-size:12px;
+  padding:25px 12px;
+  border-top:1px solid var(--border);
+}
+
+.hidden {
+  display:none !important;
+}
+
+@media(max-width:500px) {
+  header {
+    padding:14px 11px;
+  }
+
+  .logo {
+    font-size:17px;
+  }
+
+  main {
+    padding:14px 11px 35px;
+  }
+
+  .panel {
+    padding:14px;
+  }
+
+  .button-row .btn {
+    width:100%;
+  }
 }
 </style>
 </head>
 
-<body class="locked">
-
-<div class="security" id="securityGate">
-<div class="security-box">
-
-<h2>MEGA CREATOR AI</h2>
-
-<p id="securityMessage">
-Please complete the security check to enter the studio.
-</p>
-
-<div class="turnstile-wrap">
-<div id="turnstileWidget"></div>
-</div>
-
-<div class="security-status" id="securityStatus" role="status">
-Loading security check…
-</div>
-
-</div>
-</div>
+<body>
 
 <header>
-<h1>MEGA CREATOR AI</h1>
-<p>Your all-in-one creative studio</p>
+  <div class="header-inner">
+    <div class="logo">MEGA <span>CREATOR AI</span></div>
+    <div class="header-status">CREATIVE STUDIO</div>
+  </div>
 </header>
-
-<nav aria-label="Main navigation">
-
-<button class="secondary" onclick="showPage('home')">Home</button>
-<button class="secondary" onclick="showPage('all')">All-in-One</button>
-<button class="secondary" onclick="showPage('movies')">Movies</button>
-<button class="secondary" onclick="showPage('stories')">Stories</button>
-<button class="secondary" onclick="showPage('drama')">Drama</button>
-<button class="secondary" onclick="showPage('children')">Children</button>
-<button class="secondary" onclick="showPage('rhymes')">Nursery Rhymes</button>
-<button class="secondary" onclick="showPage('social')">Social Media</button>
-<button class="secondary" onclick="showPage('images')">Image Prompts</button>
-<button class="secondary" onclick="showPage('videos')">Video Prompts</button>
-<button class="secondary" onclick="showPage('voice')">Voice Studio</button>
-
-</nav>
 
 <main>
 
-<section class="page active" id="home">
-
-<div class="hero">
-
-<h2>Bring your ideas to life</h2>
-
-<p>
-Turn your own ideas into creative drafts, scripts,
-stories, lyrics and production prompts.
-</p>
-
-<span class="tag">Creative studio</span>
-<span class="tag">AI generation currently OFF</span>
-
-</div>
-
-<div class="grid" id="homeCards"></div>
-
-</section>
-
-
-<section class="page" id="all">
-
-<div class="studio">
-
-<h2>All-in-One Creator</h2>
-
-<p class="hint">
-Enter your idea and create a connected creative package.
-</p>
-
-<div class="field">
-<label for="allIdea">Your exact idea</label>
-<textarea id="allIdea" placeholder="Describe exactly what you want to create..."></textarea>
-</div>
-
-<div class="row">
-
-<div class="field">
-<label for="allGenre">Genre</label>
-<select id="allGenre">
-<option>Auto choose</option>
-<option>Drama</option>
-<option>Comedy</option>
-<option>Adventure</option>
-<option>Romance</option>
-<option>Thriller</option>
-<option>Animation</option>
-<option>Educational</option>
-</select>
-</div>
-
-<div class="field">
-<label for="allSetting">Setting (optional)</label>
-<input id="allSetting" placeholder="Enter your preferred setting">
-</div>
-
-</div>
-
-<div class="field">
-
-<label>Include in your package</label>
-
-<div class="checkgrid">
-
-<label><input type="checkbox" class="allPart" value="story" checked> Story</label>
-<label><input type="checkbox" class="allPart" value="characters" checked> Characters</label>
-<label><input type="checkbox" class="allPart" value="scenes" checked> Scenes</label>
-<label><input type="checkbox" class="allPart" value="dialogue" checked> Dialogue</label>
-<label><input type="checkbox" class="allPart" value="image" checked> Image prompts</label>
-<label><input type="checkbox" class="allPart" value="video" checked> Video prompts</label>
-
-</div>
-</div>
-
-<button onclick="generateAll(this)">Create my package</button>
-
-<div id="allOutput" class="output" aria-live="polite">
-Your creative package will appear here.
-</div>
-
-<div class="actions">
-<button class="secondary" onclick="copyOutput('allOutput')">Copy</button>
-<button class="secondary" onclick="downloadOutput('allOutput','mega-creator-package.txt')">Download</button>
-</div>
-
-</div>
-</section>
-
-
-<section class="page" id="movies">
-
-<div class="studio">
-
-<h2>Movies & Films Studio</h2>
-
-<div class="field">
-<label for="movieIdea">What movie do you want to create?</label>
-<textarea id="movieIdea" placeholder="Describe your movie idea in your own words..."></textarea>
-</div>
-
-<div class="row">
-
-<div class="field">
-<label for="movieGenre">Genre</label>
-<select id="movieGenre">
-<option>Drama</option>
-<option>Comedy</option>
-<option>Action</option>
-<option>Adventure</option>
-<option>Romance</option>
-<option>Thriller</option>
-<option>Family</option>
-<option>Fantasy</option>
-</select>
-</div>
-
-<div class="field">
-<label for="movieFormat">Format</label>
-<select id="movieFormat">
-<option>Short film</option>
-<option>Feature film</option>
-<option>Series episode</option>
-</select>
-</div>
-
-</div>
-
-<button onclick="makeCreative('movie',this)">Create movie plan</button>
-
-<div id="movieOutput" class="output">Your movie plan will appear here.</div>
-
-<div class="actions">
-<button class="secondary" onclick="copyOutput('movieOutput')">Copy</button>
-<button class="secondary" onclick="downloadOutput('movieOutput','movie-plan.txt')">Download</button>
-</div>
-
-</div>
-</section>
-
-
-<section class="page" id="stories">
-
-<div class="studio">
-
-<h2>Story Studio</h2>
-
-<div class="field">
-<label for="storyIdea">Enter your story idea</label>
-<textarea id="storyIdea" placeholder="Tell us who the story is about and what happens..."></textarea>
-</div>
-
-<div class="row">
-
-<div class="field">
-<label for="storyType">Story type</label>
-<select id="storyType">
-<option>Inspirational</option>
-<option>Adventure</option>
-<option>Comedy</option>
-<option>Mystery</option>
-<option>Family</option>
-<option>Romance</option>
-<option>Folktale</option>
-</select>
-</div>
-
-<div class="field">
-<label for="storyLength">Length</label>
-<select id="storyLength">
-<option>Short</option>
-<option>Medium</option>
-<option>Detailed</option>
-</select>
-</div>
-
-</div>
-
-<button onclick="makeCreative('story',this)">Create my story</button>
-
-<div id="storyOutput" class="output">Your story will appear here.</div>
-
-<div class="actions">
-<button class="secondary" onclick="copyOutput('storyOutput')">Copy</button>
-<button class="secondary" onclick="downloadOutput('storyOutput','story.txt')">Download</button>
-</div>
-
-</div>
-</section>
-
-
-<section class="page" id="drama">
-
-<div class="studio">
-
-<h2>Drama Studio</h2>
-
-<div class="field">
-<label for="dramaIdea">Describe your drama idea</label>
-<textarea id="dramaIdea" placeholder="Enter the exact drama you want..."></textarea>
-</div>
-
-<div class="row">
-
-<div class="field">
-<label for="dramaStyle">Drama style</label>
-<select id="dramaStyle">
-<option>Emotional drama</option>
-<option>Family drama</option>
-<option>Comedy drama</option>
-<option>Romantic drama</option>
-<option>Village drama</option>
-<option>Suspense drama</option>
-</select>
-</div>
-
-<div class="field">
-<label for="dramaSetting">Setting (optional)</label>
-<input id="dramaSetting" placeholder="Enter setting">
-</div>
-
-</div>
-
-<button onclick="makeCreative('drama',this)">Write my drama</button>
-
-<div id="dramaOutput" class="output">Your drama script will appear here.</div>
-
-<div class="actions">
-<button class="secondary" onclick="copyOutput('dramaOutput')">Copy</button>
-<button class="secondary" onclick="downloadOutput('dramaOutput','drama-script.txt')">Download</button>
-</div>
-
-</div>
-</section>
-
-
-<section class="page" id="children">
-
-<div class="studio">
-
-<h2>Children's Stories & Cartoons</h2>
-
-<div class="field">
-<label for="childIdea">What should the children's story teach or show?</label>
-<textarea id="childIdea" placeholder="Describe your children's story, characters and lesson..."></textarea>
-</div>
-
-<div class="row">
-
-<div class="field">
-<label for="childAge">Age group</label>
-<select id="childAge">
-<option>1–3 years</option>
-<option>4–6 years</option>
-<option>7–9 years</option>
-<option>10–12 years</option>
-</select>
-</div>
-
-<div class="field">
-<label for="childType">Format</label>
-<select id="childType">
-<option>Animated story</option>
-<option>Cartoon episode</option>
-<option>Bedtime story</option>
-<option>Educational story</option>
-</select>
-</div>
-
-</div>
-
-<button onclick="makeCreative('children',this)">Create children's story</button>
-
-<div id="childrenOutput" class="output">Your children's story will appear here.</div>
-
-<div class="actions">
-<button class="secondary" onclick="copyOutput('childrenOutput')">Copy</button>
-<button class="secondary" onclick="downloadOutput('childrenOutput','children-story.txt')">Download</button>
-</div>
-
-</div>
-</section>
-
-
-<section class="page" id="rhymes">
-
-<div class="studio">
-
-<h2>Nursery Rhymes Studio</h2>
-
-<div class="field">
-<label for="rhymeIdea">What should the rhyme be about?</label>
-<textarea id="rhymeIdea" placeholder="Describe the rhyme, including any animals, numbers or actions you want..."></textarea>
-</div>
-
-<div class="row">
-
-<div class="field">
-<label for="rhymeAge">Age</label>
-<select id="rhymeAge">
-<option>1–3</option>
-<option>3–5</option>
-<option>5–7</option>
-</select>
-</div>
-
-<div class="field">
-<label for="rhymeLanguage">Language</label>
-<select id="rhymeLanguage">
-<option>English</option>
-<option>Simple English</option>
-</select>
-</div>
-
-</div>
-
-<button onclick="makeCreative('rhyme',this)">Create nursery rhyme</button>
-
-<div id="rhymeOutput" class="output">Your rhyme and scene plan will appear here.</div>
-
-<div class="actions">
-<button class="secondary" onclick="copyOutput('rhymeOutput')">Copy</button>
-<button class="secondary" onclick="downloadOutput('rhymeOutput','nursery-rhyme.txt')">Download</button>
-</div>
-
-</div>
-</section>
-
-
-<section class="page" id="social">
-
-<div class="studio">
-
-<h2>Social Media Studio</h2>
-
-<div class="field">
-<label for="socialIdea">What are you posting about?</label>
-<textarea id="socialIdea" placeholder="Describe your product, message, video or announcement..."></textarea>
-</div>
-
-<div class="row">
-
-<div class="field">
-<label for="socialPlatform">Platform</label>
-<select id="socialPlatform">
-<option>TikTok</option>
-<option>Instagram</option>
-<option>Facebook</option>
-<option>YouTube</option>
-<option>WhatsApp</option>
-</select>
-</div>
-
-<div class="field">
-<label for="socialType">Content type</label>
-<select id="socialType">
-<option>Caption</option>
-<option>Short video script</option>
-<option>Promotional post</option>
-<option>Motivational post</option>
-</select>
-</div>
-
-</div>
-
-<button onclick="makeCreative('social',this)">Create social content</button>
-
-<div id="socialOutput" class="output">Your social content will appear here.</div>
-
-<div class="actions">
-<button class="secondary" onclick="copyOutput('socialOutput')">Copy</button>
-<button class="secondary" onclick="downloadOutput('socialOutput','social-content.txt')">Download</button>
-</div>
-
-</div>
-</section>
-
-
-<section class="page" id="images">
-
-<div class="studio">
-
-<h2>Image Prompt Studio</h2>
-
-<div class="field">
-<label for="imageIdea">Describe the image you want</label>
-<textarea id="imageIdea" placeholder="Describe the subject, place, mood and details..."></textarea>
-</div>
-
-<div class="field">
-<label for="imageStyle">Visual style</label>
-<select id="imageStyle">
-<option>Cinematic realistic</option>
-<option>3D cartoon animation</option>
-<option>Watercolor illustration</option>
-<option>Anime</option>
-<option>Professional photography</option>
-<option>Storybook illustration</option>
-</select>
-</div>
-
-<button onclick="makeCreative('image',this)">Write image prompt</button>
-
-<div id="imageOutput" class="output">Your image prompt will appear here.</div>
-
-<div class="actions">
-<button class="secondary" onclick="copyOutput('imageOutput')">Copy</button>
-<button class="secondary" onclick="downloadOutput('imageOutput','image-prompt.txt')">Download</button>
-</div>
-
-</div>
-</section>
-
-
-<section class="page" id="videos">
-
-<div class="studio">
-
-<h2>Video Prompt Studio</h2>
-
-<div class="field">
-<label for="videoIdea">Describe the video you want</label>
-<textarea id="videoIdea" placeholder="Describe the characters, action and location..."></textarea>
-</div>
-
-<div class="row">
-
-<div class="field">
-<label for="videoStyle">Style</label>
-<select id="videoStyle">
-<option>Cinematic</option>
-<option>3D animation</option>
-<option>Documentary</option>
-<option>Social media vertical video</option>
-</select>
-</div>
-
-<div class="field">
-<label for="videoDuration">Duration</label>
-<select id="videoDuration">
-<option>15 seconds</option>
-<option>30 seconds</option>
-<option>60 seconds</option>
-<option>2 minutes</option>
-</select>
-</div>
-
-</div>
-
-<button onclick="makeCreative('video',this)">Write video prompt</button>
-
-<div id="videoOutput" class="output">Your video prompt will appear here.</div>
-
-<div class="actions">
-<button class="secondary" onclick="copyOutput('videoOutput')">Copy</button>
-<button class="secondary" onclick="downloadOutput('videoOutput','video-prompt.txt')">Download</button>
-</div>
-
-</div>
-</section>
-
-
-<section class="page" id="voice">
-
-<div class="studio">
-
-<h2>Voice Studio</h2>
-
-<p>Record your voice or use speech recognition where your browser supports it.</p>
-
-<div class="actions">
-
-<button onclick="startRecording()">Start recording</button>
-<button class="secondary" onclick="stopRecording()">Stop recording</button>
-<button class="secondary" onclick="startSpeechRecognition()">Speech to text</button>
-<button class="secondary" onclick="stopSpeechRecognition()">Stop speech recognition</button>
-
-</div>
-
-<p id="voiceStatus" class="hint" aria-live="polite">
-Microphone is not recording.
-</p>
-
-<audio id="audioPlayback" controls style="width:100%;margin-top:12px;display:none"></audio>
-
-<div class="field">
-<label for="speechText">Recognized or written text</label>
-<textarea id="speechText" placeholder="Your recognized words will appear here..."></textarea>
-</div>
-
-<div class="actions">
-<button class="secondary" onclick="copyOutput('speechText')">Copy text</button>
-<button class="secondary" onclick="downloadOutput('speechText','voice-text.txt')">Download text</button>
-</div>
-
-</div>
-</section>
+  <section class="hero">
+    <div class="badge">YOUR WORLDWIDE CREATIVE STUDIO</div>
+    <h1>Bring Your <span>Ideas</span> to Life</h1>
+    <p>
+      Create videos, films, stories, children's content, images,
+      voiceovers and social media content from one creative workspace.
+    </p>
+  </section>
+
+  <section class="panel">
+    <h2 class="section-title">01. <span>Choose Your Studio</span></h2>
+
+    <div class="studio-grid" id="studioGrid">
+
+      <button class="studio-button active" data-studio="general">
+        <strong>All-in-One</strong>
+        <small>All creative requests</small>
+      </button>
+
+      <button class="studio-button" data-studio="movies">
+        <strong>Movies & Films</strong>
+        <small>Short and full films</small>
+      </button>
+
+      <button class="studio-button" data-studio="stories">
+        <strong>Stories</strong>
+        <small>Creative storytelling</small>
+      </button>
+
+      <button class="studio-button" data-studio="drama">
+        <strong>Drama</strong>
+        <small>Drama and series</small>
+      </button>
+
+      <button class="studio-button" data-studio="children">
+        <strong>Children</strong>
+        <small>Cartoons and learning</small>
+      </button>
+
+      <button class="studio-button" data-studio="nursery">
+        <strong>Nursery Rhymes</strong>
+        <small>Songs and animations</small>
+      </button>
+
+      <button class="studio-button" data-studio="social">
+        <strong>Social Media</strong>
+        <small>Posts and captions</small>
+      </button>
+
+      <button class="studio-button" data-studio="images">
+        <strong>Image Studio</strong>
+        <small>Images and graphics</small>
+      </button>
+
+      <button class="studio-button" data-studio="video">
+        <strong>Video Studio</strong>
+        <small>Video concepts and scenes</small>
+      </button>
+
+      <button class="studio-button" data-studio="voice">
+        <strong>Voice Studio</strong>
+        <small>Voice and audio scripts</small>
+      </button>
+
+    </div>
+
+    <p class="info" id="studioDescription">
+      All-in-One: Tell the AI what you want to create.
+    </p>
+  </section>
+
+  <section class="panel">
+    <h2 class="section-title">02. <span>Talk to Your Creative AI</span></h2>
+
+    <p class="info">
+      Explain your idea naturally. The AI should understand your
+      instructions, help improve your idea and respond to corrections.
+    </p>
+
+    <label for="userMessage">What would you like to create?</label>
+
+    <textarea
+      id="userMessage"
+      maxlength="1000"
+      placeholder="Describe your idea and what you want the AI to do..."
+    ></textarea>
+
+    <div class="button-row">
+      <button class="btn btn-primary" id="talkButton">
+        Talk to AI
+      </button>
+
+      <button class="btn btn-secondary" id="clearMessageButton">
+        Clear
+      </button>
+    </div>
+
+    <div id="conversationStatus" class="status"></div>
+
+    <label>AI Conversation</label>
+    <div id="conversationOutput" class="output-box"></div>
+  </section>
+
+  <section class="panel">
+    <h2 class="section-title">03. <span>Create Your Content</span></h2>
+
+    <p class="info">
+      When your idea is ready, use this button to request the creative
+      production process.
+    </p>
+
+    <label for="creationMessage">What should the AI create?</label>
+
+    <textarea
+      id="creationMessage"
+      maxlength="1000"
+      placeholder="Describe the content you want produced..."
+    ></textarea>
+
+    <div class="button-row">
+      <button class="btn btn-primary" id="createButton">
+        Create Content
+      </button>
+
+      <button class="btn btn-secondary" id="copyButton">
+        Copy Result
+      </button>
+    </div>
+
+    <div id="creationStatus" class="status"></div>
+
+    <label>Creative Result</label>
+    <div id="creationOutput" class="output-box"></div>
+  </section>
+
+  <section class="panel">
+    <h2 class="section-title">04. <span>Creative History</span></h2>
+
+    <p class="info">
+      Your recent conversation and creation responses stay in this
+      browser session.
+    </p>
+
+    <div id="historyOutput"></div>
+
+    <div class="button-row">
+      <button class="btn btn-secondary" id="clearHistoryButton">
+        Clear History
+      </button>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2 class="section-title">05. <span>Generation Status</span></h2>
+
+    <div class="notice">
+      AI generation is currently switched OFF. This keeps the app
+      from making paid AI requests while we complete testing.
+    </div>
+
+    <p class="info">
+      Do not place API keys or secret credentials in this page.
+      Your private API credentials belong in Cloudflare Worker secrets.
+    </p>
+  </section>
+
+  <div id="turnstile-container"></div>
 
 </main>
 
 <footer>
-MEGA CREATOR AI · Your ideas, your creative direction.
+  MEGA CREATOR AI<br>
+  Your ideas. Your creativity. Your world.
 </footer>
-
 
 <script>
 "use strict";
 
-const WORKER_URL="https://mega-creator-ai-api.michaellife456.workers.dev";
-
-const TURNSTILE_SITE_KEY="0x4AAAAAAHA5WeZdObiBK4_K";
-
-let turnstileWidgetId=null;
-let securityMode="entry";
-let pendingGeneration=null;
-
-let mediaRecorder=null;
-let recordedChunks=[];
-let activeStream=null;
-let recognition=null;
-let audioUrl=null;
-let speechFinalText="";
-
-
-const studios=[
-["All-in-One","all","Build a complete creative package."],
-["Movies & Films","movies","Develop movie ideas into film plans."],
-["Stories","stories","Create original stories from your idea."],
-["Drama","drama","Write scenes and dialogue."],
-["Children","children","Create child-friendly stories and cartoons."],
-["Nursery Rhymes","rhymes","Make rhymes and scene plans."],
-["Social Media","social","Create platform-ready content."],
-["Image Prompts","images","Write detailed visual prompts."],
-["Video Prompts","videos","Plan shots and motion."],
-["Voice Studio","voice","Record audio and transcribe speech."]
-];
-
-
-function showPage(id){
-
-document.querySelectorAll(".page").forEach(p=>{
-p.classList.remove("active");
-});
-
-const page=document.getElementById(id);
-
-if(page)page.classList.add("active");
-
-window.scrollTo({top:0,behavior:"smooth"});
-
-}
-
-
-document.getElementById("homeCards").innerHTML=studios.map(s=>
-`<div class="card">
-<h3>${s[0]}</h3>
-<p>${s[2]}</p>
-<button onclick="showPage('${s[1]}')">Open studio</button>
-</div>`
-).join("");
-
-
-function setOutput(id,value){
-
-const el=document.getElementById(id);
-
-if(el)el.textContent=value;
-
-}
-
-
-function get(id){
-
-return document.getElementById(id)?.value.trim()||"";
-
-}
-
-
-function requireIdea(value,id){
-
-if(!value){
-
-setOutput(id,"Please enter your idea first.");
-
-return false;
-
-}
-
-return true;
-
-}
-
-
-/* SECURITY */
-
-function initTurnstile(){
-
-if(!window.turnstile){
-
-document.getElementById("securityStatus").textContent=
-"Loading security service…";
-
-setTimeout(initTurnstile,500);
-
-return;
-
-}
-
-if(turnstileWidgetId!==null)return;
-
-turnstileWidgetId=window.turnstile.render("#turnstileWidget",{
-
-sitekey:TURNSTILE_SITE_KEY,
-
-theme:"dark",
-
-callback:onTurnstileSuccess,
-
-"expired-callback":onTurnstileExpired,
-
-"error-callback":onTurnstileError
-
-});
-
-document.getElementById("securityStatus").textContent=
-"Complete the security check.";
-
-}
-
-
-function openSecurity(mode){
-
-securityMode=mode;
-
-document.getElementById("securityGate").style.display="flex";
-
-document.getElementById("securityMessage").textContent=
-
-mode==="entry"?
-"Please complete the security check to enter the studio.":
-"Please complete the security check to continue.";
-
-document.getElementById("securityStatus").textContent=
-"Complete the security check.";
-
-document.body.classList.add("locked");
-
-if(window.turnstile&&turnstileWidgetId!==null){
-
-try{
-
-window.turnstile.reset(turnstileWidgetId);
-
-}catch(e){}
-
-}
-
-}
-
-
-function closeSecurity(){
-
-document.getElementById("securityGate").style.display="none";
-
-document.body.classList.remove("locked");
-
-}
-
-
-async function onTurnstileSuccess(token){
-
-if(securityMode==="entry"){
-
-document.getElementById("securityStatus").textContent=
-"Verifying…";
-
-try{
-
-const response=await fetch(WORKER_URL+"/api/verify",{
-
-method:"POST",
-
-headers:{"Content-Type":"application/json"},
-
-body:JSON.stringify({turnstileToken:token})
-
-});
-
-const result=await response.json();
-
-if(response.ok&&result.success===true){
-
-sessionStorage.setItem("mega_creator_verified","true");
-
-closeSecurity();
-
-}else{
-
-document.getElementById("securityStatus").textContent=
-result.error||"Verification failed. Please try again.";
-
-if(window.turnstile){
-window.turnstile.reset(turnstileWidgetId);
-}
-
-}
-
-}catch(error){
-
-document.getElementById("securityStatus").textContent=
-"Could not reach the security service. Check your internet connection.";
-
-if(window.turnstile){
-window.turnstile.reset(turnstileWidgetId);
-}
-
-}
-
-return;
-
-}
-
-
-if(securityMode==="generation"){
-
-closeSecurity();
-
-await sendGeneration(token);
-
-}
-
-}
-
-
-function onTurnstileExpired(){
-
-document.getElementById("securityStatus").textContent=
-"Security check expired. Please try again.";
-
-}
-
-
-function onTurnstileError(){
-
-document.getElementById("securityStatus").textContent=
-"Security check could not load. Refresh the page and try again.";
-
-}
-
-
-/* GENERATION */
-
-function startGeneration(type,topic,outputId,button){
-
-if(!requireIdea(topic,outputId))return;
-
-if(!sessionStorage.getItem("mega_creator_verified")){
-
-setOutput(outputId,
-"Please complete the security check before creating content.");
-
-openSecurity("entry");
-
-return;
-
-}
-
-pendingGeneration={
-type,
-topic,
-outputId,
-button
+/* =========================================
+   CONFIGURATION
+========================================= */
+
+const CONFIG = {
+  workerUrl: "https://mega-creator-ai-api.michaellife456.workers.dev",
+  turnstileSiteKey: "0x4AAAAAAHA5WeZdObiBK4_K",
+  maxMessageLength: 1000,
+  maxHistoryLength: 10000
 };
 
-setOutput(outputId,"Waiting for security verification…");
-
-if(button)button.disabled=true;
-
-openSecurity("generation");
-
-}
-
-
-/* IMPORTANT: USER-DIRECTED CREATION SYSTEM */
-
-function buildTopic(studio,idea,settings){
-
-return [
-
-"MEGA CREATOR AI - USER DIRECTED CREATIVE INSTRUCTIONS",
-
-"STUDIO: "+studio,
-
-"USER'S ORIGINAL IDEA:",
-idea,
-
-"USER SETTINGS AND INSTRUCTIONS:",
-settings,
-
-"MANDATORY CREATIVE RULES:",
-
-"1. The user's original idea is the highest priority.",
-
-"2. Follow the user's exact instructions and creative direction.",
-
-"3. Do not replace, rewrite or change the user's original idea.",
-
-"4. Do not introduce unrelated characters, names, locations, events or storylines.",
-
-"5. Do not generate examples, sample ideas, demonstrations or unrelated templates.",
-
-"6. Create original content specifically based on what the user requests.",
-
-"7. Suggestions and recommendations must relate directly to the user's idea.",
-
-"8. Clearly separate optional suggestions from the requested content.",
-
-"9. Never apply a suggested change without the user's approval.",
-
-"10. Accept and apply user corrections immediately.",
-
-"11. The latest user correction overrides conflicting earlier instructions.",
-
-"12. Maintain character names, appearances, relationships, settings and continuity.",
-
-"13. Do not invent major missing details. Ask the user when clarification is necessary.",
-
-"14. Preserve the requested language, genre, format and audience.",
-
-"15. Do not omit important details supplied by the user.",
-
-"16. Do not add unnecessary introductions or unrelated explanations.",
-
-"17. Produce complete, useful and professionally structured creative content.",
-
-"FINAL REQUIREMENT:",
-
-"The user controls the creative direction. MEGA CREATOR AI assists, creates, recommends improvements and accepts corrections. Create only what the user requests."
-
-].join("\n");
-
-}
-
-
-async function sendGeneration(token){
-
-if(!pendingGeneration)return;
-
-const job=pendingGeneration;
-
-pendingGeneration=null;
-
-setOutput(job.outputId,"Connecting to MEGA CREATOR AI…");
-
-try{
-
-const response=await fetch(WORKER_URL+"/api/generate",{
-
-method:"POST",
-
-headers:{"Content-Type":"application/json"},
-
-body:JSON.stringify({
-
-type:"all_in_one",
-
-topic:job.topic,
-
-turnstileToken:token
-
-})
-
-});
-
-let result={};
-
-try{
-
-result=await response.json();
-
-}catch(e){}
-
-if(result.disabled){
-
-setOutput(job.outputId,
-
-"AI GENERATION IS CURRENTLY OFF\n\n"+
-"Your app is connected to the generation service, but AI generation has been disabled to protect your budget.\n\n"+
-"No OpenAI generation request was made. You can continue testing the other app features.");
-
-return;
-
-}
-
-if(!response.ok||result.success===false){
-
-setOutput(job.outputId,
-
-"Generation could not be completed.\n\n"+
-(result.error||result.message||"Please try again later."));
-
-return;
-
-}
-
-if(typeof result.content!=="string"||!result.content.trim()){
-
-setOutput(job.outputId,
-"The service returned an empty response. Please try again.");
-
-return;
-
-}
-
-setOutput(job.outputId,result.content);
-
-}catch(error){
-
-setOutput(job.outputId,
-"Could not connect to the AI service. Please check your internet connection and try again.");
-
-}finally{
-
-if(job.button)job.button.disabled=false;
-
-}
-
-}
-
-
-/* CREATIVE STUDIOS */
-
-function makeCreative(type,button){
-
-const map={
-
-movie:["movieIdea","movieOutput"],
-story:["storyIdea","storyOutput"],
-drama:["dramaIdea","dramaOutput"],
-children:["childIdea","childrenOutput"],
-rhyme:["rhymeIdea","rhymeOutput"],
-social:["socialIdea","socialOutput"],
-image:["imageIdea","imageOutput"],
-video:["videoIdea","videoOutput"]
-
+/* =========================================
+   APPLICATION STATE
+========================================= */
+
+const state = {
+  studio: "general",
+  history: [],
+  turnstileWidgetId: null,
+  turnstileToken: "",
+  turnstileReady: false,
+  busy: false
 };
 
-const fields=map[type];
-
-if(!fields)return;
-
-const idea=get(fields[0]);
-
-if(!requireIdea(idea,fields[1]))return;
-
-let studio="";
-let settings="";
-
-
-if(type==="movie"){
-
-studio="Movies and Films";
-
-settings=
-"Genre: "+get("movieGenre")+
-". Format: "+get("movieFormat")+
-". Create a film plan following the user's original premise.";
-
-}
-
-
-if(type==="story"){
-
-studio="Story";
-
-settings=
-"Story type: "+get("storyType")+
-". Length: "+get("storyLength")+
-".";
-
-}
-
-
-if(type==="drama"){
-
-studio="Drama";
-
-settings=
-"Drama style: "+get("dramaStyle")+
-". Setting: "+
-(get("dramaSetting")||"Use the setting in the original idea")+
-".";
-
-}
-
-
-if(type==="children"){
-
-studio="Children's Stories and Cartoons";
-
-settings=
-"Age group: "+get("childAge")+
-". Format: "+get("childType")+
-". Keep the content appropriate for this age group.";
-
-}
-
-
-if(type==="rhyme"){
-
-studio="Nursery Rhymes";
-
-settings=
-"Age: "+get("rhymeAge")+
-". Language: "+get("rhymeLanguage")+
-". Follow all requested subjects, names, numbers, sounds and actions accurately.";
-
-}
-
-
-if(type==="social"){
-
-studio="Social Media";
-
-settings=
-"Platform: "+get("socialPlatform")+
-". Content type: "+get("socialType")+
-".";
-
-}
-
-
-if(type==="image"){
-
-studio="Image Prompts";
-
-settings=
-"Visual style: "+get("imageStyle")+
-". Write a detailed image-generation prompt based on the exact idea.";
-
-}
-
-
-if(type==="video"){
-
-studio="Video Prompts";
-
-settings=
-"Style: "+get("videoStyle")+
-". Duration: "+get("videoDuration")+
-". Include suitable shots and maintain visual consistency.";
-
-}
-
-
-const topic=buildTopic(studio,idea,settings);
-
-if(topic.length>1000){
-
-setOutput(fields[1],
-
-"Your request is longer than the current Worker limit of 1,000 characters. Please shorten the description while keeping the essential details.");
-
-return;
-
-}
-
-startGeneration("all_in_one",topic,fields[1],button);
-
-}
-
-
-function generateAll(button){
-
-const idea=get("allIdea");
-
-if(!requireIdea(idea,"allOutput"))return;
-
-const parts=[...document.querySelectorAll(".allPart:checked")]
-.map(x=>x.value);
-
-if(parts.length===0){
-
-setOutput("allOutput",
-"Please select at least one part of your creative package.");
-
-return;
-
-}
-
-const settings=[
-
-"Genre: "+get("allGenre"),
-
-"Setting: "+(get("allSetting")||"Use the setting in the original idea"),
-
-"Include these sections: "+parts.join(", "),
-
-"All sections must follow the same original premise and maintain consistent characters, names, relationships, setting and events."
-
-].join("\n");
-
-const topic=buildTopic("All-in-One Creative Package",idea,settings);
-
-if(topic.length>1000){
-
-setOutput("allOutput",
-"Your request is longer than the current Worker limit of 1,000 characters. Please shorten your idea.");
-
-return;
-
-}
-
-startGeneration("all_in_one",topic,"allOutput",button);
-
-}
-
-
-/* COPY AND DOWNLOAD */
-
-async function copyOutput(id){
-
-const el=document.getElementById(id);
-
-const value=el.value!==undefined?el.value:el.textContent;
-
-try{
-
-await navigator.clipboard.writeText(value);
-
-alert("Copied successfully.");
-
-}catch(error){
-
-const area=document.createElement("textarea");
-
-area.value=value;
-
-document.body.appendChild(area);
-
-area.select();
-
-const copied=document.execCommand("copy");
-
-area.remove();
-
-alert(copied?
-"Copied successfully.":
-"Copy failed. Please select and copy the text manually.");
-
-}
-
-}
-
-
-function downloadOutput(id,name){
-
-const el=document.getElementById(id);
-
-const value=el.value!==undefined?el.value:el.textContent;
-
-const blob=new Blob([value],{
-type:"text/plain;charset=utf-8"
-});
-
-const url=URL.createObjectURL(blob);
-
-const a=document.createElement("a");
-
-a.href=url;
-
-a.download=name;
-
-document.body.appendChild(a);
-
-a.click();
-
-a.remove();
-
-setTimeout(()=>URL.revokeObjectURL(url),1000);
-
-}
-
-
-/* VOICE RECORDING */
-
-async function startRecording(){
-
-if(!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder){
-
-document.getElementById("voiceStatus").textContent=
-"Audio recording is not supported in this browser.";
-
-return;
-
-}
-
-try{
-
-activeStream=await navigator.mediaDevices.getUserMedia({audio:true});
-
-recordedChunks=[];
-
-mediaRecorder=new MediaRecorder(activeStream);
-
-mediaRecorder.ondataavailable=e=>{
-
-if(e.data.size)recordedChunks.push(e.data);
-
+const studioDescriptions = {
+  general: "All-in-One: Tell the AI what you want to create.",
+  movies: "Movies & Films: Develop film ideas, scripts and scenes.",
+  stories: "Stories: Develop original stories and storytelling content.",
+  drama: "Drama: Create drama scripts, episodes and scenes.",
+  children: "Children: Create children's stories, cartoons and educational content.",
+  nursery: "Nursery Rhymes: Develop children's songs, lyrics and animation plans.",
+  social: "Social Media: Create posts, captions, quotes and promotional content.",
+  images: "Image Studio: Develop image ideas and image-generation instructions.",
+  video: "Video Studio: Develop video concepts, scripts and scene plans.",
+  voice: "Voice Studio: Develop narration, voiceover and audio scripts."
 };
 
-mediaRecorder.onstop=()=>{
+/* =========================================
+   ELEMENT HELPERS
+========================================= */
 
-const blob=new Blob(recordedChunks,{
-type:mediaRecorder.mimeType||"audio/webm"
-});
-
-if(audioUrl)URL.revokeObjectURL(audioUrl);
-
-audioUrl=URL.createObjectURL(blob);
-
-const audio=document.getElementById("audioPlayback");
-
-audio.src=audioUrl;
-
-audio.style.display="block";
-
-if(activeStream){
-
-activeStream.getTracks().forEach(track=>track.stop());
-
-activeStream=null;
-
+function getElement(id) {
+  return document.getElementById(id);
 }
 
-};
+function setStatus(id, message, type) {
+  const element = getElement(id);
 
-mediaRecorder.start();
-
-document.getElementById("voiceStatus").textContent="Recording…";
-
-}catch(error){
-
-document.getElementById("voiceStatus").textContent=
-"Microphone access was not granted or is unavailable.";
-
+  element.textContent = message;
+  element.className = "status show " + type;
 }
 
+function clearStatus(id) {
+  const element = getElement(id);
+
+  element.textContent = "";
+  element.className = "status";
 }
 
+function setBusy(value) {
+  state.busy = value;
 
-function stopRecording(){
+  getElement("talkButton").disabled = value;
+  getElement("createButton").disabled = value;
 
-if(mediaRecorder&&mediaRecorder.state!=="inactive"){
+  getElement("talkButton").textContent =
+    value ? "Please wait..." : "Talk to AI";
 
-mediaRecorder.stop();
-
-document.getElementById("voiceStatus").textContent=
-"Recording stopped.";
-
-}else{
-
-document.getElementById("voiceStatus").textContent=
-"There is no active recording.";
-
+  getElement("createButton").textContent =
+    value ? "Please wait..." : "Create Content";
 }
 
+/* =========================================
+   STUDIO SELECTION
+========================================= */
+
+function selectStudio(studio) {
+  if (!studioDescriptions[studio]) {
+    return;
+  }
+
+  state.studio = studio;
+
+  document.querySelectorAll(".studio-button").forEach(button => {
+    button.classList.toggle(
+      "active",
+      button.dataset.studio === studio
+    );
+  });
+
+  getElement("studioDescription").textContent =
+    studioDescriptions[studio];
 }
 
-
-/* SPEECH RECOGNITION */
-
-function startSpeechRecognition(){
-
-const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-
-if(!SR){
-
-document.getElementById("voiceStatus").textContent=
-"Speech recognition is not supported in this browser.";
-
-return;
-
+function initialiseStudios() {
+  document.querySelectorAll(".studio-button").forEach(button => {
+    button.addEventListener("click", () => {
+      selectStudio(button.dataset.studio);
+    });
+  });
 }
 
-if(recognition){
+/* =========================================
+   TURNSTILE SECURITY
+========================================= */
 
-try{recognition.stop();}catch(e){}
+function initialiseTurnstile() {
+  if (!window.turnstile) {
+    setTimeout(initialiseTurnstile, 500);
+    return;
+  }
 
+  if (state.turnstileWidgetId !== null) {
+    return;
+  }
+
+  try {
+    state.turnstileWidgetId = window.turnstile.render(
+      "#turnstile-container",
+      {
+        sitekey: CONFIG.turnstileSiteKey,
+        theme: "dark",
+        callback: function(token) {
+          state.turnstileToken = token;
+          state.turnstileReady = true;
+        },
+        "expired-callback": function() {
+          state.turnstileToken = "";
+          state.turnstileReady = false;
+        },
+        "error-callback": function() {
+          state.turnstileToken = "";
+          state.turnstileReady = false;
+        }
+      }
+    );
+  } catch (error) {
+    console.error("Turnstile error:", error);
+  }
 }
 
-recognition=new SR();
+function resetTurnstile() {
+  state.turnstileToken = "";
+  state.turnstileReady = false;
 
-recognition.lang="en-US";
-
-recognition.continuous=true;
-
-recognition.interimResults=true;
-
-speechFinalText="";
-
-recognition.onresult=e=>{
-
-let interim="";
-
-for(let i=0;i<e.results.length;i++){
-
-const transcript=e.results[i][0].transcript;
-
-if(e.results[i].isFinal){
-
-speechFinalText+=transcript+" ";
-
-}else{
-
-interim+=transcript;
-
+  if (
+    window.turnstile &&
+    state.turnstileWidgetId !== null
+  ) {
+    window.turnstile.reset(state.turnstileWidgetId);
+  }
 }
 
+/* =========================================
+   HISTORY
+========================================= */
+
+function addHistory(title, content) {
+  state.history.push({
+    title: title,
+    content: content,
+    time: new Date().toLocaleString()
+  });
+
+  if (state.history.length > 30) {
+    state.history.shift();
+  }
+
+  renderHistory();
 }
 
-document.getElementById("speechText").value=
-(speechFinalText+interim).trim();
+function renderHistory() {
+  const output = getElement("historyOutput");
 
-};
+  output.replaceChildren();
 
+  if (state.history.length === 0) {
+    output.textContent = "No creative history yet.";
+    return;
+  }
 
-recognition.onerror=e=>{
+  [...state.history].reverse().forEach(item => {
+    const box = document.createElement("div");
+    box.className = "history-item";
 
-document.getElementById("voiceStatus").textContent=
-"Speech recognition error: "+e.error;
+    const heading = document.createElement("strong");
+    heading.textContent = item.title + " — " + item.time;
 
-};
+    const content = document.createElement("div");
+    content.textContent = item.content;
 
+    box.appendChild(heading);
+    box.appendChild(content);
 
-recognition.onend=()=>{
-
-document.getElementById("voiceStatus").textContent=
-"Speech recognition ended.";
-
-};
-
-
-try{
-
-recognition.start();
-
-document.getElementById("voiceStatus").textContent=
-"Listening…";
-
-}catch(error){
-
-document.getElementById("voiceStatus").textContent=
-"Speech recognition is already running.";
-
+    output.appendChild(box);
+  });
 }
 
+/* =========================================
+   CONVERSATION HISTORY
+========================================= */
+
+function getConversationHistory() {
+  return state.history
+    .slice(-15)
+    .map(item => item.title + ":\n" + item.content)
+    .join("\n\n")
+    .slice(0, CONFIG.maxHistoryLength);
 }
 
+/* =========================================
+   INPUT VALIDATION
+========================================= */
 
-function stopSpeechRecognition(){
+function getMessage(id) {
+  const message = getElement(id).value.trim();
 
-if(recognition){
+  if (!message) {
+    throw new Error("Please describe what you want the AI to do.");
+  }
 
-try{
+  if (message.length > CONFIG.maxMessageLength) {
+    throw new Error("Your message is too long. Please shorten it.");
+  }
 
-recognition.stop();
-
-document.getElementById("voiceStatus").textContent=
-"Speech recognition stopped.";
-
-}catch(e){}
-
-}else{
-
-document.getElementById("voiceStatus").textContent=
-"Speech recognition is not running.";
-
+  return message;
 }
 
+/* =========================================
+   SECURITY TOKEN
+========================================= */
+
+async function getSecurityToken() {
+  if (!window.turnstile) {
+    throw new Error(
+      "Security verification is still loading. Please wait and try again."
+    );
+  }
+
+  if (!state.turnstileToken) {
+    throw new Error(
+      "Please complete the security verification below before continuing."
+    );
+  }
+
+  return state.turnstileToken;
 }
 
+/* =========================================
+   WORKER REQUEST
+========================================= */
 
-/* START APPLICATION */
+async function sendWorkerRequest(endpoint, payload) {
+  const response = await fetch(
+    CONFIG.workerUrl + endpoint,
+    {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify(payload)
+    }
+  );
 
-window.addEventListener("load",initTurnstile);
+  let data;
+
+  try {
+    data = await response.json();
+  } catch (error) {
+    throw new Error(
+      "The server returned an invalid response. Please try again."
+    );
+  }
+
+  if (!response.ok || data.success === false) {
+    if (data.disabled) {
+      throw new Error(
+        "AI generation is currently OFF. Your app is connected, but AI requests are disabled until you decide to activate them."
+      );
+    }
+
+    throw new Error(
+      data.error ||
+      data.message ||
+      "The request could not be completed."
+    );
+  }
+
+  if (typeof data.content !== "string") {
+    throw new Error(
+      "The server did not return the expected creative response."
+    );
+  }
+
+  return data.content;
+}
+
+/* =========================================
+   CENTRAL AI CONVERSATION
+========================================= */
+
+async function talkToAI() {
+  if (state.busy) {
+    return;
+  }
+
+  clearStatus("conversationStatus");
+
+  let message;
+
+  try {
+    message = getMessage("userMessage");
+
+    setBusy(true);
+
+    setStatus(
+      "conversationStatus",
+      "Preparing your request...",
+      "waiting"
+    );
+
+    const token = await getSecurityToken();
+
+    setStatus(
+      "conversationStatus",
+      "Connecting to MEGA CREATOR AI...",
+      "waiting"
+    );
+
+    const content = await sendWorkerRequest(
+      "/api/conversation",
+      {
+        message: message,
+        studio: state.studio,
+        history: getConversationHistory(),
+        turnstileToken: token
+      }
+    );
+
+    getElement("conversationOutput").textContent = content;
+
+    addHistory("Conversation", content);
+
+    setStatus(
+      "conversationStatus",
+      "Response received successfully.",
+      "success"
+    );
+
+  } catch (error) {
+    setStatus(
+      "conversationStatus",
+      error.message,
+      "error"
+    );
+
+  } finally {
+    resetTurnstile();
+    setBusy(false);
+  }
+}
+
+/* =========================================
+   CREATIVE PRODUCTION
+========================================= */
+
+async function createContent() {
+  if (state.busy) {
+    return;
+  }
+
+  clearStatus("creationStatus");
+
+  let message;
+
+  try {
+    message = getMessage("creationMessage");
+
+    setBusy(true);
+
+    setStatus(
+      "creationStatus",
+      "Preparing your creative request...",
+      "waiting"
+    );
+
+    const token = await getSecurityToken();
+
+    setStatus(
+      "creationStatus",
+      "Sending your instructions to the creative production system...",
+      "waiting"
+    );
+
+    const content = await sendWorkerRequest(
+      "/api/create",
+      {
+        message: message,
+        studio: state.studio,
+        history: getConversationHistory(),
+        turnstileToken: token
+      }
+    );
+
+    getElement("creationOutput").textContent = content;
+
+    addHistory("Creative Production", content);
+
+    setStatus(
+      "creationStatus",
+      "Creative response received.",
+      "success"
+    );
+
+  } catch (error) {
+    setStatus(
+      "creationStatus",
+      error.message,
+      "error"
+    );
+
+  } finally {
+    resetTurnstile();
+    setBusy(false);
+  }
+}
+
+/* =========================================
+   COPY RESULT
+========================================= */
+
+async function copyResult() {
+  const content = getElement("creationOutput").textContent.trim();
+
+  if (!content) {
+    setStatus(
+      "creationStatus",
+      "There is no result to copy yet.",
+      "error"
+    );
+    return;
+  }
+
+  try {
+    await navigator.clipboard.writeText(content);
+
+    setStatus(
+      "creationStatus",
+      "Result copied successfully.",
+      "success"
+    );
+
+  } catch (error) {
+    setStatus(
+      "creationStatus",
+      "Copy was blocked by your browser. You can select and copy the text manually.",
+      "error"
+    );
+  }
+}
+
+/* =========================================
+   CLEAR FUNCTIONS
+========================================= */
+
+function clearMessage() {
+  getElement("userMessage").value = "";
+}
+
+function clearHistory() {
+  state.history = [];
+  renderHistory();
+}
+
+/* =========================================
+   EVENT LISTENERS
+========================================= */
+
+function initialiseApplication() {
+  initialiseStudios();
+
+  getElement("talkButton").addEventListener(
+    "click",
+    talkToAI
+  );
+
+  getElement("createButton").addEventListener(
+    "click",
+    createContent
+  );
+
+  getElement("copyButton").addEventListener(
+    "click",
+    copyResult
+  );
+
+  getElement("clearMessageButton").addEventListener(
+    "click",
+    clearMessage
+  );
+
+  getElement("clearHistoryButton").addEventListener(
+    "click",
+    clearHistory
+  );
+
+  renderHistory();
+
+  initialiseTurnstile();
+}
+
+/* =========================================
+   START APPLICATION
+========================================= */
+
+document.addEventListener(
+  "DOMContentLoaded",
+  initialiseApplication
+);
 
 </script>
 
