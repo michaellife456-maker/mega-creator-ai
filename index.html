@@ -4,875 +4,316 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#080808">
-<meta name="description" content="MEGA CREATOR AI - Worldwide creative studio for films, stories, cartoons, nursery rhymes and content.">
+<meta name="description" content="MEGA CREATOR AI - Your creative studio for stories, films, rhymes and social content.">
 <title>MEGA CREATOR AI</title>
-<script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
-
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 <style>
-:root {
-  --bg:#080808;
-  --panel:#141414;
-  --gold:#f5c542;
-  --text:#fff;
-  --muted:#bdbdbd;
-  --border:#333;
-  --green:#35d07f;
-  --red:#ff6868;
-}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif}
-button,input,textarea,select{font:inherit}
-header{background:#101010;border-bottom:1px solid var(--gold);padding:17px 12px;text-align:center;position:sticky;top:0;z-index:10}
-header h1{color:var(--gold);margin:0;font-size:23px;letter-spacing:1px}
-header p{color:var(--muted);font-size:12px;margin:7px 0 0}
-nav{display:flex;gap:8px;padding:12px;overflow-x:auto;background:#101010;border-bottom:1px solid var(--border)}
-nav button{flex-shrink:0;background:#222;color:white;border:1px solid #444;border-radius:20px;padding:9px 13px;cursor:pointer}
-nav button:hover{border-color:var(--gold);color:var(--gold)}
-main{max-width:1050px;margin:auto;padding:16px}
-section{display:none;animation:appear .2s ease}
-section.active{display:block}
-@keyframes appear{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
-body.locked header,body.locked nav,body.locked main,body.locked footer{display:none!important}
-#securityScreen{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;padding:18px;background:radial-gradient(ellipse at top,#30250b,#111 45%,#080808 80%)}
-.security-card{width:100%;max-width:460px;background:#141414;border:1px solid #6e581e;border-radius:20px;padding:28px 20px;text-align:center;box-shadow:0 15px 60px #0009}
-.security-logo{font-size:37px}
-.security-card h1{color:var(--gold);font-size:25px}
-.security-card h2{font-size:19px;margin-top:22px}
-.security-card p{color:var(--muted);line-height:1.6;font-size:14px}
-.security-badge{display:inline-block;border:1px solid #66521b;color:var(--gold);padding:7px 13px;border-radius:30px;font-size:12px}
-.security-widget{display:flex;justify-content:center;margin:20px auto;min-height:65px}
-.security-status{min-height:24px;font-size:14px;line-height:1.5}
-.security-status.success{color:var(--green)}
-.security-status.error{color:var(--red)}
-.security-footer{border-top:1px solid #333;margin-top:20px;padding-top:14px;color:#888;font-size:11px}
-.hero{text-align:center;padding:32px 12px}
-.hero h2{font-size:30px;color:var(--gold)}
-.hero p{color:var(--muted);line-height:1.6}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:13px;margin-top:20px}
-.card{background:var(--panel);border:1px solid var(--border);border-radius:13px;padding:18px;cursor:pointer;transition:.2s}
-.card:hover{border-color:var(--gold);transform:translateY(-2px)}
-.card h3{color:var(--gold);margin-top:0}
-.card p{color:var(--muted);font-size:14px;line-height:1.5}
-.panel{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:18px;margin-bottom:18px}
-h2,h3{color:var(--gold)}
-label{display:block;margin:14px 0 7px;font-weight:bold}
-input,textarea,select{display:block;width:100%;padding:13px;border-radius:8px;border:1px solid #444;background:#090909;color:white;font-size:15px}
-textarea{min-height:115px;resize:vertical}
-input:focus,textarea:focus,select:focus{outline:1px solid var(--gold)}
-.action{background:var(--gold);color:#111;font-weight:bold;border:none;border-radius:8px;padding:12px 16px;margin:12px 5px 5px 0;cursor:pointer}
-.secondary{background:#292929;color:white;border:1px solid #555;border-radius:8px;padding:11px 15px;margin:8px 5px 5px 0;cursor:pointer}
-.output{background:#090909;border:1px solid #444;border-radius:9px;padding:15px;margin-top:15px;min-height:85px;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.65;color:#f5f5f5}
-.small{color:var(--muted);font-size:13px;line-height:1.5}
-.checks{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin-top:12px}
-.checks label{display:flex;gap:8px;align-items:center;background:#202020;padding:10px;border-radius:7px;font-weight:normal;margin:0}
-.checks input{width:auto}
-.tip{border-left:3px solid var(--gold);padding:10px 12px;background:#1c1a12;color:#ddd;font-size:13px;line-height:1.5;margin:12px 0}
-footer{text-align:center;padding:25px;color:#888;border-top:1px solid var(--border);margin-top:30px}
-@media(max-width:600px){header h1{font-size:20px}.hero h2{font-size:25px}main{padding:12px}.panel{padding:14px}.security-card{padding:24px 15px}}
+:root{--bg:#080808;--panel:#151515;--panel2:#1d1d1d;--gold:#e7b83f;--text:#f5f5f5;--muted:#aaa;--line:#333}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,Helvetica,sans-serif;line-height:1.5}body.locked{overflow:hidden}body.locked header,body.locked nav,body.locked main,body.locked footer{visibility:hidden}
+header{padding:22px 16px;text-align:center;border-bottom:1px solid var(--line);background:#0d0d0d}header h1{margin:0;color:var(--gold);font-size:clamp(25px,5vw,38px);letter-spacing:1px}header p{margin:6px 0 0;color:var(--muted)}
+nav{display:flex;gap:8px;overflow-x:auto;padding:12px;background:#101010;position:sticky;top:0;z-index:5;border-bottom:1px solid var(--line)}nav button{white-space:nowrap}
+button,.btn{border:1px solid #765b1b;background:var(--gold);color:#111;font-weight:700;border-radius:9px;padding:11px 15px;cursor:pointer}button:hover{filter:brightness(1.08)}button.secondary{background:#242424;color:var(--text);border-color:#444}button:disabled{opacity:.5;cursor:not-allowed}
+main{max-width:1100px;margin:auto;padding:20px 14px 50px}.page{display:none}.page.active{display:block}.hero{padding:28px 20px;border:1px solid #4d3c17;border-radius:16px;background:linear-gradient(135deg,#19150b,#111);text-align:center}.hero h2{color:var(--gold);font-size:clamp(24px,4vw,34px);margin:0 0 8px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:18px}.card,.studio{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:17px}.card h3,.studio h2{color:var(--gold);margin-top:0}.card p{color:var(--muted)}.card button{width:100%}.studio{max-width:850px;margin:auto}.studio h2{font-size:25px}.field{margin:14px 0}.field label{display:block;font-weight:700;margin-bottom:6px}.field input,.field textarea,.field select{width:100%;background:#090909;color:var(--text);border:1px solid #454545;border-radius:8px;padding:12px;font:inherit}.field textarea{min-height:100px;resize:vertical}.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}.output{white-space:pre-wrap;background:#090909;border:1px solid #454545;border-radius:10px;padding:15px;min-height:110px;margin-top:16px;overflow-wrap:anywhere}.hint{color:var(--muted);font-size:13px}.checkgrid{display:flex;gap:12px;flex-wrap:wrap}.checkgrid label{font-weight:400}.security{position:fixed;inset:0;background:#080808;z-index:1000;display:flex;align-items:center;justify-content:center;padding:20px}.security-box{width:min(440px,100%);padding:25px;border:1px solid #6a521d;border-radius:15px;background:#151515;text-align:center}.security-box h2{color:var(--gold)}.turnstile-wrap{display:flex;justify-content:center;margin:20px 0}.security-status{color:var(--muted);font-size:14px;min-height:22px}footer{text-align:center;color:var(--muted);padding:25px;border-top:1px solid var(--line)}.tag{display:inline-block;border:1px solid #6a521d;color:var(--gold);border-radius:20px;padding:4px 9px;font-size:12px;margin:3px}
+@media(max-width:600px){main{padding:14px 10px 35px}.studio{padding:14px}nav{padding:9px}.hero{padding:22px 14px}}
 </style>
 </head>
-
 <body class="locked">
-
-<div id="securityScreen">
-  <div class="security-card">
-    <div class="security-logo">✦</div>
-    <h1>MEGA CREATOR AI</h1>
-    <div class="security-badge">🔐 SECURE ACCESS</div>
-    <h2>Verify That You Are Human</h2>
-    <p>Welcome to your worldwide creative studio. Complete this security check to enter.</p>
-    <div class="security-widget"><div id="turnstileWidget"></div></div>
-    <div id="securityStatus" class="security-status">Loading secure verification...</div>
-    <button id="verifyButton" class="action" onclick="verifyHuman()" disabled>Verify and Enter</button>
-    <div class="security-footer">Protected by Cloudflare Turnstile<br>MEGA CREATOR AI • Worldwide Creative Studio</div>
-  </div>
+<div class="security" id="securityGate">
+ <div class="security-box">
+  <h2>MEGA CREATOR AI</h2>
+  <p>Please complete the security check to enter the studio.</p>
+  <div class="turnstile-wrap"><div class="cf-turnstile" data-sitekey="0x4AAAAAAHA5WeZdObiBK4_K" data-callback="onTurnstileSuccess" data-expired-callback="onTurnstileExpired" data-error-callback="onTurnstileError" data-theme="dark"></div></div>
+  <div class="security-status" id="securityStatus" role="status">Waiting for security verification…</div>
+ </div>
 </div>
 
-<header>
-  <h1>✦ MEGA CREATOR AI ✦</h1>
-  <p>Your Worldwide Creative Studio</p>
-</header>
-
-<nav>
-  <button onclick="showPage('home')">Home</button>
-  <button onclick="showPage('all')">All-in-One</button>
-  <button onclick="showPage('movies')">Movies</button>
-  <button onclick="showPage('stories')">Stories</button>
-  <button onclick="showPage('drama')">Drama</button>
-  <button onclick="showPage('children')">Children</button>
-  <button onclick="showPage('rhymes')">Nursery Rhymes</button>
-  <button onclick="showPage('social')">Social Media</button>
-  <button onclick="showPage('images')">Image Prompts</button>
-  <button onclick="showPage('videos')">Video Prompts</button>
-  <button onclick="showPage('voice')">Voice Studio</button>
+<header><h1>MEGA CREATOR AI</h1><p>Your all-in-one creative studio</p></header>
+<nav aria-label="Main navigation">
+<button class="secondary" onclick="showPage('home')">Home</button>
+<button class="secondary" onclick="showPage('all')">All-in-One</button>
+<button class="secondary" onclick="showPage('movies')">Movies</button>
+<button class="secondary" onclick="showPage('stories')">Stories</button>
+<button class="secondary" onclick="showPage('drama')">Drama</button>
+<button class="secondary" onclick="showPage('children')">Children</button>
+<button class="secondary" onclick="showPage('rhymes')">Nursery Rhymes</button>
+<button class="secondary" onclick="showPage('social')">Social Media</button>
+<button class="secondary" onclick="showPage('images')">Image Prompts</button>
+<button class="secondary" onclick="showPage('videos')">Video Prompts</button>
+<button class="secondary" onclick="showPage('voice')">Voice Studio</button>
 </nav>
 
 <main>
-
-<section id="home" class="active">
-  <div class="hero">
-    <h2>CREATE WITHOUT LIMITS</h2>
-    <p>Bring your own idea. Develop stories, films, cartoons, nursery rhymes, scripts and creative content.</p>
-    <p style="color:var(--gold)">FREE TEMPLATE MODE</p>
-    <p class="small">Real AI generation and actual image/video generation are not yet enabled. Your current tools create text drafts locally.</p>
-  </div>
-
-  <div class="grid">
-    <div class="card" onclick="showPage('all')"><h3>🌍 All-in-One Studio</h3><p>Develop a complete project from your own idea.</p></div>
-    <div class="card" onclick="showPage('movies')"><h3>🎬 Movies & Films</h3><p>Movie concepts, scripts, characters and scenes.</p></div>
-    <div class="card" onclick="showPage('stories')"><h3>📖 Story Studio</h3><p>Stories, adventures, mysteries and more.</p></div>
-    <div class="card" onclick="showPage('drama')"><h3>🎭 Drama Studio</h3><p>Drama from any country, culture or setting.</p></div>
-    <div class="card" onclick="showPage('children')"><h3>🧸 Children's Studio</h3><p>Cartoons, children's stories and educational content.</p></div>
-    <div class="card" onclick="showPage('rhymes')"><h3>🎵 Nursery Rhymes Studio</h3><p>Counting songs, alphabet rhymes and original lyrics.</p></div>
-    <div class="card" onclick="showPage('social')"><h3>📱 Social Media Studio</h3><p>Captions, posts, quotes and video scripts.</p></div>
-    <div class="card" onclick="showPage('images')"><h3>🖼 Image Prompt Studio</h3><p>Prepare detailed prompts for image tools.</p></div>
-    <div class="card" onclick="showPage('videos')"><h3>🎥 Video Prompt Studio</h3><p>Prepare detailed prompts for video tools.</p></div>
-    <div class="card" onclick="showPage('voice')"><h3>🎙 Voice Studio</h3><p>Record audio and convert speech into text where supported.</p></div>
-  </div>
-  <div class="panel">
-    <h3>🔐 Account Security</h3>
-    <p class="small">Your browser session has passed human verification.</p>
-    <button class="secondary" onclick="lockApp()">Lock App</button>
-  </div>
+<section class="page active" id="home">
+ <div class="hero"><h2>Bring your ideas to life</h2><p>Turn your own ideas into creative drafts, scripts, stories, lyrics and production prompts.</p><span class="tag">Free local template mode</span><span class="tag">AI connection currently OFF</span></div>
+ <div class="grid" id="homeCards"></div>
 </section>
 
-<section id="all">
-  <h2>🌍 All-in-One Creative Studio</h2>
-  <div class="panel">
-    <label for="allTopic">Describe exactly what you want to create</label>
-    <textarea id="allTopic" placeholder="Example: Create a two-minute animated adventure about a little girl who discovers a hidden underwater kingdom."></textarea>
-    <label for="allGenre">Genre or style</label>
-    <select id="allGenre"><option>Choose automatically from my idea</option><option>Drama</option><option>Comedy</option><option>Adventure</option><option>Romance</option><option>Action</option><option>Fantasy</option><option>Horror</option><option>Science Fiction</option><option>Documentary</option><option>Educational</option><option>Musical</option></select>
-    <label>Include in my project</label>
-    <div class="checks" id="allChoices">
-      <label><input type="checkbox" value="idea" checked> Project Concept</label>
-      <label><input type="checkbox" value="story" checked> Storyline</label>
-      <label><input type="checkbox" value="characters" checked> Characters</label>
-      <label><input type="checkbox" value="script" checked> Dialogue Script</label>
-      <label><input type="checkbox" value="scenes" checked> Scenes</label>
-      <label><input type="checkbox" value="lyrics"> Lyrics</label>
-      <label><input type="checkbox" value="animation" checked> Animation Plan</label>
-      <label><input type="checkbox" value="image" checked> Image Prompts</label>
-      <label><input type="checkbox" value="video" checked> Video Prompts</label>
-    </div>
-    <button class="action" onclick="generateEverything()">Develop My Idea</button>
-    <button class="secondary" onclick="copyOutput('allOutput')">Copy</button>
-    <button class="secondary" onclick="downloadOutput('allOutput','mega-creator-project.txt')">Download</button>
-    <div id="allOutput" class="output">Your project will appear here.</div>
-  </div>
-</section>
+<section class="page" id="all"><div class="studio"><h2>All-in-One Creator</h2><p class="hint">Enter one idea. The studio will build a connected creative package around it.</p>
+ <div class="field"><label for="allIdea">Your exact idea</label><textarea id="allIdea" placeholder="Example: A young mechanic discovers a hidden talent and saves his village…"></textarea></div>
+ <div class="row"><div class="field"><label for="allGenre">Genre</label><select id="allGenre"><option>Auto choose</option><option>Drama</option><option>Comedy</option><option>Adventure</option><option>Romance</option><option>Thriller</option><option>Animation</option><option>Educational</option></select></div><div class="field"><label for="allSetting">Setting (optional)</label><input id="allSetting" placeholder="e.g. a small village"></div></div>
+ <div class="field"><label>Include in your package</label><div class="checkgrid"><label><input type="checkbox" class="allPart" value="story" checked> Story</label><label><input type="checkbox" class="allPart" value="characters" checked> Characters</label><label><input type="checkbox" class="allPart" value="scenes" checked> Scenes</label><label><input type="checkbox" class="allPart" value="dialogue" checked> Dialogue</label><label><input type="checkbox" class="allPart" value="image" checked> Image prompts</label><label><input type="checkbox" class="allPart" value="video" checked> Video prompts</label></div></div>
+ <button onclick="generateAll()">Create my package</button><div id="allOutput" class="output" aria-live="polite">Your completed creative package will appear here.</div><div class="actions"><button class="secondary" onclick="copyOutput('allOutput')">Copy</button><button class="secondary" onclick="downloadOutput('allOutput','mega-creator-package.txt')">Download</button></div>
+ </div></section>
 
-<section id="movies">
-  <h2>🎬 Movies & Films Studio</h2>
-  <div class="panel">
-    <label for="movieTopic">Describe your movie idea</label>
-    <textarea id="movieTopic" placeholder="Describe the movie you want, including characters, events or ending if you have them."></textarea>
-    <label for="movieGenre">Genre</label>
-    <select id="movieGenre"><option>Choose from my idea</option><option>Drama</option><option>Comedy</option><option>Action</option><option>Adventure</option><option>Romance</option><option>Thriller</option><option>Fantasy</option><option>Horror</option><option>Science Fiction</option><option>Documentary</option><option>Animation</option></select>
-    <label for="movieFormat">Format</label>
-    <select id="movieFormat"><option>Short Film</option><option>Full Movie</option><option>TV Series</option><option>Drama Series</option><option>Comedy Series</option><option>Web Series</option></select>
-    <label for="movieSetting">Country or setting (optional)</label>
-    <input id="movieSetting" placeholder="Example: Nigeria, Korea, London, a fictional planet...">
-    <button class="action" onclick="createMovie()">Develop My Movie</button>
-    <button class="secondary" onclick="copyOutput('movieOutput')">Copy</button>
-    <button class="secondary" onclick="downloadOutput('movieOutput','movie-plan.txt')">Download</button>
-    <div id="movieOutput" class="output">Your movie plan will appear here.</div>
-  </div>
-</section>
+<section class="page" id="movies"><div class="studio"><h2>Movies & Films Studio</h2>
+ <div class="field"><label for="movieIdea">What movie do you want to create?</label><textarea id="movieIdea" placeholder="Describe your movie idea in your own words…"></textarea></div><div class="row"><div class="field"><label for="movieGenre">Genre</label><select id="movieGenre"><option>Drama</option><option>Comedy</option><option>Action</option><option>Adventure</option><option>Romance</option><option>Thriller</option><option>Family</option><option>Fantasy</option></select></div><div class="field"><label for="movieFormat">Format</label><select id="movieFormat"><option>Short film</option><option>Feature film</option><option>Series episode</option></select></div></div>
+ <button onclick="makeCreative('movie')">Create movie plan</button><div id="movieOutput" class="output">Your movie plan will appear here.</div><div class="actions"><button class="secondary" onclick="copyOutput('movieOutput')">Copy</button><button class="secondary" onclick="downloadOutput('movieOutput','movie-plan.txt')">Download</button></div></div></section>
 
-<section id="stories">
-  <h2>📖 Story Studio</h2>
-  <div class="panel">
-    <label for="storyTopic">What story do you want?</label>
-    <textarea id="storyTopic" placeholder="Enter your story idea, characters, events or lesson."></textarea>
-    <label for="storyType">Story type</label>
-    <select id="storyType"><option>Choose from my idea</option><option>Adventure</option><option>Inspirational</option><option>Romance</option><option>Mystery</option><option>Comedy</option><option>Drama</option><option>Fantasy</option><option>Life Lesson</option><option>Horror</option><option>Science Fiction</option></select>
-    <button class="action" onclick="createStory()">Develop My Story</button>
-    <button class="secondary" onclick="copyOutput('storyOutput')">Copy</button>
-    <button class="secondary" onclick="downloadOutput('storyOutput','story.txt')">Download</button>
-    <div id="storyOutput" class="output">Your story will appear here.</div>
-  </div>
-</section>
+<section class="page" id="stories"><div class="studio"><h2>Story Studio</h2><div class="field"><label for="storyIdea">Enter your story idea</label><textarea id="storyIdea" placeholder="Tell us who the story is about and what happens…"></textarea></div><div class="row"><div class="field"><label for="storyType">Story type</label><select id="storyType"><option>Inspirational</option><option>Adventure</option><option>Comedy</option><option>Mystery</option><option>Family</option><option>Romance</option><option>Folktale</option></select></div><div class="field"><label for="storyLength">Length</label><select id="storyLength"><option>Short</option><option>Medium</option><option>Detailed</option></select></div></div><button onclick="makeCreative('story')">Create my story</button><div id="storyOutput" class="output">Your story will appear here.</div><div class="actions"><button class="secondary" onclick="copyOutput('storyOutput')">Copy</button><button class="secondary" onclick="downloadOutput('storyOutput','story.txt')">Download</button></div></div></section>
 
-<section id="drama">
-  <h2>🎭 Drama Studio</h2>
-  <div class="panel">
-    <label for="dramaTopic">Describe your drama idea</label>
-    <textarea id="dramaTopic" placeholder="Example: A family struggles to stay together after a secret from the past is revealed."></textarea>
-    <label for="dramaStyle">Drama style</label>
-    <select id="dramaStyle"><option>Choose from my idea</option><option>Family Drama</option><option>Romantic Drama</option><option>Historical Drama</option><option>Crime Drama</option><option>Teen Drama</option><option>Political Drama</option><option>Medical Drama</option><option>Legal Drama</option><option>Social Drama</option><option>Psychological Drama</option><option>Melodrama</option></select>
-    <label for="dramaSetting">Country, culture or setting (optional)</label>
-    <input id="dramaSetting" placeholder="Any country, culture, city or fictional setting">
-    <label for="dramaFormat">Format</label>
-    <select id="dramaFormat"><option>Short Drama</option><option>Full Movie</option><option>TV Series</option><option>Drama Series</option><option>Web Series</option></select>
-    <button class="action" onclick="createDrama()">Develop My Drama</button>
-    <button class="secondary" onclick="copyOutput('dramaOutput')">Copy</button>
-    <button class="secondary" onclick="downloadOutput('dramaOutput','drama-project.txt')">Download</button>
-    <div id="dramaOutput" class="output">Your drama project will appear here.</div>
-  </div>
-</section>
+<section class="page" id="drama"><div class="studio"><h2>Drama Studio</h2><div class="field"><label for="dramaIdea">Describe your drama idea</label><textarea id="dramaIdea" placeholder="Enter the exact drama you want…"></textarea></div><div class="row"><div class="field"><label for="dramaStyle">Drama style</label><select id="dramaStyle"><option>Emotional drama</option><option>Family drama</option><option>Comedy drama</option><option>Romantic drama</option><option>Village drama</option><option>Suspense drama</option></select></div><div class="field"><label for="dramaSetting">Setting (optional)</label><input id="dramaSetting" placeholder="e.g. abandoned village"></div></div><button onclick="makeCreative('drama')">Write my drama</button><div id="dramaOutput" class="output">Your drama script will appear here.</div><div class="actions"><button class="secondary" onclick="copyOutput('dramaOutput')">Copy</button><button class="secondary" onclick="downloadOutput('dramaOutput','drama-script.txt')">Download</button></div></div></section>
 
-<section id="children">
-  <h2>🧸 Children's Stories & Cartoon Studio</h2>
-  <div class="panel">
-    <label for="childTopic">Describe the children's content you want</label>
-    <textarea id="childTopic" placeholder="Example: Five friendly animals work together to rescue a baby bird."></textarea>
-    <label for="childType">Content type</label>
-    <select id="childType"><option>Children's Story</option><option>Cartoon Episode</option><option>Educational Cartoon</option><option>Adventure</option><option>Moral Lesson</option><option>Bedtime Story</option><option>Fantasy Story</option></select>
-    <label for="childAge">Target age</label>
-    <select id="childAge"><option>1–3 years</option><option>3–5 years</option><option>5–8 years</option><option>8–12 years</option></select>
-    <button class="action" onclick="createChildren()">Create Children's Content</button>
-    <button class="secondary" onclick="copyOutput('childOutput')">Copy</button>
-    <button class="secondary" onclick="downloadOutput('childOutput','childrens-content.txt')">Download</button>
-    <div id="childOutput" class="output">Your children's content will appear here.</div>
-  </div>
-</section>
+<section class="page" id="children"><div class="studio"><h2>Children's Stories & Cartoons</h2><div class="field"><label for="childIdea">What should the children's story teach or show?</label><textarea id="childIdea" placeholder="Example: A little turtle learns to share with friends…"></textarea></div><div class="row"><div class="field"><label for="childAge">Age group</label><select id="childAge"><option>1–3 years</option><option>4–6 years</option><option>7–9 years</option><option>10–12 years</option></select></div><div class="field"><label for="childType">Format</label><select id="childType"><option>Animated story</option><option>Cartoon episode</option><option>Bedtime story</option><option>Educational story</option></select></div></div><button onclick="makeCreative('children')">Create children's story</button><div id="childrenOutput" class="output">Your children's story will appear here.</div><div class="actions"><button class="secondary" onclick="copyOutput('childrenOutput')">Copy</button><button class="secondary" onclick="downloadOutput('childrenOutput','children-story.txt')">Download</button></div></div></section>
 
-<section id="rhymes">
-  <h2>🎵 Dedicated Nursery Rhymes Studio</h2>
-  <div class="panel">
-    <label for="rhymeTopic">What should the nursery rhyme teach or describe?</label>
-    <textarea id="rhymeTopic" placeholder="Example: Farm animals teaching children to count from 1 to 10."></textarea>
-    <label for="rhymeType">Rhyme type</label>
-    <select id="rhymeType"><option>Original Nursery Rhyme</option><option>Counting Rhyme</option><option>Alphabet Song</option><option>Animal Rhyme</option><option>Colours Song</option><option>Educational Song</option><option>Bedtime Lullaby</option><option>Action Song</option><option>Days of the Week</option><option>Shapes Song</option></select>
-    <label for="rhymeAge">Target age</label>
-    <select id="rhymeAge"><option>1–3 years</option><option>3–5 years</option><option>5–8 years</option></select>
-    <label for="rhymeLanguage">Language</label>
-    <input id="rhymeLanguage" placeholder="Example: English, French, Yoruba...">
-    <button class="action" onclick="createRhyme()">Create Nursery Rhyme</button>
-    <button class="secondary" onclick="copyOutput('rhymeOutput')">Copy</button>
-    <button class="secondary" onclick="downloadOutput('rhymeOutput','nursery-rhyme.txt')">Download</button>
-    <div id="rhymeOutput" class="output">Your original nursery rhyme will appear here.</div>
-  </div>
-</section>
+<section class="page" id="rhymes"><div class="studio"><h2>Nursery Rhymes Studio</h2><div class="field"><label for="rhymeIdea">What should the rhyme be about?</label><textarea id="rhymeIdea" placeholder="Example: Farm animals counting from one to ten…"></textarea></div><div class="row"><div class="field"><label for="rhymeAge">Age</label><select id="rhymeAge"><option>1–3</option><option>3–5</option><option>5–7</option></select></div><div class="field"><label for="rhymeLanguage">Language</label><select id="rhymeLanguage"><option>English</option><option>Simple English</option></select></div></div><button onclick="makeCreative('rhyme')">Create nursery rhyme</button><div id="rhymeOutput" class="output">Your rhyme and scene plan will appear here.</div><div class="actions"><button class="secondary" onclick="copyOutput('rhymeOutput')">Copy</button><button class="secondary" onclick="downloadOutput('rhymeOutput','nursery-rhyme.txt')">Download</button></div></div></section>
 
-<section id="social">
-  <h2>📱 Social Media Studio</h2>
-  <div class="panel">
-    <label for="socialTopic">Enter your topic or message</label>
-    <textarea id="socialTopic" placeholder="What do you want to tell your audience?"></textarea>
-    <label for="socialType">Content type</label>
-    <select id="socialType"><option>Facebook Post</option><option>Instagram Caption</option><option>TikTok Video Script</option><option>YouTube Video Script</option><option>Motivational Quote Post</option><option>Hashtags</option><option>Product Promotion</option><option>Short Video Hook</option></select>
-    <button class="action" onclick="createSocial()">Create Social Content</button>
-    <button class="secondary" onclick="copyOutput('socialOutput')">Copy</button>
-    <button class="secondary" onclick="downloadOutput('socialOutput','social-content.txt')">Download</button>
-    <div id="socialOutput" class="output">Your social content will appear here.</div>
-  </div>
-</section>
+<section class="page" id="social"><div class="studio"><h2>Social Media Studio</h2><div class="field"><label for="socialIdea">What are you posting about?</label><textarea id="socialIdea" placeholder="Describe your product, message, video or announcement…"></textarea></div><div class="row"><div class="field"><label for="socialPlatform">Platform</label><select id="socialPlatform"><option>TikTok</option><option>Instagram</option><option>Facebook</option><option>YouTube</option><option>WhatsApp</option></select></div><div class="field"><label for="socialType">Content type</label><select id="socialType"><option>Caption</option><option>Short video script</option><option>Promotional post</option><option>Motivational post</option></select></div></div><button onclick="makeCreative('social')">Create social content</button><div id="socialOutput" class="output">Your social content will appear here.</div><div class="actions"><button class="secondary" onclick="copyOutput('socialOutput')">Copy</button><button class="secondary" onclick="downloadOutput('socialOutput','social-content.txt')">Download</button></div></div></section>
 
-<section id="images">
-  <h2>🖼 Image Prompt Studio</h2>
-  <div class="panel">
-    <label for="imageTopic">Describe the image you want</label>
-    <textarea id="imageTopic" placeholder="Describe the subject, characters, location, mood and style."></textarea>
-    <label for="imageStyle">Visual style</label>
-    <select id="imageStyle"><option>Choose from my description</option><option>Photorealistic</option><option>3D Animation</option><option>Cartoon</option><option>Anime</option><option>Watercolour</option><option>Digital Painting</option><option>Cinematic</option><option>Illustration</option></select>
-    <button class="action" onclick="createImagePrompt()">Create Image Prompt</button>
-    <button class="secondary" onclick="copyOutput('imageOutput')">Copy</button>
-    <button class="secondary" onclick="downloadOutput('imageOutput','image-prompt.txt')">Download</button>
-    <div id="imageOutput" class="output">Your image prompt will appear here.</div>
-    <div class="tip">This studio currently creates text prompts only. Actual photo and image generation is planned for a later upgrade.</div>
-  </div>
-</section>
+<section class="page" id="images"><div class="studio"><h2>Image Prompt Studio</h2><div class="field"><label for="imageIdea">Describe the image you want</label><textarea id="imageIdea" placeholder="Describe the subject, place, mood and details…"></textarea></div><div class="field"><label for="imageStyle">Visual style</label><select id="imageStyle"><option>Cinematic realistic</option><option>3D cartoon animation</option><option>Watercolor illustration</option><option>Anime</option><option>Professional photography</option><option>Storybook illustration</option></select></div><button onclick="makeCreative('image')">Write image prompt</button><div id="imageOutput" class="output">Your image prompt will appear here.</div><div class="actions"><button class="secondary" onclick="copyOutput('imageOutput')">Copy</button><button class="secondary" onclick="downloadOutput('imageOutput','image-prompt.txt')">Download</button></div></div></section>
 
-<section id="videos">
-  <h2>🎥 Video Prompt Studio</h2>
-  <div class="panel">
-    <label for="videoTopic">Describe the video you want</label>
-    <textarea id="videoTopic" placeholder="Describe the action, characters, location and events you want to see."></textarea>
-    <label for="videoStyle">Video style</label>
-    <select id="videoStyle"><option>Choose from my description</option><option>Cinematic</option><option>3D Animation</option><option>Cartoon</option><option>Realistic</option><option>Documentary</option><option>Comedy</option><option>Music Video</option><option>Children's Animation</option><option>Anime</option></select>
-    <label for="videoLength">Approximate duration</label>
-    <select id="videoLength"><option>15 seconds</option><option>30 seconds</option><option>1 minute</option><option>2 minutes</option><option>5 minutes</option><option>10 minutes</option><option>Long-form video</option></select>
-    <button class="action" onclick="createVideoPrompt()">Create Video Prompt</button>
-    <button class="secondary" onclick="copyOutput('videoOutput')">Copy</button>
-    <button class="secondary" onclick="downloadOutput('videoOutput','video-prompt.txt')">Download</button>
-    <div id="videoOutput" class="output">Your video prompt will appear here.</div>
-    <div class="tip">This studio prepares video prompts and scene plans. Actual video generation will be part of a future AI upgrade.</div>
-  </div>
-</section>
+<section class="page" id="videos"><div class="studio"><h2>Video Prompt Studio</h2><div class="field"><label for="videoIdea">Describe the video you want</label><textarea id="videoIdea" placeholder="Describe the characters, action and location…"></textarea></div><div class="row"><div class="field"><label for="videoStyle">Style</label><select id="videoStyle"><option>Cinematic</option><option>3D animation</option><option>Documentary</option><option>Social media vertical video</option></select></div><div class="field"><label for="videoDuration">Duration</label><select id="videoDuration"><option>15 seconds</option><option>30 seconds</option><option>60 seconds</option><option>2 minutes</option></select></div></div><button onclick="makeCreative('video')">Write video prompt</button><div id="videoOutput" class="output">Your video prompt will appear here.</div><div class="actions"><button class="secondary" onclick="copyOutput('videoOutput')">Copy</button><button class="secondary" onclick="downloadOutput('videoOutput','video-prompt.txt')">Download</button></div></div></section>
 
-<section id="voice">
-  <h2>🎙 Voice Studio</h2>
-  <div class="panel">
-    <h3>Audio Recorder</h3>
-    <p class="small">Record your voice using your device microphone.</p>
-    <button class="action" onclick="startRecording()">Start Recording</button>
-    <button class="secondary" onclick="pauseRecording()">Pause / Resume</button>
-    <button class="secondary" onclick="stopRecording()">Stop</button>
-    <button class="secondary" onclick="downloadRecording()">Download Audio</button>
-    <div id="recordStatus" class="small">Recorder is ready.</div>
-    <audio id="audioPlayback" controls style="width:100%;margin-top:12px"></audio>
-  </div>
-  <div class="panel">
-    <h3>Voice-to-Text</h3>
-    <p class="small">Speak into your microphone. Availability depends on your browser and device.</p>
-    <label for="speechLanguage">Speech language</label>
-    <select id="speechLanguage"><option value="en-US">English</option><option value="en-GB">English (UK)</option><option value="fr-FR">French</option><option value="es-ES">Spanish</option><option value="hi-IN">Hindi</option><option value="yo-NG">Yoruba</option></select>
-    <button class="action" onclick="startSpeech()">Start Speaking</button>
-    <button class="secondary" onclick="stopSpeech()">Stop Speaking</button>
-    <label for="transcript">Your spoken words</label>
-    <textarea id="transcript" placeholder="Your speech will appear here..."></textarea>
-    <button class="secondary" onclick="copyOutput('transcript')">Copy Text</button>
-  </div>
-</section>
-
+<section class="page" id="voice"><div class="studio"><h2>Voice Studio</h2><p>Record your voice or use speech recognition where your browser supports it.</p><div class="actions"><button onclick="startRecording()">Start recording</button><button class="secondary" onclick="stopRecording()">Stop recording</button><button class="secondary" onclick="startSpeechRecognition()">Speech to text</button></div><p id="voiceStatus" class="hint" aria-live="polite">Microphone is not recording.</p><audio id="audioPlayback" controls style="width:100%;margin-top:12px;display:none"></audio><div class="field"><label for="speechText">Recognized or written text</label><textarea id="speechText" placeholder="Your recognized words will appear here…"></textarea></div><div class="actions"><button class="secondary" onclick="copyOutput('speechText')">Copy text</button><button class="secondary" onclick="downloadOutput('speechText','voice-text.txt')">Download text</button></div></div></section>
 </main>
-
-<footer>
-  <p>MEGA CREATOR AI</p>
-  <p>Worldwide Creative Studio</p>
-  <p class="small">Free template mode • Real AI generation currently OFF</p>
-</footer>
+<footer>MEGA CREATOR AI · Free local template mode · AI generation is currently disabled</footer>
 
 <script>
-/* SECURITY SETTINGS */
+"use strict";
 const WORKER_URL="https://mega-creator-ai-api.michaellife456.workers.dev";
-const TURNSTILE_SITE_KEY="0x4AAAAAAHA5WeZdObiBK4_K";
-const SESSION_KEY="mega_creator_verified";
-let turnstileToken="";
-let turnstileWidgetId=null;
-let verificationInProgress=false;
-let mediaRecorder=null;
-let recordedChunks=[];
-let audioBlob=null;
-let audioStream=null;
-let audioUrl=null;
-let speechRecognition=null;
+let turnstileToken=null, mediaRecorder=null, recordedChunks=[], activeStream=null, recognition=null, audioUrl=null;
 
-/* SECURITY */
-function setSecurityStatus(message,type=""){
-  const el=document.getElementById("securityStatus");
-  el.textContent=message;
-  el.className="security-status "+type;
+async function onTurnstileSuccess(token){
+ turnstileToken=token; const status=document.getElementById("securityStatus"); status.textContent="Verifying…";
+ try{
+  const response=await fetch(WORKER_URL+"/api/verify",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({turnstileToken:token})});
+  const result=await response.json();
+  if(response.ok && result.success===true){sessionStorage.setItem("mega_creator_verified","true");document.getElementById("securityGate").style.display="none";document.body.classList.remove("locked");}
+  else{status.textContent="Verification was not accepted. Please refresh and try again.";turnstileToken=null;}
+ }catch(error){status.textContent="Could not reach the security service. Check your connection and refresh.";turnstileToken=null;}
 }
-function unlockApp(){
-  sessionStorage.setItem(SESSION_KEY,"true");
-  document.body.classList.remove("locked");
-  document.getElementById("securityScreen").style.display="none";
-  showPage("home");
-}
-function lockApp(){
-  sessionStorage.removeItem(SESSION_KEY);
-  turnstileToken="";
-  document.body.classList.add("locked");
-  document.getElementById("securityScreen").style.display="flex";
-  document.getElementById("verifyButton").disabled=true;
-  if(window.turnstile&&turnstileWidgetId!==null){
-    window.turnstile.reset(turnstileWidgetId);
-  }
-  setSecurityStatus("Please complete human verification to enter.");
-}
-function onTurnstileSuccess(token){
-  turnstileToken=token;
-  document.getElementById("verifyButton").disabled=false;
-  setSecurityStatus("Security challenge completed. Tap Verify and Enter.","success");
-}
-function onTurnstileExpired(){
-  turnstileToken="";
-  document.getElementById("verifyButton").disabled=true;
-  setSecurityStatus("Verification expired. Please complete it again.","error");
-}
-function onTurnstileError(){
-  turnstileToken="";
-  document.getElementById("verifyButton").disabled=true;
-  setSecurityStatus("Security check encountered an error. Refresh and try again.","error");
-}
-function setupTurnstile(){
-  if(!window.turnstile||turnstileWidgetId!==null)return;
-  try{
-    turnstileWidgetId=window.turnstile.render("#turnstileWidget",{
-      sitekey:TURNSTILE_SITE_KEY,
-      callback:onTurnstileSuccess,
-      "expired-callback":onTurnstileExpired,
-      "error-callback":onTurnstileError,
-      theme:"dark"
-    });
-    setSecurityStatus("Complete the Cloudflare security check to continue.");
-  }catch(error){
-    console.error(error);
-    setSecurityStatus("Could not load verification. Please refresh.","error");
-  }
-}
-async function verifyHuman(){
-  if(verificationInProgress)return;
-  if(!turnstileToken){
-    setSecurityStatus("Please complete the Cloudflare check first.","error");
-    return;
-  }
-  verificationInProgress=true;
-  const button=document.getElementById("verifyButton");
-  button.disabled=true;
-  button.textContent="Checking...";
-  setSecurityStatus("Checking your verification...");
-  try{
-    const response=await fetch(WORKER_URL+"/api/verify",{
-      method:"POST",
-      headers:{"Content-Type":"application/json"},
-      body:JSON.stringify({turnstileToken})
-    });
-    const result=await response.json();
-    if(!response.ok||result.success!==true){
-      throw new Error(result.error||"Verification failed.");
-    }
-    turnstileToken="";
-    setSecurityStatus("Verification successful. Welcome!","success");
-    unlockApp();
-  }catch(error){
-    console.error(error);
-    turnstileToken="";
-    setSecurityStatus(error.message||"Verification failed. Please try again.","error");
-    if(window.turnstile&&turnstileWidgetId!==null){
-      window.turnstile.reset(turnstileWidgetId);
-    }
-  }finally{
-    verificationInProgress=false;
-    button.disabled=!turnstileToken;
-    button.textContent="Verify and Enter";
-  }
-}
-document.addEventListener("DOMContentLoaded",()=>{
-  document.body.classList.add("locked");
-  if(sessionStorage.getItem(SESSION_KEY)==="true"){
-    document.body.classList.remove("locked");
-    document.getElementById("securityScreen").style.display="none";
-    return;
-  }
-  const timer=setInterval(()=>{
-    if(window.turnstile){
-      clearInterval(timer);
-      setupTurnstile();
-    }
-  },300);
-  setTimeout(()=>{
-    clearInterval(timer);
-    if(!window.turnstile){
-      setSecurityStatus("Cloudflare could not load. Check your connection and refresh.","error");
-    }
-  },20000);
-});
+function onTurnstileExpired(){turnstileToken=null;document.getElementById("securityStatus").textContent="Security check expired. Please complete it again."}
+function onTurnstileError(){turnstileToken=null;document.getElementById("securityStatus").textContent="Security check could not load. Refresh the page and try again."}
+function showPage(id){document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));const page=document.getElementById(id);if(page)page.classList.add("active");window.scrollTo({top:0,behavior:"smooth"})}
+const studios=[["All-in-One","all","Build a complete creative package."],["Movies & Films","movies","Develop movie ideas into film plans."],["Stories","stories","Create original stories from your idea."],["Drama","drama","Write scenes and dialogue."],["Children","children","Create child-friendly stories and cartoons."],["Nursery Rhymes","rhymes","Make simple rhymes and scene plans."],["Social Media","social","Create platform-ready content."],["Image Prompts","images","Write detailed visual prompts."],["Video Prompts","videos","Plan shots and motion."],["Voice Studio","voice","Record audio and transcribe speech."]];
+document.getElementById("homeCards").innerHTML=studios.map(s=>`<div class="card"><h3>${s[0]}</h3><p>${s[2]}</p><button onclick="showPage('${s[1]}')">Open studio</button></div>`).join("");
+function get(id){return document.getElementById(id)?.value.trim()||""}
+function clean(s){return s.replace(/\s+/g," ").trim().replace(/[.!?]+$/,"")}
+function sentence(s){s=clean(s);return s?(/[.!?]$/.test(s)?s:s+"."):""}
+function titleCase(s){return clean(s).split(" ").slice(0,9).map(w=>w.charAt(0).toUpperCase()+w.slice(1)).join(" ")}
+function safeIdea(s){return clean(s).replace(/[<>]/g,"")}
+function makeNarrative(idea,kind,setting="",length="Medium"){
+ const premise=sentence(safeIdea(idea)), place=setting?sentence(setting):"the place described in the original idea";
+ const short=length==="Short";
+ return `TITLE: ${titleCase(idea)}
 
-/* NAVIGATION AND COMMON HELPERS */
-function showPage(id){
-  if(sessionStorage.getItem(SESSION_KEY)!=="true"){
-    lockApp();
-    return;
-  }
-  document.querySelectorAll("main section").forEach(s=>s.classList.remove("active"));
-  const page=document.getElementById(id);
-  if(page)page.classList.add("active");
-  window.scrollTo({top:0,behavior:"smooth"});
-}
-function value(id){
-  return document.getElementById(id)?.value.trim()||"";
-}
-function putOutput(id,text){
-  const el=document.getElementById(id);
-  if(el)el.textContent=text;
-}
-function requireTopic(topic,id){
-  if(!topic){
-    putOutput(id,"Please enter your idea first. Describe what you want the app to create.");
-    return false;
-  }
-  return true;
-}
-function cleanSentence(text){
-  return text.trim().replace(/\s+/g," ").replace(/[.!?]+$/,"");
-}
-function titleFromIdea(text){
-  const words=cleanSentence(text).split(" ").slice(0,8);
-  return words.join(" ").replace(/^[a-z]/,c=>c.toUpperCase());
-}
-function copyOutput(id){
-  const el=document.getElementById(id);
-  const text=el?.value??el?.textContent??"";
-  if(!text.trim()){alert("There is no content to copy yet.");return;}
-  if(navigator.clipboard&&navigator.clipboard.writeText){
-    navigator.clipboard.writeText(text).then(()=>alert("Copied successfully!")).catch(()=>fallbackCopy(text));
-  }else fallbackCopy(text);
-}
-function fallbackCopy(text){
-  const t=document.createElement("textarea");
-  t.value=text;
-  document.body.appendChild(t);
-  t.select();
-  try{document.execCommand("copy");alert("Copied successfully!");}
-  catch{alert("Please select and copy the text manually.");}
-  t.remove();
-}
-function downloadOutput(id,filename){
-  const el=document.getElementById(id);
-  const text=el?.value??el?.textContent??"";
-  if(!text.trim()){alert("There is no content to download yet.");return;}
-  const blob=new Blob([text],{type:"text/plain;charset=utf-8"});
-  const url=URL.createObjectURL(blob);
-  const a=document.createElement("a");
-  a.href=url;a.download=filename;a.click();
-  setTimeout(()=>URL.revokeObjectURL(url),1000);
-}
-function inferredGenre(topic,chosen){
-  if(chosen&&chosen!=="Choose from my idea")return chosen;
-  const t=topic.toLowerCase();
-  if(/funny|joke|laugh|comedy|hilarious/.test(t))return "Comedy";
-  if(/love|romance|wedding|relationship/.test(t))return "Romance";
-  if(/ghost|haunted|scary|horror|fear/.test(t))return "Horror";
-  if(/space|robot|future|alien|technology/.test(t))return "Science Fiction";
-  if(/magic|magical|dragon|fairy|kingdom/.test(t))return "Fantasy";
-  if(/murder|detective|crime|police/.test(t))return "Crime / Mystery";
-  if(/war|battle|fight|rescue/.test(t))return "Action / Adventure";
-  if(/family|betrayal|secret|struggle/.test(t))return "Drama";
-  return "Creative story";
-}
-function topicDetails(topic){
-  const t=topic.toLowerCase();
-  const details=[];
-  if(/boy|man|father|brother|king|prince/.test(t))details.push("a male character suggested by the user's idea");
-  if(/girl|woman|mother|sister|queen|princess/.test(t))details.push("a female character suggested by the user's idea");
-  if(/friend|friends|team|together/.test(t))details.push("friendship and cooperation");
-  if(/family|mother|father|sister|brother/.test(t))details.push("family relationships");
-  if(/animal|animals|dog|cat|cow|sheep|duck|pig|horse|lion|bird/.test(t))details.push("the animals named or implied in the idea");
-  if(/school|teacher|student|class/.test(t))details.push("a school or learning environment");
-  if(/business|shop|company|money|market/.test(t))details.push("the business or money-related situation");
-  if(/farm|village|forest|ocean|sea|city|space|planet|castle/.test(t))details.push("the setting described in the idea");
-  if(/count|number|math|alphabet|letter|colour|color|learn/.test(t))details.push("the educational subject in the idea");
-  if(/travel|journey|adventure|discover|explore/.test(t))details.push("discovery and a journey");
-  if(/music|song|sing|dance/.test(t))details.push("music, singing or dance");
-  return details.length?details.join(", "):"the central subject and situation described by the user";
-}
-function buildScene(topic,genre,number){
-  const scenes=[
-    "OPENING: Establish the exact situation described in the idea. Introduce the setting and the people, creatures or subjects involved.",
-    "DEVELOPMENT: Show the characters taking action in response to the main idea. Make their choices and motivations clear.",
-    "COMPLICATION: Introduce a believable obstacle connected to the user's topic. Show how it affects the characters.",
-    "TURNING POINT: A discovery, decision or event changes the direction of the story. Connect this moment directly to the original idea.",
-    "CLIMAX: Bring the main challenge to its most important moment. Let the characters act and respond through dialogue and visible action.",
-    "RESOLUTION: Resolve the central situation and show the result of the characters' choices.",
-    "ENDING: Close with an image, line or moment that reflects the original idea and leaves the audience with a satisfying finish."
-  ];
-  return "SCENE "+number+"\n"+scenes[number-1]+"\nTopic connection: "+topic+"\nGenre direction: "+genre+".";
-}
-function makeProject(topic,genre,format,setting){
-  const place=setting||"a setting appropriate to the user's idea";
-  const title=titleFromIdea(topic);
-  const details=topicDetails(topic);
-  let out="MEGA CREATOR AI — PROJECT DEVELOPMENT\n";
-  out+="====================================\n\n";
-  out+="ORIGINAL USER IDEA\n"+topic+"\n\n";
-  out+="PROJECT TITLE SUGGESTION\n"+title+"\n\n";
-  out+="GENRE / STYLE\n"+genre+"\n";
-  out+="FORMAT\n"+format+"\n";
-  out+="SETTING\n"+place+"\n\n";
-  out+="CORE CONCEPT\n";
-  out+="Create a "+genre.toLowerCase()+" project based on this exact premise: "+topic+". ";
-  out+="The central elements to develop are "+details+". ";
-  out+="Keep the original premise central throughout the project. Do not replace it with an unrelated story.\n\n";
-  out+="STORY DEVELOPMENT\n";
-  out+="Opening: Show the situation in the user's idea and establish why it matters.\n";
-  out+="Goal: Give the central character or group a clear goal that follows from the idea.\n";
-  out+="Conflict: Create a challenge that naturally grows from the user's premise.\n";
-  out+="Progress: Let the characters make decisions and experience consequences.\n";
-  out+="Climax: Bring the main conflict to its most important decision or event.\n";
-  out+="Resolution: Resolve the main question raised by the original idea.\n\n";
-  out+="CHARACTER DEVELOPMENT\n";
-  out+="Main character: Build the lead around the person or subject named in the idea. Give them a goal, personality, strength and weakness.\n";
-  out+="Supporting character: Add someone whose relationship to the lead creates useful cooperation, contrast or tension.\n";
-  out+="Additional character: Add a character who changes the situation or helps reveal important information.\n";
-  out+="Character consistency: Preserve the names, relationships and traits supplied by the user. If none are supplied, these are roles to develop, not fixed identities.\n\n";
-  out+="SCRIPT DEVELOPMENT GUIDE\n";
-  out+="Scene dialogue should sound natural and should refer to the actual events, characters and subject in the user's idea. Avoid unrelated dialogue. Give each speaker a distinct voice.\n\n";
-  for(let i=1;i<=5;i++)out+=buildScene(topic,genre,i)+"\n\n";
-  out+="VISUAL DEVELOPMENT\n";
-  out+="Keep the setting, characters, clothing, important objects and visual details consistent from scene to scene. Use establishing shots, action shots and close-ups only where they serve the scene.\n\n";
-  out+="PRODUCTION NOTE\n";
-  out+="This is a structured development draft based on the user's description. Expand the dialogue, character names and scene actions to the desired runtime during production.\n";
-  return out;
-}
+${kind.toUpperCase()} — BUILT FROM YOUR IDEA
 
-/* ALL-IN-ONE */
-function generateEverything(){
-  const topic=value("allTopic");
-  if(!requireTopic(topic,"allOutput"))return;
-  const selected=[...document.querySelectorAll("#allChoices input:checked")].map(x=>x.value);
-  if(!selected.length){putOutput("allOutput","Please select at least one project section.");return;}
-  const genre=inferredGenre(topic,value("allGenre"));
-  const full=makeProject(topic,genre,"Creative project","As described or implied by the user's idea");
-  let out="MEGA CREATOR AI — ALL-IN-ONE PROJECT\n\nORIGINAL IDEA:\n"+topic+"\n\n";
-  if(selected.includes("idea"))out+="PROJECT CONCEPT\n"+full.split("CORE CONCEPT\n")[1].split("\n\nSTORY DEVELOPMENT")[0]+"\n\n";
-  if(selected.includes("story"))out+="STORYLINE\n"+full.split("STORY DEVELOPMENT\n")[1].split("\n\nCHARACTER DEVELOPMENT")[0]+"\n\n";
-  if(selected.includes("characters"))out+="CHARACTERS\n"+full.split("CHARACTER DEVELOPMENT\n")[1].split("\n\nSCRIPT DEVELOPMENT GUIDE")[0]+"\n\n";
-  if(selected.includes("script"))out+="SCRIPT GUIDANCE\n"+full.split("SCRIPT DEVELOPMENT GUIDE\n")[1].split("\n\nSCENE 1")[0]+"\n\n";
-  if(selected.includes("scenes"))out+="SCENE-BY-SCENE PLAN\n"+full.split("SCENE 1\n")[1].split("\n\nVISUAL DEVELOPMENT")[0].replace(/SCENE ([2-5])/g,"\nSCENE $1")+"\n\n";
-  if(selected.includes("lyrics"))out+="LYRICS DEVELOPMENT\nWrite original lyrics about: "+topic+". Use a memorable chorus, simple verses and words suitable for the intended audience. Keep every verse connected to the user's subject.\n\n";
-  if(selected.includes("animation"))out+="ANIMATION PLAN\nAnimate the actual events described in: "+topic+". Establish the location, maintain character consistency, show each important action clearly and finish with the story's real resolution.\n\n";
-  if(selected.includes("image"))out+="IMAGE PROMPT\nCreate a visual scene showing: "+topic+". Include the subjects, their appearance, the relevant environment, actions, mood, lighting and composition. Preserve the details provided by the user.\n\n";
-  if(selected.includes("video"))out+="VIDEO PROMPT\nCreate a video depicting: "+topic+". Show the events in a logical sequence, with consistent subjects, appropriate camera movement, clear actions and a meaningful ending.\n\n";
-  out+="FREE TEMPLATE MODE: This is a structured draft, not a live AI-generated production.";
-  putOutput("allOutput",out);
-}
+OPENING
+${premise} The story opens by showing this situation clearly. We meet the people, place and circumstances in your idea. The audience sees what everyday life is like before the main problem changes things.
 
-/* MOVIE STUDIO */
-function createMovie(){
-  const topic=value("movieTopic");
-  if(!requireTopic(topic,"movieOutput"))return;
-  const genre=inferredGenre(topic,value("movieGenre"));
-  const setting=value("movieSetting");
-  putOutput("movieOutput",makeProject(topic,genre,value("movieFormat"),setting));
-}
+THE MAIN PROBLEM
+Soon, something makes the situation harder. The central character must face the consequences of the events in the original idea. The challenge grows from the subject you supplied; the story does not change to a different topic.
 
-/* STORY STUDIO */
-function createStory(){
-  const topic=value("storyTopic");
-  if(!requireTopic(topic,"storyOutput"))return;
-  const genre=inferredGenre(topic,value("storyType"));
-  let out="MEGA CREATOR AI — STORY DRAFT\n\n";
-  out+="YOUR IDEA\n"+topic+"\n\n";
-  out+="STORY STYLE\n"+genre+"\n\n";
-  out+="BEGINNING\nThe story opens with the exact situation: "+topic+". Introduce the central character or subject and show the world in which the events take place.\n\n";
-  out+="THE CHARACTER'S GOAL\nEstablish what the central character wants to achieve in relation to the idea. Make the goal specific and understandable.\n\n";
-  out+="THE CHALLENGE\nCreate an obstacle that grows naturally from the situation in the user's idea. Show how it affects the character and what is at risk.\n\n";
-  out+="IMPORTANT EVENTS\n1. The original situation becomes clear.\n2. The character takes a meaningful first step.\n3. A new difficulty tests the character.\n4. A discovery or decision changes the situation.\n5. The character faces the central challenge.\n\n";
-  out+="CLIMAX\nBring the main conflict to its most important moment. The character must make a choice connected to the original premise.\n\n";
-  out+="ENDING\nResolve the main situation in a way that follows from the events. Show the consequences of the character's choices.\n\n";
-  out+="MESSAGE\nDevelop a meaningful message that grows naturally from: "+topic+".\n\n";
-  out+="NOTE: This is a structured story draft. Add names and detailed dialogue to expand it into a complete manuscript.";
-  putOutput("storyOutput",out);
-}
+DEVELOPMENT
+The character tries to deal with the problem. The first attempt does not solve everything, so a new difficulty forces a more thoughtful choice. Relationships are tested, important information comes to light, and the stakes become clearer.
 
-/* DRAMA STUDIO */
-function createDrama(){
-  const topic=value("dramaTopic");
-  if(!requireTopic(topic,"dramaOutput"))return;
-  const style=inferredGenre(topic,value("dramaStyle"));
-  const setting=value("dramaSetting")||"A location that fits the user's idea";
-  let out=makeProject(topic,style,value("dramaFormat"),setting);
-  out+="\nDRAMA DEVELOPMENT\n";
-  out+="Emotional focus: Identify the feelings and relationships at the centre of the original idea.\n";
-  out+="Character tension: Give characters different needs and perspectives connected to the user's premise.\n";
-  out+="Dialogue: Use natural conversations that reveal emotions, conflict and important information.\n";
-  out+="Episode potential: For a series, end episodes with a meaningful revelation, decision or unresolved question related to the story.\n";
-  putOutput("dramaOutput",out);
-}
+CLIMAX
+The character reaches the most difficult moment and must make a decisive choice. This moment directly resolves the main conflict established by your idea.
 
-/* CHILDREN'S STORY AND CARTOON STUDIO */
-function createChildren(){
-  const topic=value("childTopic");
-  if(!requireTopic(topic,"childOutput"))return;
-  const type=value("childType");
-  const age=value("childAge");
-  let out="MEGA CREATOR AI — CHILDREN'S PROJECT\n\n";
-  out+="USER'S IDEA\n"+topic+"\n\nCONTENT TYPE\n"+type+"\nTARGET AGE\n"+age+"\n\n";
-  out+="INTRODUCTION\nWelcome, young friends! Today we are going to explore: "+topic+".\n\n";
-  out+="CHARACTERS\nCreate friendly characters based on the actual people, animals or subjects in the user's idea. Give each one a clear appearance, personality and role. Do not replace named animals or characters with unrelated ones.\n\n";
-  out+="STORY\nThe adventure begins with "+topic+". Show the characters responding to this situation. Give them a simple goal, an age-appropriate challenge and a satisfying result that follows the original idea.\n\n";
-  out+="DIALOGUE\nCHARACTER 1: Look! Something interesting is happening with our adventure today!\n";
-  out+="CHARACTER 2: Let's find out together!\n";
-  out+="NARRATOR: The friends explore the situation described in the story: "+topic+".\n";
-  out+="CHARACTER 1: We can work together and learn something new!\n\n";
-  out+="SCENE PLAN\n";
-  out+="1. Opening: Show the real setting and characters from the user's idea.\n";
-  out+="2. Discovery: Introduce the central activity or problem.\n";
-  out+="3. Participation: Let the characters explore, ask questions or try something.\n";
-  out+="4. Learning or challenge: Demonstrate the key lesson or event from the idea.\n";
-  out+="5. Happy resolution: Show the result and repeat the main message.\n\n";
-  out+="VISUAL STYLE\nUse clear colourful visuals, readable expressions, gentle movements and consistent character designs.\n\n";
-  out+="AGE GUIDANCE\nUse simple words and short sentences for "+age+". Check the final content for age suitability before publishing.";
-  putOutput("childOutput",out);
-}
+ENDING
+The consequences of that choice are shown. The ending gives the story a clear conclusion while preserving the original subject and premise.
 
-/* NURSERY RHYMES STUDIO */
-function createRhyme(){
-  const topic=value("rhymeTopic");
-  if(!requireTopic(topic,"rhymeOutput"))return;
-  const type=value("rhymeType");
-  const age=value("rhymeAge");
-  const language=value("rhymeLanguage")||"English";
-  const t=topic.toLowerCase();
-  let out="MEGA CREATOR AI — ORIGINAL NURSERY RHYME\n\n";
-  out+="USER'S TOPIC\n"+topic+"\n\nRHYME TYPE\n"+type+"\nTARGET AGE\n"+age+"\nLANGUAGE REQUESTED\n"+language+"\n\n";
-  out+="SONG INTRODUCTION\nHello, little friends! Today we're singing and learning about "+topic+"!\n\n";
-  out+="ORIGINAL RHYME DRAFT\n";
-  if(/count|number|1 to 10|one to ten/.test(t)||type==="Counting Rhyme"){
-    out+="One little step, let's count today,\nCome with me and sing and play!\n";
-    out+="Two bright eyes and three big smiles,\nCounting makes us happy all the while!\n";
-    out+="Four little hands begin to clap,\nFive happy friends sit in my lap!\n";
-    out+="Six, seven, eight, let's count some more,\nNine and ten — hooray, encore!\n\n";
-  }else if(/animal|farm|cow|sheep|duck|pig|horse|lion|bird/.test(t)||type==="Animal Rhyme"){
-    out+="Come to the place where our friends all play,\nMeet the animals and sing today!\n";
-    out+="Listen closely, what do you hear?\nFriendly animal sounds are drawing near!\n";
-    out+="Let's name the animals one by one,\nLearning together is so much fun!\n\n";
-  }else if(/alphabet|letter|abc/.test(t)||type==="Alphabet Song"){
-    out+="A, B, C, come sing with me,\nLetters help us learn and see!\n";
-    out+="D, E, F, let's sing along,\nEvery letter joins our song!\n";
-    out+="G, H, I, J, K,\nLearning letters every day!\n\n";
-  }else if(/colour|color|red|blue|green|yellow/.test(t)||type==="Colours Song"){
-    out+="Colours are dancing, bright and clear,\nLook around, they're everywhere!\n";
-    out+="Name the colours that you see,\nSing along and learn with me!\n\n";
-  }else if(type==="Bedtime Lullaby"){
-    out+="Close your eyes, the stars shine bright,\nDreams are waiting through the night.\n";
-    out+="Rest your head and drift away,\nWe'll greet the sunshine with a brand-new day.\n\n";
-  }else{
-    out+="Come along and sing today,\n"+topic+" is what we'll play!\n";
-    out+="Clap your hands and tap your feet,\nLearning together is a happy treat!\n";
-    out+="Sing it softly, sing it loud,\nLet's share our song with every crowd!\n\n";
-  }
-  out+="CHORUS\nLa la la, come and play,\n"+topic+" is our song today!\nSing together, one and all,\nLearning is fun for big and small!\n\n";
-  out+="REPEAT / PARTICIPATION\nInvite children to repeat the main words, make the relevant sounds, count, point, clap or move according to the topic.\n\n";
-  out+="ANIMATION SCENES\n";
-  out+="Scene 1: Introduce the characters and setting from "+topic+".\n";
-  out+="Scene 2: Show the first important part of the rhyme using clear visuals.\n";
-  out+="Scene 3: Animate the main learning activity or action.\n";
-  out+="Scene 4: Show the chorus with characters joining in.\n";
-  out+="Scene 5: Repeat the key lesson and finish with a cheerful goodbye.\n\n";
-  out+="CHARACTER PROMPT\nDesign friendly, expressive characters that match the exact subject of "+topic+". Keep their appearance consistent in every scene.\n\n";
-  out+="VIDEO PROMPT\nCreate a colourful nursery-rhyme animation about "+topic+". Synchronise character actions with the song, use gentle camera movement, clear visual demonstrations and a joyful ending.\n\n";
-  out+="MUSIC DIRECTION\nUse a gentle, catchy melody, clear vocals, a simple rhythm and child-friendly instruments. Keep the chorus easy to remember.\n\n";
-  out+="NOTE\nThis is an original text draft in Free Template Mode. If another language is requested, the current version records that language preference but does not automatically translate the lyrics.";
-  putOutput("rhymeOutput",out);
+${short?"":"ADDITIONAL STORY DEVELOPMENT
+Add scenes that reveal the character's personality, show the setting, and make each turning point feel earned. Every new event should connect to the original idea."}`;
 }
+function buildScenes(idea,setting=""){
+ const p=sentence(idea), loc=setting||"the setting from the idea";
+ return `SCENE 1 — ESTABLISHING THE WORLD
+Wide shot of ${loc}. Introduce the central situation: ${p}
 
-/* SOCIAL MEDIA */
-function createSocial(){
-  const topic=value("socialTopic");
-  if(!requireTopic(topic,"socialOutput"))return;
-  const type=value("socialType");
-  let out="";
-  if(type==="Hashtags"){
-    const words=topic.toLowerCase().replace(/[^a-z0-9 ]/g,"").split(/\s+/).filter(w=>w.length>2);
-    const tags=[...new Set(words)].slice(0,8).map(w=>"#"+w).join(" ");
-    out="TOPIC-BASED HASHTAGS\n"+tags+"\n#ContentCreator #Creativity";
-  }else if(type==="TikTok Video Script"||type==="YouTube Video Script"||type==="Short Video Hook"){
-    out="VIDEO SCRIPT — "+type+"\n\nTOPIC:\n"+topic+"\n\n";
-    out+="HOOK\nStart with a question or surprising statement directly about "+topic+".\n\n";
-    out+="INTRODUCTION\nIntroduce the subject and explain why the audience should keep watching.\n\n";
-    out+="MAIN CONTENT\nExplain or demonstrate the important parts of "+topic+". Use examples and visuals that directly match the topic.\n\n";
-    out+="ENDING\nSummarise the main point and give the audience a clear final takeaway.\n\n";
-    out+="CALL TO ACTION\nInvite viewers to comment, share or follow for related content.";
-  }else if(type==="Motivational Quote Post"){
-    out="QUOTE POST\n\n"+topic+"\n\n";
-    out+="Keep moving forward. Let your actions reflect the message you believe in.\n\n";
-    out+="CAPTION\nA reminder worth sharing. What does this mean to you?\n\n#Mindset #Growth #Inspiration";
-  }else{
-    out=type.toUpperCase()+"\n\n"+topic+"\n\n";
-    out+="SUPPORTING MESSAGE\nShare the key details, experience or lesson behind "+topic+". Keep the message clear and relevant to your audience.\n\n";
-    out+="AUDIENCE ENGAGEMENT\nAsk your audience what they think about "+topic+" and invite them to share their experience.\n\n";
-    out+="#Creativity #Community #Content";
-  }
-  putOutput("socialOutput",out);
+SCENE 2 — THE PEOPLE
+Show the main character and the people connected to the situation. Use actions and dialogue to reveal their relationships.
+
+SCENE 3 — THE PROBLEM
+The central difficulty becomes clear. Show what the character stands to lose or what must change.
+
+SCENE 4 — THE FIRST ATTEMPT
+The character takes action. The attempt creates a new complication and raises the tension.
+
+SCENE 5 — THE TURNING POINT
+A discovery, decision or unexpected event changes the character's approach.
+
+SCENE 6 — THE CLIMAX
+The character faces the main challenge directly. Use strong visual action and emotionally honest dialogue.
+
+SCENE 7 — THE RESOLUTION
+Show the result of the character's choice and end on a memorable image connected to the original idea.`;
 }
+function buildCharacters(idea){
+ return `CHARACTER DEVELOPMENT
 
-/* IMAGE PROMPT */
-function createImagePrompt(){
-  const topic=value("imageTopic");
-  if(!requireTopic(topic,"imageOutput"))return;
-  const style=value("imageStyle");
-  putOutput("imageOutput",
-    "IMAGE GENERATION PROMPT\n\n"+
-    "Create an image showing exactly this subject: "+topic+".\n\n"+
-    "VISUAL STYLE\n"+style+"\n\n"+
-    "SUBJECT AND ACTION\nDepict the people, animals, objects and actions actually described in the user's idea. Preserve important details.\n\n"+
-    "ENVIRONMENT\nChoose a setting that matches the user's description. Include relevant background details without distracting from the subject.\n\n"+
-    "COMPOSITION\nUse a clear focal point, balanced framing and suitable perspective.\n\n"+
-    "LIGHTING AND MOOD\nChoose lighting and atmosphere that match the subject and intended emotion.\n\n"+
-    "CONSISTENCY\nIf the image is part of a film or cartoon, keep character appearance, clothing and important objects consistent.\n\n"+
-    "This is a text prompt only. Actual image generation will be added in a future upgrade."
-  );
+PROTAGONIST
+Create the central person or subject explicitly named in the idea. Preserve any names supplied by the user. Give this character a clear desire connected to the premise, a personal strength, a weakness and something meaningful at stake.
+
+SUPPORTING CHARACTER
+Introduce someone naturally connected to the protagonist's situation. This character can help, challenge or disagree with the protagonist.
+
+OPPOSING FORCE
+Use the obstacle, person, environment or circumstances that make the original situation difficult. Do not invent an unrelated villain if the idea does not call for one.
+
+CHARACTER RULE
+Any names, relationships or facts supplied by the user must remain consistent throughout the finished work.`;
 }
+function buildDialogue(idea){
+ return `SAMPLE DIALOGUE — adapt the speaker labels to the actual characters in your idea:
 
-/* VIDEO PROMPT */
-function createVideoPrompt(){
-  const topic=value("videoTopic");
-  if(!requireTopic(topic,"videoOutput"))return;
-  const style=value("videoStyle");
-  const length=value("videoLength");
-  let out="VIDEO GENERATION PROMPT\n\n";
-  out+="USER'S VIDEO IDEA\n"+topic+"\n\n";
-  out+="STYLE\n"+style+"\nDURATION TARGET\n"+length+"\n\n";
-  out+="SCENE 1 — ESTABLISHING SHOT\nShow the actual location and subjects described in the idea. Establish the atmosphere and introduce the main action.\n\n";
-  out+="SCENE 2 — DEVELOPMENT\nShow the subjects doing the actions described in "+topic+". Keep movement natural and purposeful.\n\n";
-  out+="SCENE 3 — IMPORTANT DETAIL\nUse closer shots to show important expressions, objects or events from the idea.\n\n";
-  out+="SCENE 4 — MAIN MOMENT\nShow the most important action or turning point in the user's description.\n\n";
-  out+="SCENE 5 — ENDING\nFinish with an ending that follows the user's idea. Do not introduce an unrelated event.\n\n";
-  out+="CAMERA DIRECTION\nUse suitable wide shots, medium shots and close-ups. Keep camera movement smooth and subjects consistent.\n\n";
-  out+="AUDIO DIRECTION\nAdd dialogue, sound effects and background music appropriate to the actual scene.\n\n";
-  out+="CONTINUITY\nMaintain the same character appearance, clothing, environment and important objects between scenes.\n\n";
-  out+="This is a text prompt and storyboard draft. Actual video generation will be part of a future upgrade.";
-  putOutput("videoOutput",out);
+CHARACTER 1: “We cannot keep pretending this situation will solve itself.”
+
+CHARACTER 2: “I know what is at stake. But what do you expect us to do?”
+
+CHARACTER 1: “We start with the truth. Then we face what comes next together.”
+
+DIRECTING NOTE: Replace these temporary speaker labels with the names in the user's idea. Write the final dialogue around the specific events and relationships described.`;
 }
+function buildImage(idea,style="cinematic realistic"){
+ return `Create a ${style} visual based on this exact concept: ${sentence(idea)} Show the actual subject described, with a clear focal point, expressive natural poses, a setting consistent with the idea, detailed environment, coherent lighting, cinematic composition, realistic proportions and professional visual quality. Do not substitute a different subject or location.`;
+}
+function buildVideo(idea,style="cinematic",duration="30 seconds"){
+ return `VIDEO GENERATION PROMPT
+Duration: ${duration}
+Style: ${style}
 
-/* AUDIO RECORDER */
+Create a video showing: ${sentence(idea)}
+
+SHOT 1: Establish the actual location and subject from the idea with a wide shot.
+SHOT 2: Move closer to show the main subject's actions and expression.
+SHOT 3: Show the key event or interaction described in the idea.
+SHOT 4: Capture the emotional or dramatic turning point with deliberate camera movement.
+SHOT 5: End with a clear visual conclusion connected to the original idea.
+
+Maintain consistent characters, clothing, location, lighting and visual style across all shots. Do not change the user's concept.`;
+}
+function setOutput(id,text){document.getElementById(id).textContent=text}
+function requireIdea(value,id){if(!value){setOutput(id,"Please enter your idea first. I will use your exact idea as the foundation.");return false}return true}
+function makeCreative(type){
+ const map={movie:["movieIdea","movieOutput"],story:["storyIdea","storyOutput"],drama:["dramaIdea","dramaOutput"],children:["childIdea","childrenOutput"],rhyme:["rhymeIdea","rhymeOutput"],social:["socialIdea","socialOutput"],image:["imageIdea","imageOutput"],video:["videoIdea","videoOutput"]};
+ const [input,out]=map[type],idea=safeIdea(get(input));if(!requireIdea(idea,out))return;
+ let result="";
+ if(type==="movie"){result=`MOVIE DEVELOPMENT
+Genre: ${get("movieGenre")}
+Format: ${get("movieFormat")}
+
+${makeNarrative(idea,"Movie", "", "Detailed")}
+
+${buildCharacters(idea)}
+
+${buildScenes(idea)}
+
+${buildDialogue(idea)}`;}
+ if(type==="story"){result=makeNarrative(idea,get("storyType")+" story","",get("storyLength"));}
+ if(type==="drama"){result=`${get("dramaStyle").toUpperCase()}
+Setting: ${get("dramaSetting")||"As described in the original idea"}
+
+${makeNarrative(idea,"Drama","", "Detailed")}
+
+${buildCharacters(idea)}
+
+${buildScenes(idea)}
+
+${buildDialogue(idea)}`;}
+ if(type==="children"){result=`${get("childType").toUpperCase()} · Age ${get("childAge")}
+
+${makeNarrative(idea,"Children's story","", "Short")}
+
+LESSON OR TAKEAWAY
+Make the lesson emerge naturally from what happens in the story. Keep vocabulary and emotional intensity suitable for the selected age group.
+
+SCENE PLAN
+${buildScenes(idea)}`;}
+ if(type==="rhyme"){result=`NURSERY RHYME
+Topic: ${idea}
+Age: ${get("rhymeAge")}
+Language: ${get("rhymeLanguage")}
+
+VERSE 1
+Come along, let's start today,
+${sentence(idea)}
+Clap your hands and sing with me,
+A happy time for you and me!
+
+CHORUS
+Sing it softly, sing it loud,
+Share the joy with all the crowd.
+Step by step, we'll sing along,
+Join the fun and learn the song!
+
+VERSE 2
+Look around and you will see,
+More to learn for you and me.
+Every part belongs right here,
+Let's repeat it loud and clear!
+
+SCENE PLAN
+1. Introduce the exact topic with bright, friendly visuals.
+2. Show the main subjects from the idea one by one.
+3. Animate the actions described in the rhyme.
+4. Repeat the chorus with simple movements children can follow.
+5. End with all the subjects together, celebrating what they learned.
+
+Note: This is a starter rhyme draft. For a highly specific rhyme (such as counting, alphabet or named animals), the verses should be expanded to include each requested item accurately.`;}
+ if(type==="social"){const platform=get("socialPlatform"),kind=get("socialType");result=`${kind.toUpperCase()} FOR ${platform.toUpperCase()}
+
+${sentence(idea)}
+
+Here's something worth sharing: ${clean(idea)}. Make the message clear, show why it matters, and invite your audience to respond.
+
+CALL TO ACTION
+What do you think? Share your thoughts below.
+
+HASHTAGS
+#${clean(idea).split(" ").slice(0,3).map(w=>w.replace(/[^a-z0-9]/gi,"")).filter(Boolean).join("")} #ContentCreator #ShareYourStory`;}
+ if(type==="image"){result=buildImage(idea,get("imageStyle"));}
+ if(type==="video"){result=buildVideo(idea,get("videoStyle"),get("videoDuration"));}
+ setOutput(out,result);
+}
+function generateAll(){
+ const idea=safeIdea(get("allIdea"));if(!requireIdea(idea,"allOutput"))return;
+ const parts=[...document.querySelectorAll(".allPart:checked")].map(x=>x.value);let out=`MEGA CREATOR AI — CREATIVE PACKAGE
+ORIGINAL IDEA: ${idea}
+GENRE: ${get("allGenre")}
+SETTING: ${get("allSetting")||"As described in your idea"}
+
+`;
+ if(parts.includes("story"))out+=makeNarrative(idea,"Story","", "Detailed")+"\n\n";
+ if(parts.includes("characters"))out+=buildCharacters(idea)+"\n\n";
+ if(parts.includes("scenes"))out+=buildScenes(idea,get("allSetting"))+"\n\n";
+ if(parts.includes("dialogue"))out+=buildDialogue(idea)+"\n\n";
+ if(parts.includes("image"))out+="IMAGE PROMPT\n"+buildImage(idea)+"\n\n";
+ if(parts.includes("video"))out+=buildVideo(idea)+"\n\n";
+ out+="NOTE: This version uses local templates. AI generation is disabled, so it does not yet have a connected language model to fully interpret every detail. Your original idea is retained as the subject.";
+ setOutput("allOutput",out);
+}
+async function copyOutput(id){
+ const el=document.getElementById(id),text=el.value!==undefined?el.value:el.textContent;
+ try{await navigator.clipboard.writeText(text);alert("Copied.");}catch(e){const area=document.createElement("textarea");area.value=text;document.body.appendChild(area);area.select();document.execCommand("copy");area.remove();alert("Copied.");}
+}
+function downloadOutput(id,name){
+ const el=document.getElementById(id),text=el.value!==undefined?el.value:el.textContent;
+ const blob=new Blob([text],{type:"text/plain;charset=utf-8"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=name;a.click();URL.revokeObjectURL(url);
+}
 async function startRecording(){
-  const status=document.getElementById("recordStatus");
-  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){
-    status.textContent="Audio recording is not supported by this browser.";return;
-  }
-  if(mediaRecorder&&mediaRecorder.state==="paused"){
-    mediaRecorder.resume();status.textContent="Recording resumed.";return;
-  }
-  if(mediaRecorder&&mediaRecorder.state==="recording"){
-    status.textContent="Recording is already running.";return;
-  }
-  try{
-    audioStream=await navigator.mediaDevices.getUserMedia({audio:true});
-    recordedChunks=[];audioBlob=null;
-    const options={};
-    if(MediaRecorder.isTypeSupported("audio/webm;codecs=opus"))options.mimeType="audio/webm;codecs=opus";
-    mediaRecorder=new MediaRecorder(audioStream,options);
-    mediaRecorder.ondataavailable=e=>{if(e.data&&e.data.size)recordedChunks.push(e.data);};
-    mediaRecorder.onstop=()=>{
-      audioBlob=new Blob(recordedChunks,{type:mediaRecorder.mimeType||"audio/webm"});
-      if(audioUrl)URL.revokeObjectURL(audioUrl);
-      audioUrl=URL.createObjectURL(audioBlob);
-      document.getElementById("audioPlayback").src=audioUrl;
-      if(audioStream)audioStream.getTracks().forEach(t=>t.stop());
-      status.textContent="Recording finished. You can play or download it.";
-    };
-    mediaRecorder.start();
-    status.textContent="Recording in progress...";
-  }catch(error){
-    status.textContent="Microphone access failed. Please allow microphone permission.";
-  }
+ if(!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder){document.getElementById("voiceStatus").textContent="Audio recording is not supported in this browser.";return}
+ try{activeStream=await navigator.mediaDevices.getUserMedia({audio:true});recordedChunks=[];mediaRecorder=new MediaRecorder(activeStream);mediaRecorder.ondataavailable=e=>{if(e.data.size)recordedChunks.push(e.data)};mediaRecorder.onstop=()=>{const blob=new Blob(recordedChunks,{type:mediaRecorder.mimeType||"audio/webm"});if(audioUrl)URL.revokeObjectURL(audioUrl);audioUrl=URL.createObjectURL(blob);const audio=document.getElementById("audioPlayback");audio.src=audioUrl;audio.style.display="block";if(activeStream)activeStream.getTracks().forEach(t=>t.stop());activeStream=null};mediaRecorder.start();document.getElementById("voiceStatus").textContent="Recording…";}
+ catch(e){document.getElementById("voiceStatus").textContent="Microphone access was not granted or is unavailable."}
 }
-function pauseRecording(){
-  const status=document.getElementById("recordStatus");
-  if(!mediaRecorder){status.textContent="Start recording first.";return;}
-  if(mediaRecorder.state==="recording"){mediaRecorder.pause();status.textContent="Recording paused.";}
-  else if(mediaRecorder.state==="paused"){mediaRecorder.resume();status.textContent="Recording resumed.";}
-  else status.textContent="No active recording.";
-}
-function stopRecording(){
-  const status=document.getElementById("recordStatus");
-  if(mediaRecorder&&(mediaRecorder.state==="recording"||mediaRecorder.state==="paused"))mediaRecorder.stop();
-  else status.textContent="There is no active recording.";
-}
-function downloadRecording(){
-  if(!audioBlob){alert("Record something first, then stop the recording.");return;}
-  const url=URL.createObjectURL(audioBlob);
-  const a=document.createElement("a");
-  a.href=url;a.download="mega-creator-recording.webm";a.click();
-  setTimeout(()=>URL.revokeObjectURL(url),1000);
-}
-
-/* SPEECH TO TEXT */
-function startSpeech(){
-  const SpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition;
-  if(!SpeechRecognition){alert("Speech-to-text is not supported by this browser. Try a supported browser.");return;}
-  if(speechRecognition){try{speechRecognition.stop();}catch{}}
-  speechRecognition=new SpeechRecognition();
-  speechRecognition.lang=value("speechLanguage")||"en-US";
-  speechRecognition.continuous=true;
-  speechRecognition.interimResults=true;
-  speechRecognition.onresult=event=>{
-    let text="";
-    for(let i=0;i<event.results.length;i++)text+=event.results[i][0].transcript+" ";
-    document.getElementById("transcript").value=text.trim();
-  };
-  speechRecognition.onerror=event=>console.log("Speech recognition:",event.error);
-  try{speechRecognition.start();}
-  catch(error){alert("Speech recognition could not start. Please try again.");}
-}
-function stopSpeech(){
-  if(speechRecognition){speechRecognition.stop();speechRecognition=null;}
+function stopRecording(){if(mediaRecorder&&mediaRecorder.state!=="inactive"){mediaRecorder.stop();document.getElementById("voiceStatus").textContent="Recording stopped."}else document.getElementById("voiceStatus").textContent="There is no active recording."}
+function startSpeechRecognition(){
+ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){document.getElementById("voiceStatus").textContent="Speech recognition is not supported in this browser.";return}
+ recognition=new SR();recognition.lang="en-US";recognition.continuous=true;recognition.interimResults=true;
+ recognition.onresult=e=>{let text="";for(let i=0;i<e.results.length;i++)text+=e.results[i][0].transcript+" ";document.getElementById("speechText").value=text.trim()};
+ recognition.onerror=e=>document.getElementById("voiceStatus").textContent="Speech recognition error: "+e.error;
+ recognition.onend=()=>document.getElementById("voiceStatus").textContent="Speech recognition ended.";
+ try{recognition.start();document.getElementById("voiceStatus").textContent="Listening…"}catch(e){document.getElementById("voiceStatus").textContent="Speech recognition is already running."}
 }
 </script>
 </body>
