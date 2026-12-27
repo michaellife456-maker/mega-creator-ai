@@ -2,319 +2,545 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#080808">
 <meta name="description" content="MEGA CREATOR AI — Your worldwide creative studio.">
 <title>MEGA CREATOR AI</title>
 <link rel="manifest" href="manifest.json">
 <link rel="preconnect" href="https://challenges.cloudflare.com">
-<script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit"></script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<link rel="preconnect" href="https://hjxtmftigcwbdbklluxy.supabase.co">
+<script defer src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=onTurnstileLoad"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-:root{--bg:#080808;--panel:#111;--panel2:#181818;--gold:#e9b949;--gold2:#ffd979;--text:#f5f5f5;--muted:#aaa;--border:#303030;--danger:#ff6666;--success:#67d99a}
-*{box-sizing:border-box;margin:0;padding:0}body{background:var(--bg);color:var(--text);font-family:Arial,Helvetica,sans-serif;min-height:100vh;line-height:1.5}button,input,textarea{font:inherit}button{cursor:pointer}
-header{padding:16px;border-bottom:1px solid var(--border);background:#0c0c0c;position:sticky;top:0;z-index:5}.header-inner{max-width:1100px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px}.logo{color:var(--gold);font-size:21px;font-weight:900;letter-spacing:1px}.logo span{color:white}.header-status{color:var(--muted);font-size:12px}
-main{width:100%;max-width:1100px;margin:auto;padding:22px 15px 50px}.hero{text-align:center;padding:30px 12px}.hero h1{font-size:clamp(27px,5vw,43px);margin-bottom:10px}.hero h1 span,.section-title span{color:var(--gold)}.hero p{color:var(--muted);max-width:650px;margin:auto}.badge{display:inline-block;color:var(--gold);border:1px solid #6b5420;background:#211a0b;border-radius:30px;padding:6px 13px;font-size:12px;margin-bottom:16px}
-.panel{background:var(--panel);border:1px solid var(--border);border-radius:15px;padding:19px;margin-bottom:20px}.section-title{font-size:19px;margin-bottom:13px}.studio-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px}.studio-button{background:var(--panel2);color:white;border:1px solid var(--border);border-radius:10px;padding:13px 9px;text-align:left;min-height:67px}.studio-button:hover,.studio-button.active{border-color:var(--gold);background:#29200e}.studio-button strong{display:block;color:var(--gold);font-size:14px}.studio-button small{display:block;color:var(--muted);font-size:11px;margin-top:3px}
-label{display:block;font-weight:bold;margin:14px 0 7px;font-size:14px}input,textarea{width:100%;background:#090909;color:white;border:1px solid var(--border);border-radius:9px;padding:13px;outline:none}input:focus,textarea:focus{border-color:var(--gold)}textarea{min-height:130px;resize:vertical}
-.button-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:15px}.btn{border:0;border-radius:9px;padding:12px 18px;font-weight:bold}.btn-primary{background:var(--gold);color:#111}.btn-secondary{background:#252525;color:white;border:1px solid var(--border)}.btn-danger{background:#351515;color:#ffb2b2;border:1px solid #713333}.btn:disabled{opacity:.5;cursor:not-allowed}.info{color:var(--muted);font-size:12px;margin-top:10px}.notice{border:1px solid #59451c;background:#1c170b;color:#f2d58d;border-radius:9px;padding:12px;margin-top:13px;font-size:13px}
-.status{margin-top:13px;padding:12px;border-radius:9px;display:none;white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px}.status.show{display:block}.status.error{background:#2a1111;border:1px solid #713333;color:#ffb2b2}.status.success{background:#102318;border:1px solid #285c3c;color:#a5f0bd}.status.waiting{background:#211b0d;border:1px solid #6b5420;color:#f5d98c}
-.output-box{background:#090909;border:1px solid var(--border);border-radius:10px;padding:15px;min-height:100px;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.7}.output-box:empty:before{content:"Your AI response will appear here.";color:#777}.history-item{padding:13px;background:#181818;border:1px solid var(--border);border-radius:10px;margin-top:12px;overflow-wrap:anywhere}.history-item strong{color:var(--gold);display:block;margin-bottom:4px}.history-date,.muted{color:var(--muted);font-size:12px}.history-preview{color:#ddd;white-space:pre-wrap;font-size:13px;max-height:90px;overflow:hidden}.history-actions{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}.history-actions .btn{padding:8px 13px;font-size:12px}
-footer{text-align:center;color:#777;font-size:12px;padding:25px 12px;border-top:1px solid var(--border)}.hidden{display:none!important}
-.gate{position:fixed;inset:0;z-index:1000;background:rgba(5,5,5,.98);display:flex;align-items:center;justify-content:center;padding:18px;overflow:auto}.gate-card{width:100%;max-width:470px;background:#111;border:1px solid #59451c;border-radius:16px;padding:22px}.gate-card h2{color:var(--gold);margin-bottom:8px}.gate-card p{color:var(--muted);font-size:13px;margin-bottom:12px}.gate-card .btn{margin-top:12px}.gate-tabs{display:flex;gap:8px;margin:15px 0}.gate-tabs button{flex:1}.account-line{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.account-line span{color:var(--muted);font-size:12px;overflow-wrap:anywhere}
-#turnstile-widget{margin-top:12px;min-height:65px}
+:root{--bg:#080808;--panel:#111;--panel2:#181818;--gold:#e9b949;--text:#f5f5f5;--muted:#aaa;--border:#303030}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:Arial,Helvetica,sans-serif;min-height:100vh;line-height:1.5}
+button,input,textarea{font:inherit}button{cursor:pointer}
+header{padding:16px;border-bottom:1px solid var(--border);background:#0c0c0c;position:sticky;top:0;z-index:5}
+.header-inner{max-width:1100px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.logo{color:var(--gold);font-size:21px;font-weight:900;letter-spacing:1px}.logo span{color:white}
+.header-status{color:var(--muted);font-size:12px}
+main{width:100%;max-width:1100px;margin:auto;padding:22px 15px 50px}
+.hero{text-align:center;padding:30px 12px}.hero h1{font-size:clamp(27px,5vw,43px);margin-bottom:10px}
+.hero h1 span,.section-title span{color:var(--gold)}.hero p{color:var(--muted);max-width:650px;margin:auto}
+.badge{display:inline-block;color:var(--gold);border:1px solid #6b5420;background:#211a0b;border-radius:30px;padding:6px 13px;font-size:12px;margin-bottom:16px}
+.panel{background:var(--panel);border:1px solid var(--border);border-radius:15px;padding:19px;margin-bottom:20px}
+.section-title{font-size:19px;margin-bottom:13px}
+.studio-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px}
+.studio-button{background:var(--panel2);color:white;border:1px solid var(--border);border-radius:10px;padding:13px 9px;text-align:left;min-height:67px}
+.studio-button:hover,.studio-button.active{border-color:var(--gold);background:#29200e}
+.studio-button strong{display:block;color:var(--gold);font-size:14px}.studio-button small{display:block;color:var(--muted);font-size:11px;margin-top:3px}
+label{display:block;font-weight:bold;margin:14px 0 7px;font-size:14px}
+input,textarea{width:100%;background:#090909;color:white;border:1px solid var(--border);border-radius:9px;padding:13px;outline:none}
+input:focus,textarea:focus{border-color:var(--gold)}textarea{min-height:130px;resize:vertical}
+.button-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:15px}
+.btn{border:0;border-radius:9px;padding:12px 18px;font-weight:bold}
+.btn-primary{background:var(--gold);color:#111}.btn-secondary{background:#252525;color:white;border:1px solid var(--border)}
+.btn-danger{background:#351515;color:#ffb2b2;border:1px solid #713333}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.info{color:var(--muted);font-size:12px;margin-top:10px}
+.notice{border:1px solid #59451c;background:#1c170b;color:#f2d58d;border-radius:9px;padding:12px;margin-top:13px;font-size:13px}
+.status{margin-top:13px;padding:12px;border-radius:9px;display:none;white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px}
+.status.show{display:block}.status.error{background:#2a1111;border:1px solid #713333;color:#ffb2b2}
+.status.success{background:#102318;border:1px solid #285c3c;color:#a5f0bd}
+.status.waiting{background:#211b0d;border:1px solid #6b5420;color:#f5d98c}
+.output-box{background:#090909;border:1px solid var(--border);border-radius:10px;padding:15px;min-height:100px;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.7}
+.output-box:empty:before{content:"Your AI response will appear here.";color:#777}
+.history-item{padding:13px;background:#181818;border:1px solid var(--border);border-radius:10px;margin-top:12px;overflow-wrap:anywhere}
+.history-item strong{color:var(--gold);display:block;margin-bottom:4px}
+.history-date,.muted{color:var(--muted);font-size:12px}.history-preview{color:#ddd;white-space:pre-wrap;font-size:13px;max-height:90px;overflow:hidden}
+.history-actions{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.history-actions .btn{padding:8px 13px;font-size:12px}
+footer{text-align:center;color:#777;font-size:12px;padding:25px 12px;border-top:1px solid var(--border)}
+.hidden{display:none!important}
+.gate{position:fixed;inset:0;z-index:1000;background:rgba(5,5,5,.98);display:flex;align-items:center;justify-content:center;padding:18px;overflow:auto}
+.gate-card{width:100%;max-width:470px;background:#111;border:1px solid #59451c;border-radius:16px;padding:22px}
+.gate-card h2{color:var(--gold);margin-bottom:8px}.gate-card p{color:var(--muted);font-size:13px;margin-bottom:12px}
+.gate-card .btn{margin-top:12px}.gate-tabs{display:flex;gap:8px;margin:15px 0}
+.gate-tabs button{flex:1}.account-line{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.account-line span{color:var(--muted);font-size:12px;overflow-wrap:anywhere}
+#turnstile-widget{margin-top:12px;min-height:65px;display:flex;justify-content:center}
 @media(max-width:500px){header{padding:14px 11px}.logo{font-size:17px}main{padding:14px 11px 35px}.panel{padding:14px}.button-row>.btn{width:100%}.history-actions .btn{width:auto;flex:1}}
 </style>
 </head>
 <body>
 <header><div class="header-inner"><div class="logo">MEGA <span>CREATOR AI</span></div><div class="header-status">CREATIVE STUDIO</div></div></header>
 
-<!-- Access is blocked until Turnstile and account checks pass. -->
 <div id="securityGate" class="gate">
-  <div class="gate-card">
-    <h2>Human Verification</h2>
-    <p>Complete this security check before accessing MEGA CREATOR AI. A successful verification lasts up to 24 hours.</p>
-    <div id="turnstile-widget"></div>
-    <div id="securityStatus" class="status"></div>
-  </div>
+ <div class="gate-card">
+  <h2>Human Verification</h2>
+  <p>Complete this security check before accessing MEGA CREATOR AI. A successful verification lasts up to 24 hours.</p>
+  <div id="turnstile-widget"></div>
+  <div id="securityStatus" class="status"></div>
+ </div>
 </div>
 
 <div id="accountGate" class="gate hidden">
-  <div class="gate-card">
-    <h2>Welcome to MEGA CREATOR AI</h2>
-    <p>Use your email address to create an account or sign in. Email confirmation is required.</p>
-    <div class="gate-tabs">
-      <button id="showLogin" class="btn btn-primary" type="button">Sign In</button>
-      <button id="showSignup" class="btn btn-secondary" type="button">Create Account</button>
-    </div>
-    <form id="accountForm">
-      <label for="accountEmail">Email address</label>
-      <input id="accountEmail" type="email" autocomplete="email" required maxlength="254" placeholder="you@example.com">
-      <label for="accountPassword">Password</label>
-      <input id="accountPassword" type="password" autocomplete="current-password" minlength="8" required placeholder="At least 8 characters">
-      <div id="displayNameWrap" class="hidden">
-        <label for="displayName">Display name (optional)</label>
-        <input id="displayName" type="text" maxlength="80" autocomplete="name" placeholder="Your name">
-      </div>
-      <button id="accountSubmit" class="btn btn-primary" type="submit">Sign In</button>
-    </form>
-    <div class="button-row">
-      <button id="forgotPassword" class="btn btn-secondary" type="button">Forgot password?</button>
-    </div>
-    <div id="accountStatus" class="status"></div>
-    <p class="info">AI generation is switched OFF during setup and testing. Phone registration will be added later.</p>
+ <div class="gate-card">
+  <h2>Welcome to MEGA CREATOR AI</h2>
+  <p>Use your email address to create an account or sign in. Email confirmation is required.</p>
+  <div class="gate-tabs">
+   <button id="showLogin" class="btn btn-primary" type="button">Sign In</button>
+   <button id="showSignup" class="btn btn-secondary" type="button">Create Account</button>
   </div>
+  <form id="accountForm">
+   <label for="accountEmail">Email address</label>
+   <input id="accountEmail" type="email" autocomplete="email" required maxlength="254" placeholder="you@example.com">
+   <label for="accountPassword">Password</label>
+   <input id="accountPassword" type="password" autocomplete="current-password" minlength="8" required placeholder="At least 8 characters">
+   <div id="displayNameWrap" class="hidden"><label for="displayName">Display name (optional)</label><input id="displayName" type="text" maxlength="80" autocomplete="name" placeholder="Your name"></div>
+   <button id="accountSubmit" class="btn btn-primary" type="submit">Sign In</button>
+  </form>
+  <div class="button-row"><button id="forgotPassword" class="btn btn-secondary" type="button">Forgot password?</button></div>
+  <div id="accountStatus" class="status"></div>
+  <p class="info">AI generation is switched OFF during setup and testing. Phone registration will be added later.</p>
+ </div>
 </div>
 
 <main id="appMain" class="hidden">
-<section class="hero"><div class="badge">YOUR WORLDWIDE CREATIVE STUDIO</div><h1>Bring Your <span style="color:var(--gold)">Ideas</span> to Life</h1><p>Create videos, films, stories, children's content, images, voiceovers and social media content from one creative workspace.</p></section>
-<section class="panel">
-  <div class="account-line"><h2 class="section-title" style="margin:0">Your Account</h2><span id="signedInEmail"></span><button id="signOutButton" class="btn btn-secondary" type="button">Sign Out</button></div>
-  <p class="info">Your saved projects and history are linked to your signed-in account.</p>
-</section>
-<section class="panel"><h2 class="section-title">01. <span>Choose Your Studio</span></h2><div class="studio-grid" id="studioGrid">
-<button class="studio-button active" data-studio="general"><strong>All-in-One</strong><small>All creative requests</small></button>
-<button class="studio-button" data-studio="movies"><strong>Movies & Films</strong><small>Short and full films</small></button>
-<button class="studio-button" data-studio="stories"><strong>Stories</strong><small>Creative storytelling</small></button>
-<button class="studio-button" data-studio="drama"><strong>Drama</strong><small>Drama and series</small></button>
-<button class="studio-button" data-studio="children"><strong>Children</strong><small>Cartoons and learning</small></button>
-<button class="studio-button" data-studio="nursery"><strong>Nursery Rhymes</strong><small>Songs and animations</small></button>
-<button class="studio-button" data-studio="social"><strong>Social Media</strong><small>Posts and captions</small></button>
-<button class="studio-button" data-studio="images"><strong>Image Studio</strong><small>Images and graphics</small></button>
-<button class="studio-button" data-studio="video"><strong>Video Studio</strong><small>Video concepts and scenes</small></button>
-<button class="studio-button" data-studio="voice"><strong>Voice Studio</strong><small>Voice and audio scripts</small></button>
-</div><p class="info" id="studioDescription">All-in-One: Tell the AI what you want to create.</p></section>
-<section class="panel"><h2 class="section-title">02. <span>Talk to Your Creative AI</span></h2><p class="info">Explain your idea naturally. The AI can help develop it and respond to your corrections.</p>
-<label for="userMessage">What would you like to create?</label><textarea id="userMessage" maxlength="1000" placeholder="Describe your idea and what you want the AI to do..."></textarea>
-<div class="button-row"><button class="btn btn-primary" id="talkButton">Talk to AI</button><button class="btn btn-secondary" id="clearMessageButton">Clear</button></div><div id="conversationStatus" class="status"></div><label>AI Conversation</label><div id="conversationOutput" class="output-box"></div></section>
-<section class="panel"><h2 class="section-title">03. <span>Create Your Content</span></h2><p class="info">Describe the content you want the creative process to produce.</p>
-<label for="creationMessage">What should the AI create?</label><textarea id="creationMessage" maxlength="1000" placeholder="Describe the content you want produced..."></textarea>
-<div class="button-row"><button class="btn btn-primary" id="createButton">Create Content</button><button class="btn btn-secondary" id="copyButton">Copy Result</button></div><div id="creationStatus" class="status"></div><label>Creative Result</label><div id="creationOutput" class="output-box"></div></section>
-<section class="panel"><h2 class="section-title">04. <span>Private Creative History</span></h2><p class="info">History is saved to your signed-in Supabase account and protected by database row-level security.</p><div id="historyStatus" class="status"></div><div id="historyOutput"><p class="muted">Loading your history…</p></div></section>
-<section class="panel"><h2 class="section-title">05. <span>Generation Status</span></h2><div class="notice">AI generation is currently switched OFF. No paid AI requests will be made while testing.</div><p class="info">Never place API keys or secret credentials in this page.</p></section>
+ <section class="hero"><div class="badge">YOUR WORLDWIDE CREATIVE STUDIO</div><h1>Bring Your <span>Ideas</span> to Life</h1><p>Create videos, films, stories, children's content, images, voiceovers and social media content from one creative workspace.</p></section>
+ <section class="panel"><div class="account-line"><h2 class="section-title" style="margin:0">Your Account</h2><span id="signedInEmail"></span><button id="signOutButton" class="btn btn-secondary" type="button">Sign Out</button></div><p class="info">Your saved projects and history are linked to your signed-in account.</p></section>
+ <section class="panel"><h2 class="section-title">01. <span>Choose Your Studio</span></h2><div class="studio-grid" id="studioGrid">
+  <button class="studio-button active" data-studio="general"><strong>All-in-One</strong><small>All creative requests</small></button>
+  <button class="studio-button" data-studio="movies"><strong>Movies & Films</strong><small>Short and full films</small></button>
+  <button class="studio-button" data-studio="stories"><strong>Stories</strong><small>Creative storytelling</small></button>
+  <button class="studio-button" data-studio="drama"><strong>Drama</strong><small>Drama and series</small></button>
+  <button class="studio-button" data-studio="children"><strong>Children</strong><small>Cartoons and learning</small></button>
+  <button class="studio-button" data-studio="nursery"><strong>Nursery Rhymes</strong><small>Songs and animations</small></button>
+  <button class="studio-button" data-studio="social"><strong>Social Media</strong><small>Posts and captions</small></button>
+  <button class="studio-button" data-studio="images"><strong>Image Studio</strong><small>Images and graphics</small></button>
+  <button class="studio-button" data-studio="video"><strong>Video Studio</strong><small>Video concepts and scenes</small></button>
+  <button class="studio-button" data-studio="voice"><strong>Voice Studio</strong><small>Voice and audio scripts</small></button>
+ </div><p class="info" id="studioDescription">All-in-One: Tell the AI what you want to create.</p></section>
+ <section class="panel"><h2 class="section-title">02. <span>Talk to Your Creative AI</span></h2><p class="info">Explain your idea naturally. The AI can help develop it and respond to your corrections.</p>
+  <label for="userMessage">What would you like to create?</label><textarea id="userMessage" maxlength="1000" placeholder="Describe your idea and what you want the AI to do..."></textarea>
+  <div class="button-row"><button class="btn btn-primary" id="talkButton" type="button">Talk to AI</button><button class="btn btn-secondary" id="clearMessageButton" type="button">Clear</button></div>
+  <div id="conversationStatus" class="status"></div><label>AI Conversation</label><div id="conversationOutput" class="output-box"></div>
+ </section>
+ <section class="panel"><h2 class="section-title">03. <span>Create Your Content</span></h2><p class="info">Describe the content you want the creative process to produce.</p>
+  <label for="creationMessage">What should the AI create?</label><textarea id="creationMessage" maxlength="1000" placeholder="Describe the content you want produced..."></textarea>
+  <div class="button-row"><button class="btn btn-primary" id="createButton" type="button">Create Content</button><button class="btn btn-secondary" id="copyButton" type="button">Copy Result</button></div>
+  <div id="creationStatus" class="status"></div><label>Creative Result</label><div id="creationOutput" class="output-box"></div>
+ </section>
+ <section class="panel"><h2 class="section-title">04. <span>Private Creative History</span></h2><p class="info">History is saved to your signed-in Supabase account and protected by database row-level security.</p><div id="historyStatus" class="status"></div><div id="historyOutput"><p class="muted">Loading your history…</p></div></section>
+ <section class="panel"><h2 class="section-title">05. <span>Generation Status</span></h2><div class="notice">AI generation is currently switched OFF. No paid AI requests will be made while testing.</div><p class="info">Never place API keys or secret credentials in this page.</p></section>
 </main>
 <footer>MEGA CREATOR AI<br>Your ideas. Your creativity. Your world.</footer>
 
 <script>
 "use strict";
 
-/* Public browser configuration only. Never place a Supabase secret key here. */
-const CONFIG = {
-  supabaseUrl: "https://hjxtmftigcwbdbklluxy.supabase.co",
-  supabasePublishableKey: "sb_publishable_70o6xcO3X3t9boSzAO-log_ErdRBv7W",
-  workerUrl: "https://mega-creator-ai-api.michaellife456.workers.dev",
-  turnstileSiteKey: "0x4AAAAAAHA5WeZdObiBK4_K",
-  sessionStorageKey: "mega_creator_ai_verified_session",
-  maxMessageLength: 1000,
-  maxHistoryLength: 10000,
-  historyLimit: 50
+/* Public browser configuration. Secret credentials belong only in the Worker. */
+const CONFIG={
+ supabaseUrl:"https://hjxtmftigcwbdbklluxy.supabase.co",
+ supabasePublishableKey:"sb_publishable_70o6xcO3X3t9boSzAO-log_ErdRBv7W",
+ workerUrl:"https://mega-creator-ai-api.michaellife456.workers.dev",
+ turnstileSiteKey:"0x4AAAAAAHA5WeZdObiBK4_K",
+ sessionStorageKey:"mega_creator_ai_verified_session",
+ maxMessageLength:1000,
+ maxHistoryLength:10000,
+ historyLimit:50
 };
 
-const supabase = window.supabase.createClient(CONFIG.supabaseUrl, CONFIG.supabasePublishableKey);
-const $ = id => document.getElementById(id);
-const state = {studio:"general",busy:false,turnstileId:null,turnstileRendered:false,turnstileLoading:false,turnstileWaitTimer:null,securityToken:null,history:[],accountMode:"login"};
-const studioDescriptions = {
- general:"All-in-One: Tell the AI what you want to create.",movies:"Movies & Films: Develop film ideas, scripts and scenes.",stories:"Stories: Develop original stories and storytelling content.",drama:"Drama: Create drama scripts, episodes and scenes.",children:"Children: Create children's stories, cartoons and educational content.",nursery:"Nursery Rhymes: Develop children's songs, lyrics and animation plans.",social:"Social Media: Create posts, captions, quotes and promotional content.",images:"Image Studio: Develop image ideas and image-generation instructions.",video:"Video Studio: Develop video concepts, scripts and scene plans.",voice:"Voice Studio: Develop narration, voiceover and audio scripts."
+const $=id=>document.getElementById(id);
+const state={studio:"general",busy:false,turnstileId:null,turnstileRendered:false,turnstileLoading:false,turnstileWaitTimer:null,securityToken:null,history:[],accountMode:"login",turnstileApiReady:false};
+let supabaseClient=null;
+
+const studioDescriptions={
+ general:"All-in-One: Tell the AI what you want to create.",
+ movies:"Movies & Films: Develop film ideas, scripts and scenes.",
+ stories:"Stories: Develop original stories and storytelling content.",
+ drama:"Drama: Create drama scripts, episodes and scenes.",
+ children:"Children: Create children's stories, cartoons and educational content.",
+ nursery:"Nursery Rhymes: Develop children's songs, lyrics and animation plans.",
+ social:"Social Media: Create posts, captions, quotes and promotional content.",
+ images:"Image Studio: Develop image ideas and image-generation instructions.",
+ video:"Video Studio: Develop video concepts, scripts and scene plans.",
+ voice:"Voice Studio: Develop narration, voiceover and audio scripts."
 };
-function status(id,message,type="waiting"){const el=$(id);el.textContent=message;el.className="status show "+type;}
-function clearStatus(id){$(id).textContent="";$(id).className="status";}
-function savedSecuritySession(){
- try{const x=JSON.parse(localStorage.getItem(CONFIG.sessionStorageKey)||"null");if(x&&typeof x.token==="string"&&Number(x.expiresAt)>Math.floor(Date.now()/1000))return x;}catch(e){}
- localStorage.removeItem(CONFIG.sessionStorageKey);return null;
+
+function status(id,message,type="waiting"){
+ const el=$(id);el.textContent=message;el.className="status show "+type;
 }
-function showAccountGate(){ $("securityGate").classList.add("hidden");$("accountGate").classList.remove("hidden");$("appMain").classList.add("hidden"); }
-function showApp(user){$("securityGate").classList.add("hidden");$("accountGate").classList.add("hidden");$("appMain").classList.remove("hidden");$("signedInEmail").textContent=user.email||"";loadHistory();}
-function showSecurityGate(){ $("securityGate").classList.remove("hidden");$("accountGate").classList.add("hidden");$("appMain").classList.add("hidden");renderTurnstile();}
-function renderTurnstile(){
- if(state.turnstileRendered || state.turnstileLoading)return;
+function clearStatus(id){$(id).textContent="";$(id).className="status";}
+function isConfirmed(user){return !!(user&&(user.email_confirmed_at||user.confirmed_at));}
 
+function savedSecuritySession(){
+ try{
+  const x=JSON.parse(localStorage.getItem(CONFIG.sessionStorageKey)||"null");
+  if(x&&typeof x.token==="string"&&Number(x.expiresAt)>Math.floor(Date.now()/1000))return x;
+ }catch(e){}
+ localStorage.removeItem(CONFIG.sessionStorageKey);
+ return null;
+}
+
+function showAccountGate(){
+ $("securityGate").classList.add("hidden");
+ $("accountGate").classList.remove("hidden");
+ $("appMain").classList.add("hidden");
+}
+function showApp(user){
+ $("securityGate").classList.add("hidden");
+ $("accountGate").classList.add("hidden");
+ $("appMain").classList.remove("hidden");
+ $("signedInEmail").textContent=user.email||"";
+ loadHistory();
+}
+function showSecurityGate(){
+ $("securityGate").classList.remove("hidden");
+ $("accountGate").classList.add("hidden");
+ $("appMain").classList.add("hidden");
+ renderTurnstile();
+}
+
+/* Called by Cloudflare's onload=onTurnstileLoad query parameter. */
+window.onTurnstileLoad=function(){
+ state.turnstileApiReady=true;
+ renderTurnstile();
+};
+
+function renderTurnstile(){
+ if(state.turnstileRendered||state.turnstileLoading)return;
  const widget=$("turnstile-widget");
  if(!widget){
-  status("securityStatus","Security verification area is missing. Please refresh the page.","error");
+  status("securityStatus","Security verification area is missing. Refresh the page.","error");
   return;
  }
-
- if(!window.turnstile){
+ if(!window.turnstile||!state.turnstileApiReady){
+  status("securityStatus","Loading Cloudflare security verification…");
   if(!state.turnstileWaitTimer){
-   status("securityStatus","Loading security verification…");
    state.turnstileWaitTimer=setTimeout(()=>{
     state.turnstileWaitTimer=null;
     if(!window.turnstile){
-     status("securityStatus","Cloudflare verification did not load. Check your connection and refresh the page.","error");
+     status("securityStatus","Cloudflare verification could not load. Check your connection, browser content blockers and hostname settings, then refresh.","error");
     }else{
+     state.turnstileApiReady=true;
      renderTurnstile();
     }
-   },10000);
+   },15000);
   }
   return;
  }
-
- if(state.turnstileWaitTimer){
-  clearTimeout(state.turnstileWaitTimer);
-  state.turnstileWaitTimer=null;
- }
-
+ if(state.turnstileWaitTimer){clearTimeout(state.turnstileWaitTimer);state.turnstileWaitTimer=null;}
  state.turnstileLoading=true;
- status("securityStatus","Loading security verification…");
-
+ status("securityStatus","Initializing security verification…");
  try{
-  widget.innerHTML="";
-  const widgetId=window.turnstile.render(widget,{
-   sitekey:CONFIG.turnstileSiteKey,
-   theme:"dark",
-   callback:completeVerification,
-   "expired-callback":()=>{
-    status("securityStatus","Verification expired. Please complete it again.","error");
-   },
-   "timeout-callback":()=>{
-    status("securityStatus","Verification timed out. Please try again.","error");
-   },
-   "error-callback":()=>{
+  window.turnstile.ready(()=>{
+   try{
+    if(state.turnstileRendered)return;
+    widget.replaceChildren();
+    const id=window.turnstile.render(widget,{
+     sitekey:CONFIG.turnstileSiteKey,
+     theme:"dark",
+     callback:completeVerification,
+     "expired-callback":()=>{
+      state.securityToken=null;
+      status("securityStatus","Verification expired. Please complete it again.","error");
+     },
+     "timeout-callback":()=>{
+      status("securityStatus","Verification timed out. Please try again.","error");
+     },
+     "error-callback":()=>{
+      state.turnstileRendered=false;
+      state.turnstileId=null;
+      status("securityStatus","Cloudflare verification encountered an error. Check your connection and refresh the page.","error");
+     }
+    });
+    if(typeof id!=="string"||!id)throw new Error("Cloudflare did not return a widget ID.");
+    state.turnstileId=id;
+    state.turnstileRendered=true;
+    status("securityStatus","Complete the security check to continue.");
+   }catch(err){
     state.turnstileRendered=false;
-    state.turnstileLoading=false;
     state.turnstileId=null;
-    status("securityStatus","Cloudflare verification could not complete. Please refresh and try again.","error");
+    status("securityStatus","Could not display verification: "+(err.message||"Unknown error"),"error");
+   }finally{
+    state.turnstileLoading=false;
    }
   });
-
-  if(typeof widgetId!=="string" || !widgetId){
-   throw new Error("Cloudflare did not return a verification widget ID.");
-  }
-
-  state.turnstileId=widgetId;
-  state.turnstileRendered=true;
-  status("securityStatus","Complete the security check to continue.");
- }catch(e){
-  state.turnstileId=null;
-  state.turnstileRendered=false;
-  status("securityStatus","Could not display security verification. Please refresh the page and try again.","error");
- }finally{
+ }catch(err){
   state.turnstileLoading=false;
+  status("securityStatus","Cloudflare initialization failed. Refresh and try again.","error");
  }
 }
+
 async function completeVerification(turnstileToken){
  status("securityStatus","Checking your verification…");
  try{
-  const r=await fetch(CONFIG.workerUrl+"/api/verify",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({turnstileToken})});
-  const d=await r.json();if(!r.ok||!d.success||!d.sessionToken||!d.expiresAt)throw new Error(d.message||d.error||"Verification failed.");
-  localStorage.setItem(CONFIG.sessionStorageKey,JSON.stringify({token:d.sessionToken,expiresAt:d.expiresAt}));
-  state.securityToken=d.sessionToken;showAccountGate();
- }catch(e){status("securityStatus",e.message||"Verification failed. Please try again.","error");if(window.turnstile&&state.turnstileId!==null)window.turnstile.reset(state.turnstileId);}
+  const response=await fetch(CONFIG.workerUrl+"/api/verify",{
+   method:"POST",
+   headers:{"Content-Type":"application/json"},
+   body:JSON.stringify({turnstileToken})
+  });
+  let data;
+  try{data=await response.json();}catch(e){throw new Error("The verification server returned an invalid response.");}
+  if(!response.ok||!data.success||!data.sessionToken||!data.expiresAt){
+   throw new Error(data.message||data.error||"Verification failed. Please try again.");
+  }
+  localStorage.setItem(CONFIG.sessionStorageKey,JSON.stringify({token:data.sessionToken,expiresAt:data.expiresAt}));
+  state.securityToken=data.sessionToken;
+  showAccountGate();
+ }catch(err){
+  status("securityStatus",err.message||"Verification failed. Please try again.","error");
+  if(window.turnstile&&state.turnstileId!==null){
+   try{window.turnstile.reset(state.turnstileId);}catch(e){}
+  }
+ }
 }
-function selectStudio(name){if(!studioDescriptions[name])return;state.studio=name;document.querySelectorAll(".studio-button").forEach(b=>b.classList.toggle("active",b.dataset.studio===name));$("studioDescription").textContent=studioDescriptions[name];}
-document.querySelectorAll(".studio-button").forEach(b=>b.addEventListener("click",()=>selectStudio(b.dataset.studio)));
-function setAccountMode(mode){state.accountMode=mode;const signup=mode==="signup";$("showLogin").className="btn "+(!signup?"btn-primary":"btn-secondary");$("showSignup").className="btn "+(signup?"btn-primary":"btn-secondary");$("displayNameWrap").classList.toggle("hidden",!signup);$("accountPassword").autocomplete=signup?"new-password":"current-password";$("accountSubmit").textContent=signup?"Create Account":"Sign In";$("forgotPassword").classList.toggle("hidden",signup);clearStatus("accountStatus");}
-$("showLogin").addEventListener("click",()=>setAccountMode("login"));$("showSignup").addEventListener("click",()=>setAccountMode("signup"));
-$("accountForm").addEventListener("submit",async e=>{
- e.preventDefault();const email=$("accountEmail").value.trim();const password=$("accountPassword").value;
+
+function selectStudio(name){
+ if(!studioDescriptions[name])return;
+ state.studio=name;
+ document.querySelectorAll(".studio-button").forEach(button=>button.classList.toggle("active",button.dataset.studio===name));
+ $("studioDescription").textContent=studioDescriptions[name];
+}
+document.querySelectorAll(".studio-button").forEach(button=>button.addEventListener("click",()=>selectStudio(button.dataset.studio)));
+
+function setAccountMode(mode){
+ state.accountMode=mode;
+ const signup=mode==="signup";
+ $("showLogin").className="btn "+(!signup?"btn-primary":"btn-secondary");
+ $("showSignup").className="btn "+(signup?"btn-primary":"btn-secondary");
+ $("displayNameWrap").classList.toggle("hidden",!signup);
+ $("accountPassword").autocomplete=signup?"new-password":"current-password";
+ $("accountSubmit").textContent=signup?"Create Account":"Sign In";
+ $("forgotPassword").classList.toggle("hidden",signup);
+ clearStatus("accountStatus");
+}
+$("showLogin").addEventListener("click",()=>setAccountMode("login"));
+$("showSignup").addEventListener("click",()=>setAccountMode("signup"));
+
+$("accountForm").addEventListener("submit",async event=>{
+ event.preventDefault();
+ const email=$("accountEmail").value.trim();
+ const password=$("accountPassword").value;
  if(password.length<8){status("accountStatus","Use a password with at least 8 characters.","error");return;}
  $("accountSubmit").disabled=true;
  try{
   if(state.accountMode==="signup"){
-   const {data,error}=await supabase.auth.signUp({email,password,options:{data:{display_name:$("displayName").value.trim()},emailRedirectTo:location.href}});
+   const {data,error}=await supabaseClient.auth.signUp({
+    email,password,
+    options:{data:{display_name:$("displayName").value.trim()},emailRedirectTo:location.href}
+   });
    if(error)throw error;
-   if(data.session){status("accountStatus","Account created. Your email is verified and you are signed in.","success");await afterAuth(data.session.user);}
-   else status("accountStatus","Account created. Check your email and tap the confirmation link. Then return here and sign in.","success");
+   if(data.session&&isConfirmed(data.user)){
+    status("accountStatus","Account created and confirmed. Signing you in…","success");
+    await afterAuth(data.user);
+   }else{
+    status("accountStatus","Account created. Check your email and tap the confirmation link. Then return here and sign in.","success");
+   }
   }else{
-   const {data,error}=await supabase.auth.signInWithPassword({email,password});if(error)throw error;
-   if(!data.user.email_confirmed_at&&!data.user.confirmed_at){await supabase.auth.signOut();throw new Error("Please confirm your email address before signing in.");}
+   const {data,error}=await supabaseClient.auth.signInWithPassword({email,password});
+   if(error)throw error;
+   if(!isConfirmed(data.user)){
+    await supabaseClient.auth.signOut();
+    throw new Error("Please confirm your email address before signing in.");
+   }
    await afterAuth(data.user);
   }
  }catch(err){status("accountStatus",err.message||"Account request failed.","error");}
  finally{$("accountSubmit").disabled=false;}
 });
+
 $("forgotPassword").addEventListener("click",async()=>{
- const email=$("accountEmail").value.trim();if(!email){status("accountStatus","Enter your email address first.","error");return;}
- try{const {error}=await supabase.auth.resetPasswordForEmail(email,{redirectTo:location.href});if(error)throw error;status("accountStatus","If the address is registered, a password-reset email has been sent. Check your inbox.","success");}
- catch(e){status("accountStatus",e.message,"error");}
+ const email=$("accountEmail").value.trim();
+ if(!email){status("accountStatus","Enter your email address first.","error");return;}
+ try{
+  const {error}=await supabaseClient.auth.resetPasswordForEmail(email,{redirectTo:location.href});
+  if(error)throw error;
+  status("accountStatus","If the address is registered, a password-reset email has been sent. Check your inbox.","success");
+ }catch(err){status("accountStatus",err.message||"Password reset failed.","error");}
 });
+
 async function afterAuth(user){
- if(!user||(!user.email_confirmed_at&&!user.confirmed_at)){await supabase.auth.signOut();showAccountGate();status("accountStatus","Please confirm your email before using the studio.","error");return;}
+ if(!isConfirmed(user)){
+  await supabaseClient.auth.signOut();
+  showAccountGate();
+  status("accountStatus","Please confirm your email before using the studio.","error");
+  return;
+ }
  showApp(user);
 }
+
 $("signOutButton").addEventListener("click",async()=>{
- $("appMain").classList.add("hidden");$("conversationOutput").textContent="";$("creationOutput").textContent="";state.history=[];$("historyOutput").replaceChildren();
- const {error}=await supabase.auth.signOut();if(error)status("accountStatus",error.message,"error");showAccountGate();setAccountMode("login");
+ $("appMain").classList.add("hidden");
+ $("conversationOutput").textContent="";
+ $("creationOutput").textContent="";
+ state.history=[];
+ $("historyOutput").replaceChildren();
+ const {error}=await supabaseClient.auth.signOut();
+ if(error)status("accountStatus",error.message,"error");
+ showAccountGate();
+ setAccountMode("login");
 });
-async function currentSession(){const {data,error}=await supabase.auth.getSession();if(error)throw error;return data.session;}
-async function ensureSecurityToken(){
- let s=savedSecuritySession();if(s)return s.token;
+
+async function currentSession(){
+ const {data,error}=await supabaseClient.auth.getSession();
+ if(error)throw error;
+ return data.session;
+}
+function ensureSecurityToken(){
+ const saved=savedSecuritySession();
+ if(saved)return saved.token;
+ localStorage.removeItem(CONFIG.sessionStorageKey);
  showSecurityGate();
- throw new Error("Please complete human verification, then try again.");
+ throw new Error("Your security verification has expired. Complete the human verification again.");
 }
 async function workerRequest(endpoint,payload){
- const session=await currentSession();if(!session)throw new Error("Please sign in again.");
- if(!session.user.email_confirmed_at&&!session.user.confirmed_at)throw new Error("Please confirm your email before continuing.");
- const securityToken=await ensureSecurityToken();
- const r=await fetch(CONFIG.workerUrl+endpoint,{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+session.access_token},body:JSON.stringify({...payload,sessionToken:securityToken})});
- let d;try{d=await r.json();}catch(e){throw new Error("The server returned an invalid response.");}
- if(!r.ok||d.success===false){if(d.disabled)throw new Error("AI generation is OFF during testing. No paid AI request was made.");if(r.status===401)throw new Error("Your login session may have expired. Sign out and sign in again.");throw new Error(d.error||d.message||"The request failed.");}
- if(typeof d.content!=="string")throw new Error("The server did not return creative text.");return d.content;
+ const session=await currentSession();
+ if(!session||!isConfirmed(session.user))throw new Error("Please sign in with a confirmed email address.");
+ const securityToken=ensureSecurityToken();
+ const response=await fetch(CONFIG.workerUrl+endpoint,{
+  method:"POST",
+  headers:{"Content-Type":"application/json","Authorization":"Bearer "+session.access_token},
+  body:JSON.stringify({...payload,sessionToken:securityToken})
+ });
+ let data;
+ try{data=await response.json();}catch(e){throw new Error("The server returned an invalid response.");}
+ if(!response.ok||data.success===false){
+  if(data.disabled)throw new Error("AI generation is OFF during testing. No paid AI request was made.");
+  if(response.status===401)throw new Error("Your login or verification session may have expired. Sign in and verify again.");
+  throw new Error(data.error||data.message||"The request failed.");
+ }
+ if(typeof data.content!=="string")throw new Error("The server did not return creative text.");
+ return data.content;
 }
-function setBusy(v){state.busy=v;$("talkButton").disabled=v;$("createButton").disabled=v;$("talkButton").textContent=v?"Please wait…":"Talk to AI";$("createButton").textContent=v?"Please wait…":"Create Content";}
-function getMessage(id){const x=$(id).value.trim();if(!x)throw new Error("Please describe what you want to create.");if(x.length>CONFIG.maxMessageLength)throw new Error("Your message is too long.");return x;}
+function setBusy(value){
+ state.busy=value;
+ $("talkButton").disabled=value;
+ $("createButton").disabled=value;
+ $("talkButton").textContent=value?"Please wait…":"Talk to AI";
+ $("createButton").textContent=value?"Please wait…":"Create Content";
+}
+function getMessage(id){
+ const value=$(id).value.trim();
+ if(!value)throw new Error("Please describe what you want to create.");
+ if(value.length>CONFIG.maxMessageLength)throw new Error("Your message is too long.");
+ return value;
+}
+
 async function createHistory(title,content,type){
- const session=await currentSession();if(!session)throw new Error("Please sign in again.");
- const row={user_id:session.user.id,title,studio:state.studio,content:(type==="conversation"?"[Conversation]\n":"[Creation]\n")+content};
- const {error}=await supabase.from("creative_history").insert(row);if(error)throw new Error("The response arrived, but history could not be saved: "+error.message);
+ const session=await currentSession();
+ if(!session)throw new Error("Please sign in again.");
+ const row={
+  user_id:session.user.id,
+  title,
+  studio:state.studio,
+  content:(type==="conversation"?"[Conversation]\n":"[Creation]\n")+content
+ };
+ const {error}=await supabaseClient.from("creative_history").insert(row);
+ if(error)throw new Error("The response arrived, but history could not be saved: "+error.message);
  await loadHistory();
 }
 async function loadHistory(){
- const session=await currentSession();if(!session)return;
+ const session=await currentSession();
+ if(!session)return;
  $("historyOutput").textContent="Loading your private history…";
- const {data,error}=await supabase.from("creative_history").select("id,title,studio,content,created_at").eq("user_id",session.user.id).order("created_at",{ascending:false}).limit(CONFIG.historyLimit);
+ const {data,error}=await supabaseClient.from("creative_history")
+  .select("id,title,studio,content,created_at")
+  .eq("user_id",session.user.id)
+  .order("created_at",{ascending:false})
+  .limit(CONFIG.historyLimit);
  if(error){$("historyOutput").textContent="Could not load history: "+error.message;return;}
- state.history=data||[];renderHistory();
+ state.history=data||[];
+ renderHistory();
 }
 function renderHistory(){
- const root=$("historyOutput");root.replaceChildren();
- if(!state.history.length){const p=document.createElement("p");p.className="muted";p.textContent="No saved creations yet.";root.appendChild(p);return;}
+ const root=$("historyOutput");
+ root.replaceChildren();
+ if(!state.history.length){
+  const paragraph=document.createElement("p");
+  paragraph.className="muted";
+  paragraph.textContent="No saved creations yet.";
+  root.appendChild(paragraph);
+  return;
+ }
  state.history.forEach(item=>{
   const box=document.createElement("div");box.className="history-item";
   const title=document.createElement("strong");title.textContent=item.title||"Creative result";
-  const date=document.createElement("div");date.className="history-date";date.textContent=new Date(item.created_at).toLocaleString()+" · "+(item.studio||"general");
+  const date=document.createElement("div");date.className="history-date";
+  date.textContent=new Date(item.created_at).toLocaleString()+" · "+(item.studio||"general");
   const preview=document.createElement("div");preview.className="history-preview";preview.textContent=item.content||"";
   const actions=document.createElement("div");actions.className="history-actions";
-  const open=document.createElement("button");open.className="btn btn-secondary";open.textContent="Open";open.onclick=()=>{const content=item.content||"";if(content.startsWith("[Conversation]\n"))$("conversationOutput").textContent=content.slice(14);else $("creationOutput").textContent=content.replace(/^\[Creation\]\n/,"");};
-  const del=document.createElement("button");del.className="btn btn-danger";del.textContent="Delete";del.onclick=()=>deleteHistory(item.id);
+  const open=document.createElement("button");open.className="btn btn-secondary";open.type="button";open.textContent="Open";
+  open.addEventListener("click",()=>{
+   const content=item.content||"";
+   if(content.startsWith("[Conversation]\n"))$("conversationOutput").textContent=content.slice("[Conversation]\n".length);
+   else $("creationOutput").textContent=content.replace(/^\[Creation\]\n/,"");
+  });
+  const del=document.createElement("button");del.className="btn btn-danger";del.type="button";del.textContent="Delete";
+  del.addEventListener("click",()=>deleteHistory(item.id));
   actions.append(open,del);box.append(title,date,preview,actions);root.appendChild(box);
  });
 }
 async function deleteHistory(id){
  if(!confirm("Delete this saved history entry?"))return;
- const {error}=await supabase.from("creative_history").delete().eq("id",id);
+ const {error}=await supabaseClient.from("creative_history").delete().eq("id",id);
  if(error){status("historyStatus","Could not delete entry: "+error.message,"error");return;}
- status("historyStatus","History entry deleted.","success");await loadHistory();
+ status("historyStatus","History entry deleted.","success");
+ await loadHistory();
 }
 async function runCreative(kind){
- if(state.busy)return;const statusId=kind==="conversation"?"conversationStatus":"creationStatus";clearStatus(statusId);
+ if(state.busy)return;
+ const statusId=kind==="conversation"?"conversationStatus":"creationStatus";
+ clearStatus(statusId);
  try{
-  const message=getMessage(kind==="conversation"?"userMessage":"creationMessage");setBusy(true);status(statusId,"Sending your request…");
-  const content=await workerRequest(kind==="conversation"?"/api/conversation":"/api/create",{message,studio:state.studio,history:state.history.slice(0,10).map(x=>x.title+": "+x.content).join("\n\n").slice(0,CONFIG.maxHistoryLength)});
-  if(kind==="conversation")$("conversationOutput").textContent=content;else $("creationOutput").textContent=content;
-  try{await createHistory(kind==="conversation"?"Conversation":"Creative Production",content,kind);status(statusId,"Response received. Saved to your private account history.","success");}
-  catch(saveError){status(statusId,content+"\n\nNote: "+saveError.message,"error");}
- }catch(e){status(statusId,e.message||"Something went wrong.","error");}
+  const message=getMessage(kind==="conversation"?"userMessage":"creationMessage");
+  setBusy(true);status(statusId,"Sending your request…");
+  const content=await workerRequest(kind==="conversation"?"/api/conversation":"/api/create",{
+   message,
+   studio:state.studio,
+   history:state.history.slice(0,10).map(item=>item.title+": "+item.content).join("\n\n").slice(0,CONFIG.maxHistoryLength)
+  });
+  if(kind==="conversation")$("conversationOutput").textContent=content;
+  else $("creationOutput").textContent=content;
+  try{
+   await createHistory(kind==="conversation"?"Conversation":"Creative Production",content,kind);
+   status(statusId,"Response received. Saved to your private account history.","success");
+  }catch(saveError){
+   status(statusId,content+"\n\nNote: "+saveError.message,"error");
+  }
+ }catch(err){status(statusId,err.message||"Something went wrong.","error");}
  finally{setBusy(false);}
 }
 $("talkButton").addEventListener("click",()=>runCreative("conversation"));
 $("createButton").addEventListener("click",()=>runCreative("creation"));
-$("clearMessageButton").addEventListener("click",()=>{$("userMessage").value="";});
+$("clearMessageButton").addEventListener("click",()=>$("userMessage").value="");
 $("copyButton").addEventListener("click",async()=>{
- const text=$("creationOutput").textContent.trim();if(!text){status("creationStatus","There is no result to copy yet.","error");return;}
- try{await navigator.clipboard.writeText(text);status("creationStatus","Result copied.","success");}catch(e){status("creationStatus","Copy was blocked by your browser. Select and copy the text manually.","error");}
+ const text=$("creationOutput").textContent.trim();
+ if(!text){status("creationStatus","There is no result to copy yet.","error");return;}
+ try{
+  await navigator.clipboard.writeText(text);
+  status("creationStatus","Result copied.","success");
+ }catch(err){status("creationStatus","Copy was blocked by your browser. Select and copy the text manually.","error");}
 });
-supabase.auth.onAuthStateChange((event,session)=>{
- if(event==="SIGNED_OUT"){state.history=[];}
- if(session&&session.user&&$("accountGate").classList.contains("hidden")&&$("securityGate").classList.contains("hidden"))showApp(session.user);
-});
-(async function start(){
- const security=savedSecuritySession();
- if(!security){showSecurityGate();return;}
- state.securityToken=security.token;
- try{const session=await currentSession();if(session&&session.user.email_confirmed_at||session&&session.user.confirmed_at){showApp(session.user);}else{showAccountGate();}}
- catch(e){showAccountGate();status("accountStatus","Unable to check your sign-in. Please try again.","error");}
-})();
+
+async function start(){
+ try{
+  if(!window.supabase||!window.supabase.createClient){
+   throw new Error("Supabase library did not load. Check your connection and refresh.");
+  }
+  supabaseClient=window.supabase.createClient(CONFIG.supabaseUrl,CONFIG.supabasePublishableKey);
+  supabaseClient.auth.onAuthStateChange((event,session)=>{
+   if(event==="SIGNED_OUT")state.history=[];
+   if(session&&isConfirmed(session.user)&&$("accountGate").classList.contains("hidden")&&$("securityGate").classList.contains("hidden")){
+    showApp(session.user);
+   }
+  });
+  const security=savedSecuritySession();
+  if(!security){showSecurityGate();return;}
+  state.securityToken=security.token;
+  const {data,error}=await supabaseClient.auth.getSession();
+  if(error)throw error;
+  if(data.session&&isConfirmed(data.session.user))showApp(data.session.user);
+  else showAccountGate();
+ }catch(err){
+  showAccountGate();
+  status("accountStatus",err.message||"Unable to initialize the application. Please refresh.","error");
+ }
+}
+
+document.addEventListener("DOMContentLoaded",start);
 </script>
 </body>
 </html>
