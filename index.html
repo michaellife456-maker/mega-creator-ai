@@ -9,7 +9,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="preconnect" href="https://challenges.cloudflare.com">
 <link rel="preconnect" href="https://hjxtmftigcwbdbklluxy.supabase.co">
-<script  src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=onTurnstileLoad"></script>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=onTurnstileLoad"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 :root{--bg:#080808;--panel:#111;--panel2:#181818;--gold:#e9b949;--text:#f5f5f5;--muted:#aaa;--border:#303030}
@@ -60,6 +60,7 @@ footer{text-align:center;color:#777;font-size:12px;padding:25px 12px;border-top:
 .gate-tabs button{flex:1}.account-line{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .account-line span{color:var(--muted);font-size:12px;overflow-wrap:anywhere}
 #turnstile-widget{margin-top:12px;min-height:65px;display:flex;justify-content:center}
+.password-row{display:flex;gap:8px;align-items:stretch}.password-row input{min-width:0;flex:1}.password-toggle{margin-top:0!important;min-width:76px;padding:9px 12px}.gate-card #otpPanel,.gate-card #passwordResetPanel{margin-top:12px;padding-top:12px;border-top:1px solid var(--border)}.gate-card #otpPanel .btn,.gate-card #passwordResetPanel .btn{width:100%}
 @media(max-width:500px){header{padding:14px 11px}.logo{font-size:17px}main{padding:14px 11px 35px}.panel{padding:14px}.button-row>.btn{width:100%}.history-actions .btn{width:auto;flex:1}}
 </style>
 </head>
@@ -87,10 +88,26 @@ footer{text-align:center;color:#777;font-size:12px;padding:25px 12px;border-top:
    <label for="accountEmail">Email address</label>
    <input id="accountEmail" type="email" autocomplete="email" required maxlength="254" placeholder="you@example.com">
    <label for="accountPassword">Password</label>
-   <input id="accountPassword" type="password" autocomplete="current-password" minlength="8" required placeholder="At least 8 characters">
+   <div class="password-row"><input id="accountPassword" type="password" autocomplete="current-password" minlength="8" required placeholder="At least 8 characters"><button class="btn btn-secondary password-toggle" type="button" data-toggle-password="accountPassword" aria-label="Show password">Show</button></div>
+   <div id="confirmPasswordWrap" class="hidden"><label for="confirmPassword">Confirm password</label><div class="password-row"><input id="confirmPassword" type="password" autocomplete="new-password" minlength="8" placeholder="Enter the same password"><button class="btn btn-secondary password-toggle" type="button" data-toggle-password="confirmPassword" aria-label="Show confirm password">Show</button></div></div>
    <div id="displayNameWrap" class="hidden"><label for="displayName">Display name (optional)</label><input id="displayName" type="text" maxlength="80" autocomplete="name" placeholder="Your name"></div>
    <button id="accountSubmit" class="btn btn-primary" type="submit">Sign In</button>
   </form>
+  <div id="otpPanel" class="hidden">
+   <label for="emailOtp">Email verification code</label>
+   <input id="emailOtp" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="8" placeholder="Enter the code from your email">
+   <button id="verifyOtpButton" class="btn btn-primary" type="button">Verify Email Code</button>
+   <p class="info">Enter the code sent to your email. You do not need to open a confirmation link.</p>
+  </div>
+  <div id="passwordResetPanel" class="hidden">
+   <label for="recoveryOtp">Password reset code</label>
+   <input id="recoveryOtp" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="8" placeholder="Enter the code from your email">
+   <label for="newPassword">New password</label>
+   <div class="password-row"><input id="newPassword" type="password" minlength="8" autocomplete="new-password" placeholder="At least 8 characters"><button class="btn btn-secondary password-toggle" type="button" data-toggle-password="newPassword" aria-label="Show new password">Show</button></div>
+   <label for="confirmNewPassword">Confirm new password</label>
+   <div class="password-row"><input id="confirmNewPassword" type="password" minlength="8" autocomplete="new-password" placeholder="Enter the new password again"><button class="btn btn-secondary password-toggle" type="button" data-toggle-password="confirmNewPassword" aria-label="Show confirm password">Show</button></div>
+   <button id="resetPasswordButton" class="btn btn-primary" type="button">Verify Code & Change Password</button>
+  </div>
   <div class="button-row"><button id="forgotPassword" class="btn btn-secondary" type="button">Forgot password?</button></div>
   <div id="accountStatus" class="status"></div>
   <p class="info">AI generation is switched OFF during setup and testing. Phone registration will be added later.</p>
@@ -258,13 +275,9 @@ function renderTurnstile(){
     state.turnstileLoading=false;
    }
   });
-  }catch(err){
+ }catch(err){
   state.turnstileLoading=false;
-  status(
-   "securityStatus",
-   "Cloudflare initialization failed: "+(err.message||String(err)),
-   "error"
-  );
+  status("securityStatus","Cloudflare initialization failed. Refresh and try again.","error");
  }
 }
 
@@ -306,39 +319,54 @@ function setAccountMode(mode){
  $("showLogin").className="btn "+(!signup?"btn-primary":"btn-secondary");
  $("showSignup").className="btn "+(signup?"btn-primary":"btn-secondary");
  $("displayNameWrap").classList.toggle("hidden",!signup);
+ $("confirmPasswordWrap").classList.toggle("hidden",!signup);
  $("accountPassword").autocomplete=signup?"new-password":"current-password";
+ $("confirmPassword").required=signup;
  $("accountSubmit").textContent=signup?"Create Account":"Sign In";
  $("forgotPassword").classList.toggle("hidden",signup);
+ $("otpPanel").classList.add("hidden");
+ $("passwordResetPanel").classList.add("hidden");
  clearStatus("accountStatus");
 }
 $("showLogin").addEventListener("click",()=>setAccountMode("login"));
 $("showSignup").addEventListener("click",()=>setAccountMode("signup"));
+document.querySelectorAll("[data-toggle-password]").forEach(button=>{
+ button.addEventListener("click",()=>{
+  const input=$(button.dataset.togglePassword);
+  const showing=input.type==="password";
+  input.type=showing?"text":"password";
+  button.textContent=showing?"Hide":"Show";
+  button.setAttribute("aria-label",showing?"Hide password":"Show password");
+ });
+});
 
 $("accountForm").addEventListener("submit",async event=>{
  event.preventDefault();
  const email=$("accountEmail").value.trim();
  const password=$("accountPassword").value;
  if(password.length<8){status("accountStatus","Use a password with at least 8 characters.","error");return;}
+ if(state.accountMode==="signup"&&password!==$("confirmPassword").value){status("accountStatus","The passwords do not match. Please check them.","error");return;}
  $("accountSubmit").disabled=true;
  try{
   if(state.accountMode==="signup"){
    const {data,error}=await supabaseClient.auth.signUp({
     email,password,
-    options:{data:{display_name:$("displayName").value.trim()},emailRedirectTo:location.href}
+    options:{data:{display_name:$("displayName").value.trim()}}
    });
    if(error)throw error;
    if(data.session&&isConfirmed(data.user)){
     status("accountStatus","Account created and confirmed. Signing you in…","success");
     await afterAuth(data.user);
    }else{
-    status("accountStatus","Account created. Check your email and tap the confirmation link. Then return here and sign in.","success");
+    $("otpPanel").classList.remove("hidden");
+    status("accountStatus","A verification code has been sent to your email. Enter that code below to finish creating your account.","success");
    }
   }else{
    const {data,error}=await supabaseClient.auth.signInWithPassword({email,password});
    if(error)throw error;
    if(!isConfirmed(data.user)){
     await supabaseClient.auth.signOut();
-    throw new Error("Please confirm your email address before signing in.");
+    throw new Error("Your email is not verified yet. Create/verify your account using the email code first.");
    }
    await afterAuth(data.user);
   }
@@ -346,14 +374,52 @@ $("accountForm").addEventListener("submit",async event=>{
  finally{$("accountSubmit").disabled=false;}
 });
 
+$("verifyOtpButton").addEventListener("click",async()=>{
+ const email=$("accountEmail").value.trim();
+ const token=$("emailOtp").value.trim().replace(/\s/g,"");
+ if(!email||!token){status("accountStatus","Enter your email address and the code sent to it.","error");return;}
+ $("verifyOtpButton").disabled=true;
+ try{
+  const {data,error}=await supabaseClient.auth.verifyOtp({email,token,type:"signup"});
+  if(error)throw error;
+  if(!data.session||!isConfirmed(data.user))throw new Error("The code was accepted, but a confirmed sign-in session was not returned. Please sign in.");
+  status("accountStatus","Email verified successfully. Welcome to MEGA CREATOR AI!","success");
+  await afterAuth(data.user);
+ }catch(err){status("accountStatus",err.message||"Email code verification failed.","error");}
+ finally{$("verifyOtpButton").disabled=false;}
+});
+
 $("forgotPassword").addEventListener("click",async()=>{
  const email=$("accountEmail").value.trim();
  if(!email){status("accountStatus","Enter your email address first.","error");return;}
  try{
-  const {error}=await supabaseClient.auth.resetPasswordForEmail(email,{redirectTo:location.href});
+  const {error}=await supabaseClient.auth.resetPasswordForEmail(email);
   if(error)throw error;
-  status("accountStatus","If the address is registered, a password-reset email has been sent. Check your inbox.","success");
+  $("passwordResetPanel").classList.remove("hidden");
+  status("accountStatus","A password reset code has been sent if this email is registered. Enter the code and choose a new password below.","success");
+ }catch(err){status("accountStatus",err.message||"Password reset request failed.","error");}
+});
+
+$("resetPasswordButton").addEventListener("click",async()=>{
+ const email=$("accountEmail").value.trim();
+ const token=$("recoveryOtp").value.trim().replace(/\s/g,"");
+ const password=$("newPassword").value;
+ const confirm=$("confirmNewPassword").value;
+ if(!email||!token){status("accountStatus","Enter your email address and password reset code.","error");return;}
+ if(password.length<8){status("accountStatus","Your new password must have at least 8 characters.","error");return;}
+ if(password!==confirm){status("accountStatus","The new passwords do not match.","error");return;}
+ $("resetPasswordButton").disabled=true;
+ try{
+  const {error:verifyError}=await supabaseClient.auth.verifyOtp({email,token,type:"recovery"});
+  if(verifyError)throw verifyError;
+  const {error:updateError}=await supabaseClient.auth.updateUser({password});
+  if(updateError)throw updateError;
+  $("passwordResetPanel").classList.add("hidden");
+  status("accountStatus","Your password has been changed. You can now sign in with your new password.","success");
+  await supabaseClient.auth.signOut();
+  setAccountMode("login");
  }catch(err){status("accountStatus",err.message||"Password reset failed.","error");}
+ finally{$("resetPasswordButton").disabled=false;}
 });
 
 async function afterAuth(user){
