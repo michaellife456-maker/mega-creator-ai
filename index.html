@@ -258,9 +258,13 @@ function renderTurnstile(){
     state.turnstileLoading=false;
    }
   });
- }catch(err){
+  }catch(err){
   state.turnstileLoading=false;
-  status("securityStatus","Cloudflare initialization failed. Refresh and try again.","error");
+  status(
+   "securityStatus",
+   "Cloudflare initialization failed: "+(err.message||String(err)),
+   "error"
+  );
  }
 }
 
