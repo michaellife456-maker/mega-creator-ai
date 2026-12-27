@@ -8,7 +8,7 @@
 <title>MEGA CREATOR AI</title>
 <link rel="manifest" href="manifest.json">
 <link rel="preconnect" href="https://challenges.cloudflare.com">
-<script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 :root{--bg:#080808;--panel:#111;--panel2:#181818;--gold:#e9b949;--gold2:#ffd979;--text:#f5f5f5;--muted:#aaa;--border:#303030;--danger:#ff6666;--success:#67d99a}
@@ -112,7 +112,7 @@ const CONFIG = {
 
 const supabase = window.supabase.createClient(CONFIG.supabaseUrl, CONFIG.supabasePublishableKey);
 const $ = id => document.getElementById(id);
-const state = {studio:"general",busy:false,turnstileId:null,turnstileRendered:false,securityToken:null,history:[],accountMode:"login"};
+const state = {studio:"general",busy:false,turnstileId:null,turnstileRendered:false,turnstileLoading:false,turnstileWaitTimer:null,securityToken:null,history:[],accountMode:"login"};
 const studioDescriptions = {
  general:"All-in-One: Tell the AI what you want to create.",movies:"Movies & Films: Develop film ideas, scripts and scenes.",stories:"Stories: Develop original stories and storytelling content.",drama:"Drama: Create drama scripts, episodes and scenes.",children:"Children: Create children's stories, cartoons and educational content.",nursery:"Nursery Rhymes: Develop children's songs, lyrics and animation plans.",social:"Social Media: Create posts, captions, quotes and promotional content.",images:"Image Studio: Develop image ideas and image-generation instructions.",video:"Video Studio: Develop video concepts, scripts and scene plans.",voice:"Voice Studio: Develop narration, voiceover and audio scripts."
 };
@@ -126,11 +126,71 @@ function showAccountGate(){ $("securityGate").classList.add("hidden");$("account
 function showApp(user){$("securityGate").classList.add("hidden");$("accountGate").classList.add("hidden");$("appMain").classList.remove("hidden");$("signedInEmail").textContent=user.email||"";loadHistory();}
 function showSecurityGate(){ $("securityGate").classList.remove("hidden");$("accountGate").classList.add("hidden");$("appMain").classList.add("hidden");renderTurnstile();}
 function renderTurnstile(){
- if(state.turnstileRendered)return;
- if(!window.turnstile){setTimeout(renderTurnstile,300);return;}
- state.turnstileRendered=true;
- try{state.turnstileId=window.turnstile.render("#turnstile-widget",{sitekey:CONFIG.turnstileSiteKey,theme:"dark",callback:completeVerification,"expired-callback":()=>status("securityStatus","Verification expired. Please complete it again.","error"),"error-callback":()=>status("securityStatus","Verification could not load. Check your connection and try again.","error")});}
- catch(e){status("securityStatus","Could not start human verification. Refresh the page and try again.","error");}
+ if(state.turnstileRendered || state.turnstileLoading)return;
+
+ const widget=$("turnstile-widget");
+ if(!widget){
+  status("securityStatus","Security verification area is missing. Please refresh the page.","error");
+  return;
+ }
+
+ if(!window.turnstile){
+  if(!state.turnstileWaitTimer){
+   status("securityStatus","Loading security verification…");
+   state.turnstileWaitTimer=setTimeout(()=>{
+    state.turnstileWaitTimer=null;
+    if(!window.turnstile){
+     status("securityStatus","Cloudflare verification did not load. Check your connection and refresh the page.","error");
+    }else{
+     renderTurnstile();
+    }
+   },10000);
+  }
+  return;
+ }
+
+ if(state.turnstileWaitTimer){
+  clearTimeout(state.turnstileWaitTimer);
+  state.turnstileWaitTimer=null;
+ }
+
+ state.turnstileLoading=true;
+ status("securityStatus","Loading security verification…");
+
+ try{
+  widget.innerHTML="";
+  const widgetId=window.turnstile.render(widget,{
+   sitekey:CONFIG.turnstileSiteKey,
+   theme:"dark",
+   callback:completeVerification,
+   "expired-callback":()=>{
+    status("securityStatus","Verification expired. Please complete it again.","error");
+   },
+   "timeout-callback":()=>{
+    status("securityStatus","Verification timed out. Please try again.","error");
+   },
+   "error-callback":()=>{
+    state.turnstileRendered=false;
+    state.turnstileLoading=false;
+    state.turnstileId=null;
+    status("securityStatus","Cloudflare verification could not complete. Please refresh and try again.","error");
+   }
+  });
+
+  if(typeof widgetId!=="string" || !widgetId){
+   throw new Error("Cloudflare did not return a verification widget ID.");
+  }
+
+  state.turnstileId=widgetId;
+  state.turnstileRendered=true;
+  status("securityStatus","Complete the security check to continue.");
+ }catch(e){
+  state.turnstileId=null;
+  state.turnstileRendered=false;
+  status("securityStatus","Could not display security verification. Please refresh the page and try again.","error");
+ }finally{
+  state.turnstileLoading=false;
+ }
 }
 async function completeVerification(turnstileToken){
  status("securityStatus","Checking your verification…");
