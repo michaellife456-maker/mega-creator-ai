@@ -40,6 +40,14 @@ footer{text-align:center;color:#777;font-size:12px;padding:25px 12px;border-top:
 @keyframes splash-bounce{0%,60%,100%{transform:translateY(0);opacity:.4}30%{transform:translateY(-9px);opacity:1}}
 .splash-loading{margin-top:12px;color:#8f8878;font-size:11px;letter-spacing:1.2px;text-transform:uppercase}
 @media(prefers-reduced-motion:reduce){.splash-dots span{animation:none;opacity:1}#appSplash{transition:none}}
+
+/* Full-screen profile photo viewer */
+#avatarViewer{position:fixed;inset:0;z-index:3000;background:rgba(0,0,0,.96);display:none;align-items:center;justify-content:center;padding:64px 14px 24px}
+#avatarViewer.open{display:flex}
+#avatarViewerImage{display:block;max-width:min(96vw,1100px);max-height:calc(100vh - 100px);width:auto;height:auto;object-fit:contain;border-radius:8px;box-shadow:0 12px 50px #000b}
+#avatarViewerClose{position:absolute;top:calc(12px + env(safe-area-inset-top));right:14px;width:46px;height:46px;border-radius:50%;border:1px solid #555;background:#202020;color:#fff;font-size:29px;line-height:1}
+#avatarViewerHint{position:absolute;top:calc(23px + env(safe-area-inset-top));left:14px;color:#ccc;font-size:12px}
+.profile-avatar img,.avatar-btn img{cursor:zoom-in}
 </style>
 </head>
 <body>
@@ -167,6 +175,24 @@ async function saveProfile(event){
  }catch(err){status("profileStatus","Could not save your display name: "+(err.message||"Unknown error"),"error");}
  finally{button.disabled=false;button.textContent="Save Display Name";}
 }
+function openAvatarViewer(source){
+ const viewer=$("avatarViewer"),largeImage=$("avatarViewerImage");
+ if(!source||!viewer||!largeImage)return;
+ largeImage.src=source;
+ viewer.classList.add("open");viewer.setAttribute("aria-hidden","false");
+ document.body.style.overflow="hidden";
+ $("avatarViewerClose").focus();
+}
+function closeAvatarViewer(){
+ const viewer=$("avatarViewer"),largeImage=$("avatarViewerImage");
+ if(!viewer||!largeImage)return;
+ viewer.classList.remove("open");viewer.setAttribute("aria-hidden","true");
+ largeImage.removeAttribute("src");document.body.style.overflow="";
+}
+function handleAvatarTap(event){
+ const image=event.target.closest("#profileAvatar img, #headerProfileButton img");
+ if(image){event.preventDefault();event.stopPropagation();openAvatarViewer(image.currentSrc||image.src);}
+}
 function displayAvatar(path,initial){
  const targets=[$("profileAvatar"),$("headerProfileButton")];
  targets.forEach(target=>{
@@ -281,8 +307,19 @@ $("uploadAvatarButton").addEventListener("click",uploadAvatar);
 $("removeAvatarButton").addEventListener("click",removeAvatar);
 $("moreMenuButton").addEventListener("click",()=>{const menu=$("moreMenu");const opening=menu.classList.contains("hidden");menu.classList.toggle("hidden",!opening);$("moreMenuButton").setAttribute("aria-expanded",String(opening));});
 $("menuHomeButton").addEventListener("click",()=>showView("home"));$("menuProfileButton").addEventListener("click",()=>showView("profile"));$("menuHistoryButton").addEventListener("click",openHistoryView);$("profileBackButton").addEventListener("click",()=>showView("home"));$("historyBackButton").addEventListener("click",()=>showView("home"));$("menuSignOutButton").addEventListener("click",signOutUser);$("menuHelpButton").addEventListener("click",()=>{showView("home");alert("Help and Support will be added in a future update.");});
+document.addEventListener("click",handleAvatarTap);
+$("avatarViewerClose").addEventListener("click",closeAvatarViewer);
+$("avatarViewer").addEventListener("click",event=>{if(event.target.id==="avatarViewer")closeAvatarViewer();});
+document.addEventListener("keydown",event=>{if(event.key==="Escape"&&$("avatarViewer").classList.contains("open"))closeAvatarViewer();});
 document.addEventListener("click",event=>{if(!event.target.closest(".menu-wrap")){$("moreMenu").classList.add("hidden");$("moreMenuButton").setAttribute("aria-expanded","false");}});
 document.addEventListener("DOMContentLoaded",start);
 </script>
+
+<div id="avatarViewer" role="dialog" aria-modal="true" aria-label="Full-screen profile picture" aria-hidden="true">
+ <span id="avatarViewerHint">Profile picture</span>
+ <button id="avatarViewerClose" type="button" aria-label="Close full-screen picture">&times;</button>
+ <img id="avatarViewerImage" alt="Full-screen profile picture">
+</div>
+
 </body>
 </html>
