@@ -432,7 +432,35 @@ $("accountForm").addEventListener("submit",async event=>{event.preventDefault();
 $("verifyOtpButton").addEventListener("click",async()=>{const email=$("accountEmail").value.trim(),token=$("emailOtp").value.trim().replace(/\s/g,"");if(!email||!token){status("accountStatus","Enter your email address and the code sent to it.","error");return;}$("verifyOtpButton").disabled=true;try{const {data,error}=await supabaseClient.auth.verifyOtp({email,token,type:"signup"});if(error)throw error;if(!data.session||!isConfirmed(data.user))throw new Error("The code was accepted, but a confirmed sign-in session was not returned. Please sign in.");status("accountStatus","Email verified successfully. Welcome to MEGA CREATOR AI!","success");await afterAuth(data.user);}catch(err){status("accountStatus",err.message||"Email code verification failed.","error");}finally{$("verifyOtpButton").disabled=false;}});
 $("forgotPassword").addEventListener("click",async()=>{const email=$("accountEmail").value.trim();if(!email){status("accountStatus","Enter your email address first.","error");return;}try{const recoveryRedirectUrl=new URL("./",window.location.href).href;const {error}=await supabaseClient.auth.resetPasswordForEmail(email,{redirectTo:recoveryRedirectUrl});if(error)throw error;status("accountStatus","If this email is registered, a password-reset link has been sent. Open the link in your email to create a new password.","success");}catch(err){status("accountStatus",err.message||"Password reset request failed.","error");}});
 $("resetPasswordButton").addEventListener("click",async()=>{const password=$("newPassword").value,confirmPassword=$("confirmNewPassword").value;if(!state.recoveryRequired){status("accountStatus","Please open the password-reset link from your email again.","error");return;}if(password.length<8){status("accountStatus","Your new password must have at least 8 characters.","error");return;}if(password!==confirmPassword){status("accountStatus","The new passwords do not match. Please check them.","error");return;}$("resetPasswordButton").disabled=true;try{const {data:sessionData,error:sessionError}=await supabaseClient.auth.getSession();if(sessionError)throw sessionError;if(!sessionData.session)throw new Error("Your recovery link has expired or is invalid. Request a new password-reset email.");const {error:updateError}=await supabaseClient.auth.updateUser({password});if(updateError)throw updateError;state.recoveryRequired=false;$("passwordResetPanel").classList.add("hidden");$("accountForm").classList.remove("hidden");$("showLogin").classList.remove("hidden");$("showSignup").classList.remove("hidden");$("accountPassword").value="";$("confirmPassword").value="";$("newPassword").value="";$("confirmNewPassword").value="";await supabaseClient.auth.signOut();setAccountMode("login");status("accountStatus","Your new password has been saved. Please sign in using your new password.","success");history.replaceState(null,"",window.location.pathname+window.location.search);}catch(err){status("accountStatus",err.message||"Password reset failed. Please try again.","error");}finally{$("resetPasswordButton").disabled=false;}});
-async function afterAuth(user){if(state.recoveryRequired){const {data}=await supabaseClient.auth.getSession();showPasswordRecovery(data.session);return;}if(!isConfirmed(user)){await supabaseClient.auth.signOut();showAccountGate();status("accountStatus","Please confirm your email before using the studio.","error");return;}showApp(user);}
+async function saveDetectedCountryAtSignup(user){
+ const country=verifiedCountry();
+ const session=await currentSession();
+ if(!country||!user||!session||!session.user||session.user.id!==user.id){
+  if(!country)throw new Error("Your automatically detected country is missing. Please complete Cloudflare verification again.");
+  throw new Error("Your account session is not ready to save the detected country.");
+ }
+ // Save country immediately after the user's email is confirmed, including first signup.
+ const {data:existing,error:readError}=await supabaseClient.from("profiles").select("id").eq("id",user.id).maybeSingle();
+ if(readError)throw readError;
+ if(existing){
+  const {error}=await supabaseClient.from("profiles").update({country}).eq("id",user.id);
+  if(error)throw error;
+ }else{
+  const {error}=await supabaseClient.from("profiles").insert({id:user.id,country});
+  if(error)throw error;
+ }
+ // Keep the detected value available in the user's account metadata as well.
+ const {error:metadataError}=await supabaseClient.auth.updateUser({data:{country,country_code:(savedSecuritySession()||{}).countryCode||""}});
+ if(metadataError)throw metadataError;
+ return country;
+}
+async function afterAuth(user){
+ if(state.recoveryRequired){const {data}=await supabaseClient.auth.getSession();showPasswordRecovery(data.session);return;}
+ if(!isConfirmed(user)){await supabaseClient.auth.signOut();showAccountGate();status("accountStatus","Please confirm your email before using the studio.","error");return;}
+ try{await saveDetectedCountryAtSignup(user);}
+ catch(err){console.error("Could not save detected country to the profile:",err);}
+ showApp(user);
+}
 async function signOutUser(){$("appMain").classList.add("hidden");$("conversationOutput").textContent="";$("creationOutput").textContent="";state.history=[];$("historyOutput").replaceChildren();const {error}=await supabaseClient.auth.signOut();if(error)status("accountStatus",error.message,"error");showAccountGate();setAccountMode("login");}
 async function currentSession(){const {data,error}=await supabaseClient.auth.getSession();if(error)throw error;return data.session;}
 function ensureSecurityToken(){const saved=savedSecuritySession();if(saved)return saved.token;clearSavedSecuritySession();showSecurityGate();throw new Error("Your security verification has expired. Complete the human verification again.");}
