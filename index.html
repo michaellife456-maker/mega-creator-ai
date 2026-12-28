@@ -110,12 +110,25 @@ footer{text-align:center;color:#777;font-size:12px;padding:25px 12px;border-top:
  <section class="panel"><h2 class="section-title">04. <span>Private Creative History</span></h2><p class="info">History is saved to your signed-in Supabase account and protected by database row-level security.</p><div class="button-row"><button id="saveTestRecordButton" class="btn btn-primary" type="button">Save Test Record</button><button id="refreshHistoryButton" class="btn btn-secondary" type="button">Refresh History</button></div><p class="info">The test button saves a small test entry directly to Supabase. It does not call the AI service or use paid AI credits.</p><div id="historyStatus" class="status"></div><div id="historyOutput"><p class="muted">Loading your history…</p></div></section>
 </section>
 </main><footer>MEGA CREATOR AI<br>Your ideas. Your creativity. Your world.</footer>
+<div id="avatarViewer" role="dialog" aria-modal="true" aria-label="Full-screen profile picture" aria-hidden="true">
+ <span id="avatarViewerHint">Profile picture</span>
+ <button id="avatarViewerClose" type="button" aria-label="Close full-screen picture">&times;</button>
+ <img id="avatarViewerImage" alt="Full-screen profile picture">
+</div>
+
 <script>
 "use strict";
 const CONFIG={supabaseUrl:"https://hjxtmftigcwbdbklluxy.supabase.co",supabasePublishableKey:"sb_publishable_70o6xcO3X3t9boSzAO-log_ErdRBv7W",workerUrl:"https://mega-creator-ai-api.michaellife456.workers.dev",turnstileSiteKey:"0x4AAAAAAHA5WeZdObiBK4_K",sessionStorageKey:"mega_creator_ai_verified_session",maxMessageLength:1000,maxHistoryLength:10000,historyLimit:50};
 const splashStartedAt=Date.now();
 let splashHidden=false;
-async function hideSplash(){if(splashHidden)return;splashHidden=true;const remaining=Math.max(0,1250-(Date.now()-splashStartedAt));if(remaining)await new Promise(resolve=>setTimeout(resolve,remaining));const splash=document.getElementById("appSplash");if(splash){splash.classList.add("splash-hidden");setTimeout(()=>splash.remove(),500);}}
+let startupInProgress=false;
+let startupComplete=false;
+let startupRetryTimer=null;
+let authListenerAttached=false;
+async function hideSplash(){if(splashHidden)return;splashHidden=true;const remaining=Math.max(0,900-(Date.now()-splashStartedAt));if(remaining)await new Promise(resolve=>setTimeout(resolve,remaining));const splash=document.getElementById("appSplash");if(splash){splash.classList.add("splash-hidden");setTimeout(()=>splash.remove(),500);}}
+function splashMessage(message){const el=document.querySelector(".splash-loading");if(el)el.textContent=message;}
+function scheduleStartupRetry(){if(startupComplete||startupRetryTimer)return;startupRetryTimer=setTimeout(()=>{startupRetryTimer=null;start();},2500);}
+function withTimeout(promise,milliseconds,label){let timer;return Promise.race([promise,new Promise((_,reject)=>{timer=setTimeout(()=>reject(new Error(label||"The connection is taking too long.")),milliseconds);})]).finally(()=>clearTimeout(timer));}
 const $=id=>document.getElementById(id);
 const state={studio:"general",busy:false,turnstileId:null,turnstileRendered:false,turnstileLoading:false,turnstileWaitTimer:null,securityToken:null,history:[],accountMode:"login",turnstileApiReady:!!window.__turnstileReady,recoveryRequired:window.location.hash.includes("type=recovery"),savingTest:false};
 let supabaseClient=null;
@@ -233,7 +246,11 @@ async function uploadAvatar(){
   const {error:profileError}=await supabaseClient.from("profiles").upsert({id:session.user.id,avatar_path:newPath},{onConflict:"id"});if(profileError)throw profileError;
   if(oldProfile&&oldProfile.avatar_path&&oldProfile.avatar_path!==newPath){const {error:deleteError}=await supabaseClient.storage.from("Avatars").remove([oldProfile.avatar_path]);if(deleteError)console.warn("Old avatar cleanup failed:",deleteError.message);}
   if(avatarPreviewUrl){URL.revokeObjectURL(avatarPreviewUrl);avatarPreviewUrl=null;}
-  $("avatarFile").value="";await loadProfile(session.user);status("avatarStatus","Your profile picture has been uploaded and saved.","success");
+  $("avatarFile").value="";
+  const savedName=$("profileDisplayName").value.trim()||((session.user.user_metadata&&session.user.user_metadata.display_name)||"");
+  const avatarInitial=(savedName||session.user.email||"U").trim().charAt(0).toUpperCase()||"U";
+  displayAvatar(newPath,avatarInitial);
+  status("avatarStatus","Your profile picture has been uploaded and saved.","success");
  }catch(err){status("avatarStatus","Could not upload your picture: "+(err.message||"Unknown error"),"error");}
  finally{button.disabled=false;button.textContent="Upload Profile Picture";}
 }
@@ -300,7 +317,54 @@ async function runCreative(kind){if(state.busy)return;const statusId=kind==="con
 $("talkButton").addEventListener("click",()=>runCreative("conversation"));$("createButton").addEventListener("click",()=>runCreative("creation"));$("clearMessageButton").addEventListener("click",()=>$("userMessage").value="");$("profileForm").addEventListener("submit",saveProfile);$("reloadProfileButton").addEventListener("click",()=>loadProfile());
 $("saveTestRecordButton").addEventListener("click",saveTestRecord);$("refreshHistoryButton").addEventListener("click",()=>{clearStatus("historyStatus");loadHistory();});
 $("copyButton").addEventListener("click",async()=>{const text=$("creationOutput").textContent.trim();if(!text){status("creationStatus","There is no result to copy yet.","error");return;}try{await navigator.clipboard.writeText(text);status("creationStatus","Result copied.","success");}catch(err){status("creationStatus","Copy was blocked by your browser. Select and copy the text manually.","error");}});
-async function start(){try{if(!window.supabase||!window.supabase.createClient)throw new Error("Supabase library did not load. Check your connection and refresh.");supabaseClient=window.supabase.createClient(CONFIG.supabaseUrl,CONFIG.supabasePublishableKey);supabaseClient.auth.onAuthStateChange((event,session)=>{if(event==="SIGNED_OUT")state.history=[];if(event==="PASSWORD_RECOVERY"){state.recoveryRequired=true;showPasswordRecovery(session);return;}if(state.recoveryRequired){if(session)showPasswordRecovery(session);return;}if(event==="SIGNED_IN"&&session&&isConfirmed(session.user)&&$("accountGate").classList.contains("hidden")&&$("securityGate").classList.contains("hidden"))showApp(session.user);});const security=savedSecuritySession();if(!security&&!state.recoveryRequired){showSecurityGate();await hideSplash();return;}if(security)state.securityToken=security.token;const {data,error}=await supabaseClient.auth.getSession();if(error)throw error;if(state.recoveryRequired){if(data.session)showPasswordRecovery(data.session);else{showAccountGate();status("accountStatus","The recovery link is invalid or expired. Request a new password-reset email.","error");}}else if(data.session&&isConfirmed(data.session.user))showApp(data.session.user);else if(security)showAccountGate();else showSecurityGate();await hideSplash();}catch(err){showAccountGate();status("accountStatus",err.message||"Unable to initialize the application. Please refresh.","error");await hideSplash();}}
+async function start(){
+ if(startupComplete||startupInProgress)return;
+ if(!navigator.onLine){splashMessage("Waiting for internet connection — reconnecting automatically");scheduleStartupRetry();return;}
+ startupInProgress=true;
+ try{
+  if(!window.supabase||!window.supabase.createClient)throw new Error("Supabase library is still loading.");
+  if(!supabaseClient)supabaseClient=window.supabase.createClient(CONFIG.supabaseUrl,CONFIG.supabasePublishableKey);
+  if(!authListenerAttached){
+   supabaseClient.auth.onAuthStateChange((event,session)=>{
+    if(event==="SIGNED_OUT")state.history=[];
+    if(event==="PASSWORD_RECOVERY"){state.recoveryRequired=true;showPasswordRecovery(session);return;}
+    if(state.recoveryRequired){if(session)showPasswordRecovery(session);return;}
+    if(event==="SIGNED_IN"&&session&&isConfirmed(session.user)&&$("accountGate").classList.contains("hidden")&&$("securityGate").classList.contains("hidden"))showApp(session.user);
+   });
+   authListenerAttached=true;
+  }
+  const security=savedSecuritySession();
+  if(!security&&!state.recoveryRequired){showSecurityGate();startupComplete=true;await hideSplash();return;}
+  if(security)state.securityToken=security.token;
+  splashMessage("Connecting securely to your account…");
+  const {data,error}=await withTimeout(supabaseClient.auth.getSession(),7000,"Account connection timed out. Reconnecting automatically…");
+  if(error)throw error;
+  if(state.recoveryRequired){
+   if(data.session)showPasswordRecovery(data.session);
+   else{showAccountGate();status("accountStatus","The recovery link is invalid or expired. Request a new password-reset email.","error");}
+  }else if(data.session&&isConfirmed(data.session.user))showApp(data.session.user);
+  else if(security)showAccountGate();
+  else showSecurityGate();
+  startupComplete=true;
+  await hideSplash();
+ }catch(err){
+  console.warn("MEGA CREATOR AI startup will retry:",err);
+  if(!startupComplete){
+   splashMessage(navigator.onLine?"Connecting is taking longer than expected — retrying automatically":"Waiting for internet connection — reconnecting automatically");
+   scheduleStartupRetry();
+  }
+ }finally{startupInProgress=false;}
+}
+window.addEventListener("online",()=>{
+ if(startupComplete)return;
+ if(startupRetryTimer){clearTimeout(startupRetryTimer);startupRetryTimer=null;}
+ splashMessage("Internet restored — opening your creative studio…");
+ start();
+});
+window.addEventListener("offline",()=>{
+ if(!startupComplete)splashMessage("Internet connection lost — reconnecting automatically");
+});
+
 $("headerProfileButton").addEventListener("click",()=>showView("profile"));
 $("avatarFile").addEventListener("change",previewAvatarFile);
 $("uploadAvatarButton").addEventListener("click",uploadAvatar);
@@ -314,12 +378,6 @@ document.addEventListener("keydown",event=>{if(event.key==="Escape"&&$("avatarVi
 document.addEventListener("click",event=>{if(!event.target.closest(".menu-wrap")){$("moreMenu").classList.add("hidden");$("moreMenuButton").setAttribute("aria-expanded","false");}});
 document.addEventListener("DOMContentLoaded",start);
 </script>
-
-<div id="avatarViewer" role="dialog" aria-modal="true" aria-label="Full-screen profile picture" aria-hidden="true">
- <span id="avatarViewerHint">Profile picture</span>
- <button id="avatarViewerClose" type="button" aria-label="Close full-screen picture">&times;</button>
- <img id="avatarViewerImage" alt="Full-screen profile picture">
-</div>
 
 </body>
 </html>
