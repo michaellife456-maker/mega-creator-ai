@@ -386,7 +386,42 @@ async function removeAvatar(){
 }
 function showSecurityGate(){$("securityGate").classList.remove("hidden");$("accountGate").classList.add("hidden");$("appMain").classList.add("hidden");renderTurnstile();}
 window.renderTurnstileNow=function(){state.turnstileApiReady=true;renderTurnstile();};
-function renderTurnstile(){if(state.turnstileRendered||state.turnstileLoading)return;const widget=$("turnstile-widget");if(!widget){status("securityStatus","Security verification area is missing. Refresh the page.","error");return;}if(!window.turnstile||!state.turnstileApiReady){status("securityStatus","Loading Cloudflare security verification…");if(!state.turnstileWaitTimer){state.turnstileWaitTimer=setTimeout(()=>{state.turnstileWaitTimer=null;if(!window.turnstile)status("securityStatus","Cloudflare verification could not load. Check your connection, browser content blockers and hostname settings, then refresh.","error");else{state.turnstileApiReady=true;renderTurnstile();}},15000);}return;}if(state.turnstileWaitTimer){clearTimeout(state.turnstileWaitTimer);state.turnstileWaitTimer=null;}state.turnstileLoading=true;status("securityStatus","Initializing security verification…");try{window.turnstile.ready(()=>{try{if(state.turnstileRendered)return;widget.replaceChildren();const id=window.turnstile.render(widget,{sitekey:CONFIG.turnstileSiteKey,theme:"dark",callback:completeVerification,"expired-callback":()=>{state.securityToken=null;clearSavedSecuritySession();status("securityStatus","Verification expired. Please complete it again.","error");},"timeout-callback":()=>status("securityStatus","Verification timed out. Please try again.","error"),"error-callback":()=>{state.turnstileRendered=false;state.turnstileId=null;status("securityStatus","Cloudflare verification encountered an error. Refresh the page and try again.","error");}});if(typeof id!=="string"||!id)throw new Error("Cloudflare did not return a widget ID.");state.turnstileId=id;state.turnstileRendered=true;status("securityStatus","Complete the security check to continue.");}catch(err){state.turnstileRendered=false;state.turnstileId=null;status("securityStatus","Could not display verification: "+(err.message||"Unknown error"),"error");}finally{state.turnstileLoading=false;}});}catch(err){state.turnstileLoading=false;status("securityStatus","Cloudflare initialization failed. Refresh and try again.","error");}}
+function renderTurnstile(){
+ if(state.turnstileRendered||state.turnstileLoading)return;
+ const widget=$("turnstile-widget");
+ if(!widget){status("securityStatus","Security verification area is missing. Refresh the page.","error");return;}
+ if(!window.turnstile||!state.turnstileApiReady){
+  status("securityStatus","Loading Cloudflare security verification…");
+  if(!state.turnstileWaitTimer){state.turnstileWaitTimer=setTimeout(()=>{state.turnstileWaitTimer=null;if(!window.turnstile){status("securityStatus","Cloudflare's verification script did not load. Check your internet connection, disable content blockers or data-saving browser features, and allow challenges.cloudflare.com.","error");}else{state.turnstileApiReady=true;renderTurnstile();}},15000);}
+  return;
+ }
+ if(state.turnstileWaitTimer){clearTimeout(state.turnstileWaitTimer);state.turnstileWaitTimer=null;}
+ state.turnstileLoading=true;
+ status("securityStatus","Initializing security verification…");
+ const mountWidget=()=>{
+  try{
+   if(state.turnstileRendered)return;
+   if(!window.turnstile||typeof window.turnstile.render!=="function")throw new Error("Cloudflare loaded, but its render function is unavailable. Refresh and try again.");
+   widget.replaceChildren();
+   const id=window.turnstile.render(widget,{
+    sitekey:CONFIG.turnstileSiteKey,
+    theme:"dark",
+    callback:completeVerification,
+    "expired-callback":()=>{state.securityToken=null;clearSavedSecuritySession();status("securityStatus","Verification expired. Please complete it again.","error");},
+    "timeout-callback":()=>status("securityStatus","Verification timed out. Please try again.","error"),
+    "error-callback":()=>{state.turnstileRendered=false;state.turnstileId=null;state.turnstileLoading=false;status("securityStatus","Cloudflare rejected or could not load this widget. Check that the site key is active and that your GitHub Pages hostname is allowed in the Cloudflare Turnstile settings.","error");}
+   });
+   if(id===undefined||id===null||id==="")throw new Error("Cloudflare did not return a widget ID. Check the Turnstile site key and allowed hostname.");
+   state.turnstileId=id;state.turnstileRendered=true;
+   status("securityStatus","Complete the security check to continue.");
+  }catch(err){state.turnstileRendered=false;state.turnstileId=null;status("securityStatus","Could not display verification: "+(err&&err.message?err.message:String(err)),"error");}
+  finally{state.turnstileLoading=false;}
+ };
+ try{
+  if(typeof window.turnstile.ready==="function")window.turnstile.ready(mountWidget);
+  else mountWidget();
+ }catch(err){state.turnstileLoading=false;status("securityStatus","Cloudflare initialization error: "+(err&&err.message?err.message:String(err))+". Check the Turnstile site key and allowed hostname.","error");}
+}
 async function completeVerification(turnstileToken){status("securityStatus","Checking your verification…");try{const response=await fetch(CONFIG.workerUrl+"/api/verify",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({turnstileToken})});let data;try{data=await response.json();}catch(e){throw new Error("The verification server returned an invalid response.");}if(!response.ok||!data.success||typeof data.sessionToken!=="string"||!data.sessionToken.trim()||!Number.isFinite(Number(data.expiresAt))||Number(data.expiresAt)<=Math.floor(Date.now()/1000))throw new Error(data.message||data.error||"Verification failed. Please try again.");if(typeof data.countryCode!=="string"||! /^[A-Z]{2}$/.test(data.countryCode)||typeof data.countryName!=="string"||!data.countryName.trim())throw new Error("Security verification succeeded, but the server did not return the detected country. Please contact support or update the Worker /api/verify response to include countryCode and countryName.");const saved={token:data.sessionToken,expiresAt:data.expiresAt,countryCode:data.countryCode,countryName:data.countryName.trim(),locationSource:data.locationSource||"network"};localStorage.setItem(CONFIG.sessionStorageKey,JSON.stringify(saved));state.securityToken=data.sessionToken;showAccountGate();}catch(err){status("securityStatus",err.message||"Verification failed. Please try again.","error");if(window.turnstile&&state.turnstileId!==null){try{window.turnstile.reset(state.turnstileId);}catch(e){}}}}
 function selectStudio(name){if(!studioDescriptions[name])return;state.studio=name;document.querySelectorAll(".studio-button").forEach(button=>button.classList.toggle("active",button.dataset.studio===name));$("studioDescription").textContent=studioDescriptions[name];}
 document.querySelectorAll(".studio-button").forEach(button=>button.addEventListener("click",()=>selectStudio(button.dataset.studio)));
