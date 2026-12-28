@@ -91,7 +91,9 @@ footer{text-align:center;color:#777;font-size:12px;padding:25px 12px;border-top:
  <div class="panel profile-card">
   <div class="profile-avatar" id="profileAvatar" aria-label="Profile picture">U</div>
   <h2 id="profileNameHeading">Your Profile</h2>
-  <p class="muted">Personal account</p>
+  <p class="muted" id="profileBioDisplay">Add a short bio about yourself.</p>
+  <p class="muted" id="profileCountryDisplay"></p>
+  <p class="muted" id="profileCreatedDisplay"></p>
   <div class="avatar-file">
    <label for="avatarFile">Profile Picture</label>
    <input id="avatarFile" type="file" accept="image/png,image/jpeg,image/webp">
@@ -103,7 +105,7 @@ footer{text-align:center;color:#777;font-size:12px;padding:25px 12px;border-top:
   </div>
   <div id="avatarStatus" class="status"></div>
  </div>
- <section class="panel" id="profileSettingsPanel"><h2 class="section-title">Profile Settings</h2><p class="info">Manage the information shown on your MEGA CREATOR AI account.</p><div class="notice"><strong>Signed-in email:</strong> <span id="profileEmail">Loading…</span><br><strong>Account ID:</strong> <span id="profileUserId">Loading…</span></div><form id="profileForm"><label for="profileDisplayName">Display name</label><input id="profileDisplayName" type="text" maxlength="80" autocomplete="name" placeholder="Enter your display name"><div class="button-row"><button id="saveProfileButton" class="btn btn-primary" type="submit">Save Display Name</button><button id="reloadProfileButton" class="btn btn-secondary" type="button">Reload Profile</button></div></form><div id="profileStatus" class="status"></div><p class="info">Email changes, password management, phone verification and advanced security controls will be added in later stages.</p></section>
+ <section class="panel" id="profileSettingsPanel"><h2 class="section-title">Profile Settings</h2><p class="info">Manage the information shown on your MEGA CREATOR AI account.</p><div class="notice"><strong>Signed-in email:</strong> <span id="profileEmail">Loading…</span><br><strong>Account ID:</strong> <span id="profileUserId">Loading…</span></div><form id="profileForm"><label for="profileDisplayName">Display name</label><input id="profileDisplayName" type="text" maxlength="80" autocomplete="name" placeholder="Enter your display name"><label for="profileBio">Short bio</label><textarea id="profileBio" maxlength="250" rows="3" placeholder="Tell people a little about yourself (maximum 250 characters)"></textarea><label for="profileCountry">Country</label><input id="profileCountry" type="text" maxlength="80" autocomplete="country-name" placeholder="Enter your country"><div class="button-row"><button id="saveProfileButton" class="btn btn-primary" type="submit">Save Profile</button><button id="reloadProfileButton" class="btn btn-secondary" type="button">Reload Profile</button></div></form><div id="profileStatus" class="status"></div><p class="info">Email changes, password management, phone verification and advanced security controls will be added in later stages.</p></section>
 </section>
 <section id="historyView" class="hidden">
  <div class="view-heading"><button class="back-btn" id="historyBackButton" type="button">← Back</button><h2>Saved Projects &amp; History</h2></div>
@@ -143,11 +145,16 @@ async function loadProfile(userFromAuth){
   const user=userFromAuth||session.user;
   $("profileEmail").textContent=user.email||"Not available";
   $("profileUserId").textContent=user.id;
-  const {data,error}=await supabaseClient.from("profiles").select("id,display_name,created_at,avatar_path").eq("id",user.id).maybeSingle();
+  const {data,error}=await supabaseClient.from("profiles").select("id,display_name,bio,country,created_at,avatar_path").eq("id",user.id).maybeSingle();
   if(error)throw error;
   const name=(data&&data.display_name)||((user.user_metadata&&user.user_metadata.display_name)||"");
   $("profileDisplayName").value=name;
+  $("profileBio").value=(data&&data.bio)||"";
+  $("profileCountry").value=(data&&data.country)||"";
   $("profileNameHeading").textContent=name||"Your Profile";
+  $("profileBioDisplay").textContent=(data&&data.bio)||"Add a short bio about yourself.";
+  $("profileCountryDisplay").textContent=(data&&data.country)?"Country: "+data.country:"";
+  $("profileCreatedDisplay").textContent=(data&&data.created_at)?"Member since: "+new Date(data.created_at).toLocaleDateString(undefined,{year:"numeric",month:"long",day:"numeric"}):"Member since: Date unavailable";
   const initial=(name||user.email||"U").trim().charAt(0).toUpperCase()||"U";
   displayAvatar(data&&data.avatar_path?data.avatar_path:null,initial);
   clearStatus("profileStatus");
@@ -157,29 +164,23 @@ async function saveProfile(event){
  event.preventDefault();
  const button=$("saveProfileButton");
  const displayName=$("profileDisplayName").value.trim();
+ const bio=$("profileBio").value.trim();
+ const country=$("profileCountry").value.trim();
  if(displayName.length>80){status("profileStatus","Display name must be 80 characters or fewer.","error");return;}
+ if(bio.length>250){status("profileStatus","Your bio must be 250 characters or fewer.","error");return;}
+ if(country.length>80){status("profileStatus","Country must be 80 characters or fewer.","error");return;}
  button.disabled=true;button.textContent="Saving…";clearStatus("profileStatus");
  try{
   const session=await currentSession();
   if(!session||!session.user||!isConfirmed(session.user))throw new Error("Your sign-in session is missing or expired. Please sign in again.");
-  const {data:existing,error:readError}=await supabaseClient.from("profiles").select("id").eq("id",session.user.id).maybeSingle();
-  if(readError)throw readError;
-  let result;
-  if(existing){
-   result=await supabaseClient.from("profiles").update({display_name:displayName}).eq("id",session.user.id).select("id,display_name").single();
-  }else{
-   result=await supabaseClient.from("profiles").insert({id:session.user.id,display_name:displayName}).select("id,display_name").single();
-  }
-  if(result.error)throw result.error;
+  const {error:saveError}=await supabaseClient.from("profiles").upsert({id:session.user.id,display_name:displayName,bio,country},{onConflict:"id"});
+  if(saveError)throw saveError;
   const {error:metadataError}=await supabaseClient.auth.updateUser({data:{display_name:displayName}});
   if(metadataError)throw new Error("Your profile table was updated, but account display-name metadata could not be updated: "+metadataError.message);
-  $("profileNameHeading").textContent=displayName||"Your Profile";
-  const initial=(displayName||session.user.email||"U").trim().charAt(0).toUpperCase()||"U";
-  const {data:profileRow}=await supabaseClient.from("profiles").select("avatar_path").eq("id",session.user.id).maybeSingle();
-  displayAvatar(profileRow&&profileRow.avatar_path?profileRow.avatar_path:null,initial);
-  status("profileStatus","Your display name has been saved successfully.","success");
+  await loadProfile(session.user);
+  status("profileStatus","Your profile details have been saved successfully.","success");
  }catch(err){status("profileStatus","Could not save your display name: "+(err.message||"Unknown error"),"error");}
- finally{button.disabled=false;button.textContent="Save Display Name";}
+ finally{button.disabled=false;button.textContent="Save Profile";}
 }
 function openAvatarViewer(source){
  const viewer=$("avatarViewer"),largeImage=$("avatarViewerImage");
