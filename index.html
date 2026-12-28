@@ -131,7 +131,7 @@ footer{text-align:center;color:#777;font-size:12px;padding:25px 12px;border-top:
 
   <form id="changePhoneForm" class="account-settings-form">
    <h3>3. Change Phone Number</h3>
-   <p class="info">Enter your number with country code, for example +2348012345678. Supabase phone/SMS authentication must be enabled for this feature.</p>
+   <p class="info">Enter your phone number with your country code. Supabase phone/SMS authentication must be enabled for this feature.</p>
    <label for="newPhone">New phone number</label>
    <input id="newPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+2348012345678" required>
    <button id="sendPhoneCodeButton" class="btn btn-primary" type="submit">Send Verification Code</button>
@@ -255,7 +255,7 @@ async function changeAccountEmail(event){
 async function sendPhoneChangeCode(event){
  event.preventDefault();
  const button=$("sendPhoneCodeButton"),phone=$("newPhone").value.trim().replace(/[\\s()-]/g,"");
- if(!/^\\+[1-9]\\d{7,14}$/.test(phone)){status("phoneChangeStatus","Enter a valid phone number with country code, for example +2348012345678.","error");return;}
+ if(!/^\\+[1-9]\\d{7,14}$/.test(phone)){status("phoneChangeStatus","Enter a valid phone number with your country code.","error");return;}
  button.disabled=true;button.textContent="Sending code…";clearStatus("phoneChangeStatus");
  try{
   const {error}=await supabaseClient.auth.updateUser({phone});
