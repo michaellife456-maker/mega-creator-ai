@@ -390,14 +390,31 @@ $("verifyOtpButton").addEventListener("click",async()=>{
 });
 
 $("forgotPassword").addEventListener("click",async()=>{
- const email=$("accountEmail").value.trim();
- if(!email){status("accountStatus","Enter your email address first.","error");return;}
- try{
-  const {error}=await supabaseClient.auth.resetPasswordForEmail(email);
-  if(error)throw error;
-  $("passwordResetPanel").classList.remove("hidden");
-  status("accountStatus","A password reset code has been sent if this email is registered. Enter the code and choose a new password below.","success");
- }catch(err){status("accountStatus",err.message||"Password reset request failed.","error");}
+const email=$("accountEmail").value.trim();
+
+if(!email){
+status("accountStatus","Enter your email address first.","error");
+return;
+}
+
+try{
+const {error}=await supabaseClient.auth.resetPasswordForEmail(email,{
+redirectTo:"https://michaellife456-maker.github.io/mega-creator-ai/"
+});
+
+if(error)throw error;
+
+$("passwordResetPanel").classList.remove("hidden");
+
+status(
+"accountStatus",
+"A password reset email has been requested. Follow the instructions in your email.",
+"success"
+);
+
+}catch(err){
+status("accountStatus",err.message||"Password reset request failed.","error");
+}
 });
 
 $("resetPasswordButton").addEventListener("click",async()=>{
