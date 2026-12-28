@@ -100,13 +100,13 @@ footer{text-align:center;color:#777;font-size:12px;padding:25px 12px;border-top:
    <p class="info">Enter the code sent to your email. You do not need to open a confirmation link.</p>
   </div>
   <div id="passwordResetPanel" class="hidden">
-   <label for="recoveryOtp">Password reset code</label>
-   <input id="recoveryOtp" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="8" placeholder="Enter the code from your email">
+   <h3>Reset Your Password</h3>
+   <p class="info">Your recovery link is verified. Create a new password to continue. You cannot access the Creative Studio until this step is complete.</p>
    <label for="newPassword">New password</label>
-   <div class="password-row"><input id="newPassword" type="password" minlength="8" autocomplete="new-password" placeholder="At least 8 characters"><button class="btn btn-secondary password-toggle" type="button" data-toggle-password="newPassword" aria-label="Show new password">Show</button></div>
+   <div class="password-row"><input id="newPassword" type="password" minlength="8" autocomplete="new-password" placeholder="At least 8 characters" required><button class="btn btn-secondary password-toggle" type="button" data-toggle-password="newPassword" aria-label="Show new password">Show</button></div>
    <label for="confirmNewPassword">Confirm new password</label>
-   <div class="password-row"><input id="confirmNewPassword" type="password" minlength="8" autocomplete="new-password" placeholder="Enter the new password again"><button class="btn btn-secondary password-toggle" type="button" data-toggle-password="confirmNewPassword" aria-label="Show confirm password">Show</button></div>
-   <button id="resetPasswordButton" class="btn btn-primary" type="button">Verify Code & Change Password</button>
+   <div class="password-row"><input id="confirmNewPassword" type="password" minlength="8" autocomplete="new-password" placeholder="Enter the new password again" required><button class="btn btn-secondary password-toggle" type="button" data-toggle-password="confirmNewPassword" aria-label="Show confirm password">Show</button></div>
+   <button id="resetPasswordButton" class="btn btn-primary" type="button">Save New Password</button>
   </div>
   <div class="button-row"><button id="forgotPassword" class="btn btn-secondary" type="button">Forgot password?</button></div>
   <div id="accountStatus" class="status"></div>
@@ -160,7 +160,7 @@ const CONFIG={
 };
 
 const $=id=>document.getElementById(id);
-const state={studio:"general",busy:false,turnstileId:null,turnstileRendered:false,turnstileLoading:false,turnstileWaitTimer:null,securityToken:null,history:[],accountMode:"login",turnstileApiReady:false};
+const state={studio:"general",busy:false,turnstileId:null,turnstileRendered:false,turnstileLoading:false,turnstileWaitTimer:null,securityToken:null,history:[],accountMode:"login",turnstileApiReady:false,recoveryRequired:window.location.hash.includes("type=recovery")};
 let supabaseClient=null;
 
 const studioDescriptions={
@@ -195,6 +195,18 @@ function showAccountGate(){
  $("securityGate").classList.add("hidden");
  $("accountGate").classList.remove("hidden");
  $("appMain").classList.add("hidden");
+}
+function showPasswordRecovery(session){
+ state.recoveryRequired=true;
+ showAccountGate();
+ $("accountForm").classList.add("hidden");
+ $("showLogin").classList.add("hidden");
+ $("showSignup").classList.add("hidden");
+ $("otpPanel").classList.add("hidden");
+ $("forgotPassword").classList.add("hidden");
+ $("passwordResetPanel").classList.remove("hidden");
+ if(session&&session.user&&session.user.email)$("accountEmail").value=session.user.email;
+ status("accountStatus","Password recovery verified. Create a new password before entering the studio.","success");
 }
 function showApp(user){
  $("securityGate").classList.add("hidden");
@@ -314,6 +326,7 @@ function selectStudio(name){
 document.querySelectorAll(".studio-button").forEach(button=>button.addEventListener("click",()=>selectStudio(button.dataset.studio)));
 
 function setAccountMode(mode){
+ if(state.recoveryRequired)return;
  state.accountMode=mode;
  const signup=mode==="signup";
  $("showLogin").className="btn "+(!signup?"btn-primary":"btn-secondary");
@@ -390,56 +403,56 @@ $("verifyOtpButton").addEventListener("click",async()=>{
 });
 
 $("forgotPassword").addEventListener("click",async()=>{
-const email=$("accountEmail").value.trim();
-
-if(!email){
-status("accountStatus","Enter your email address first.","error");
-return;
-}
-
-try{
-const {error}=await supabaseClient.auth.resetPasswordForEmail(email,{
-redirectTo:"https://michaellife456-maker.github.io/mega-creator-ai/"
-});
-
-if(error)throw error;
-
-$("passwordResetPanel").classList.remove("hidden");
-
-status(
-"accountStatus",
-"A password reset email has been requested. Follow the instructions in your email.",
-"success"
-);
-
-}catch(err){
-status("accountStatus",err.message||"Password reset request failed.","error");
-}
+ const email=$("accountEmail").value.trim();
+ if(!email){status("accountStatus","Enter your email address first.","error");return;}
+ try{
+  const recoveryRedirectUrl=new URL("./",window.location.href).href;
+  const {error}=await supabaseClient.auth.resetPasswordForEmail(email,{redirectTo:recoveryRedirectUrl});
+  if(error)throw error;
+  $("passwordResetPanel").classList.remove("hidden");
+  status("accountStatus","If this email is registered, a password-reset link has been sent. Open the link in your email to create a new password.","success");
+ }catch(err){status("accountStatus",err.message||"Password reset request failed.","error");}
 });
 
 $("resetPasswordButton").addEventListener("click",async()=>{
- const email=$("accountEmail").value.trim();
- const token=$("recoveryOtp").value.trim().replace(/\s/g,"");
  const password=$("newPassword").value;
  const confirm=$("confirmNewPassword").value;
- if(!email||!token){status("accountStatus","Enter your email address and password reset code.","error");return;}
+ if(!state.recoveryRequired){
+  status("accountStatus","Please open the password-reset link from your email again.","error");
+  return;
+ }
  if(password.length<8){status("accountStatus","Your new password must have at least 8 characters.","error");return;}
- if(password!==confirm){status("accountStatus","The new passwords do not match.","error");return;}
+ if(password!==confirm){status("accountStatus","The new passwords do not match. Please check them.","error");return;}
  $("resetPasswordButton").disabled=true;
  try{
-  const {error:verifyError}=await supabaseClient.auth.verifyOtp({email,token,type:"recovery"});
-  if(verifyError)throw verifyError;
+  const {data:sessionData,error:sessionError}=await supabaseClient.auth.getSession();
+  if(sessionError)throw sessionError;
+  if(!sessionData.session)throw new Error("Your recovery link has expired or is invalid. Request a new password-reset email.");
   const {error:updateError}=await supabaseClient.auth.updateUser({password});
   if(updateError)throw updateError;
+  state.recoveryRequired=false;
   $("passwordResetPanel").classList.add("hidden");
-  status("accountStatus","Your password has been changed. You can now sign in with your new password.","success");
+  $("accountForm").classList.remove("hidden");
+  $("showLogin").classList.remove("hidden");
+  $("showSignup").classList.remove("hidden");
+  $("accountPassword").value="";
+  $("confirmPassword").value="";
+  $("newPassword").value="";
+  $("confirmNewPassword").value="";
   await supabaseClient.auth.signOut();
   setAccountMode("login");
- }catch(err){status("accountStatus",err.message||"Password reset failed.","error");}
+  status("accountStatus","Your new password has been saved. Please sign in using your new password.","success");
+  history.replaceState(null,"",window.location.pathname+window.location.search);
+ }catch(err){status("accountStatus",err.message||"Password reset failed. Please try again.","error");}
  finally{$("resetPasswordButton").disabled=false;}
 });
 
 async function afterAuth(user){
+ if(state.recoveryRequired){
+  const {data}=await supabaseClient.auth.getSession();
+  showPasswordRecovery(data.session);
+  return;
+ }
  if(!isConfirmed(user)){
   await supabaseClient.auth.signOut();
   showAccountGate();
@@ -610,17 +623,33 @@ async function start(){
   supabaseClient=window.supabase.createClient(CONFIG.supabaseUrl,CONFIG.supabasePublishableKey);
   supabaseClient.auth.onAuthStateChange((event,session)=>{
    if(event==="SIGNED_OUT")state.history=[];
+   if(event==="PASSWORD_RECOVERY"){
+    state.recoveryRequired=true;
+    showPasswordRecovery(session);
+    return;
+   }
+   if(state.recoveryRequired){
+    if(session)showPasswordRecovery(session);
+    return;
+   }
    if(session&&isConfirmed(session.user)&&$("accountGate").classList.contains("hidden")&&$("securityGate").classList.contains("hidden")){
     showApp(session.user);
    }
   });
   const security=savedSecuritySession();
-  if(!security){showSecurityGate();return;}
-  state.securityToken=security.token;
+  if(!security&&!state.recoveryRequired){showSecurityGate();return;}
+  if(security)state.securityToken=security.token;
   const {data,error}=await supabaseClient.auth.getSession();
   if(error)throw error;
-  if(data.session&&isConfirmed(data.session.user))showApp(data.session.user);
-  else showAccountGate();
+  if(state.recoveryRequired){
+   if(data.session)showPasswordRecovery(data.session);
+   else{
+    showAccountGate();
+    status("accountStatus","The recovery link is invalid or expired. Request a new password-reset email.","error");
+   }
+  }else if(data.session&&isConfirmed(data.session.user))showApp(data.session.user);
+  else if(security)showAccountGate();
+  else showSecurityGate();
  }catch(err){
   showAccountGate();
   status("accountStatus",err.message||"Unable to initialize the application. Please refresh.","error");
