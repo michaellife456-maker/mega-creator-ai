@@ -72,7 +72,7 @@ footer{text-align:center;color:#777;font-size:12px;padding:25px 12px;border-top:
  </div>
 </div>
 <header><div class="header-inner"><div class="logo">MEGA <span>CREATOR AI</span></div><div class="top-actions"><button id="headerProfileButton" class="avatar-btn" type="button" aria-label="Open profile">U</button><div class="menu-wrap"><button id="moreMenuButton" class="icon-btn" type="button" aria-label="More options" aria-expanded="false">⋮</button><div id="moreMenu" class="popup-menu hidden"><button id="menuHomeButton" type="button">⌂ Home / Creative Studios</button><button id="menuProfileButton" type="button">👤 My Profile</button><button id="menuHistoryButton" type="button">▤ Saved Projects & History</button><button id="menuHelpButton" type="button">? Help & Support</button><button id="menuSignOutButton" type="button">↪ Sign Out</button></div></div></div></div></header>
-<div id="securityGate" class="gate"><div class="gate-card"><h2>Location & Human Verification</h2><p>Allow device location so MEGA CREATOR AI can verify your current country and available regional details. Then complete Cloudflare's separate human check.</p><div id="locationStatus" class="status show waiting">Requesting your device location…</div><div class="button-row"><button id="requestLocationButton" class="btn btn-secondary" type="button">Allow / Retry Location</button></div><div id="turnstile-widget" class="hidden"></div><div id="securityStatus" class="status"></div><p class="info">Your coordinates are used for verification and are not displayed as your address. If location permission is denied, account access remains locked.</p></div></div>
+<div id="securityGate" class="gate"><div class="gate-card"><h2>Human Verification</h2><p>Complete this security check before accessing MEGA CREATOR AI. A successful verification lasts up to 24 hours.</p><div id="turnstile-widget"></div><div id="securityStatus" class="status"></div></div></div>
 <div id="accountGate" class="gate hidden"><div class="gate-card"><h2>Welcome to MEGA CREATOR AI</h2><p>Use your email address to create an account or sign in. Email confirmation is required.</p>
 <div class="gate-tabs"><button id="showLogin" class="btn btn-primary" type="button">Sign In</button><button id="showSignup" class="btn btn-secondary" type="button">Create Account</button></div>
 <form id="accountForm"><label for="accountEmail">Email address</label><input id="accountEmail" type="email" autocomplete="email" required maxlength="254" placeholder="you@example.com"><label for="accountPassword">Password</label><div class="password-row"><input id="accountPassword" type="password" autocomplete="current-password" minlength="8" required placeholder="At least 8 characters"><button class="btn btn-secondary password-toggle" type="button" data-toggle-password="accountPassword" aria-label="Show password">Show</button></div>
@@ -122,7 +122,7 @@ footer{text-align:center;color:#777;font-size:12px;padding:25px 12px;border-top:
    <textarea id="profileBio" maxlength="250" rows="3" placeholder="Tell people a little about yourself (maximum 250 characters)"></textarea>
    <label for="profileCountry">Automatically Detected Country</label>
    <input id="profileCountry" type="text" readonly placeholder="Complete security verification first">
-   <p class="info">Your country and available regional details are detected from device GPS and verified by the server.</p>
+   <p class="info">Your country is detected from your device location during security verification.</p>
    <button id="saveProfileButton" class="btn btn-primary" type="submit">Save Profile</button>
   </form>
 
@@ -184,7 +184,7 @@ function splashMessage(message){const el=document.querySelector(".splash-loading
 function scheduleStartupRetry(){if(startupComplete||startupRetryTimer)return;startupRetryTimer=setTimeout(()=>{startupRetryTimer=null;start();},2500);}
 function withTimeout(promise,milliseconds,label){let timer;return Promise.race([promise,new Promise((_,reject)=>{timer=setTimeout(()=>reject(new Error(label||"The connection is taking too long.")),milliseconds);})]).finally(()=>clearTimeout(timer));}
 const $=id=>document.getElementById(id);
-const state={studio:"general",busy:false,turnstileId:null,turnstileRendered:false,turnstileLoading:false,turnstileWaitTimer:null,securityToken:null,location:null,history:[],accountMode:"login",turnstileApiReady:!!window.__turnstileReady,recoveryRequired:window.location.hash.includes("type=recovery"),savingTest:false};
+const state={studio:"general",busy:false,turnstileId:null,turnstileRendered:false,turnstileLoading:false,turnstileWaitTimer:null,securityToken:null,history:[],accountMode:"login",turnstileApiReady:!!window.__turnstileReady,recoveryRequired:window.location.hash.includes("type=recovery"),savingTest:false};
 let supabaseClient=null;
 let avatarPreviewUrl=null;
 const studioDescriptions={general:"All-in-One: Tell the AI what you want to create.",movies:"Movies & Films: Develop film ideas, scripts and scenes.",stories:"Stories: Develop original stories and storytelling content.",drama:"Drama: Create drama scripts, episodes and scenes.",children:"Children: Create children's stories, cartoons and educational content.",nursery:"Nursery Rhymes: Develop children's songs, lyrics and animation plans.",social:"Social Media: Create posts, captions, quotes and promotional content.",images:"Image Studio: Develop image ideas and image-generation instructions.",video:"Video Studio: Develop video concepts, scripts and scene plans.",voice:"Voice Studio: Develop narration, voiceover and audio scripts."};
@@ -192,9 +192,8 @@ function status(id,message,type="waiting"){const el=$(id);el.textContent=message
 function clearStatus(id){$(id).textContent="";$(id).className="status";}
 function isConfirmed(user){return !!(user&&(user.email_confirmed_at||user.confirmed_at));}
 function clearSavedSecuritySession(){try{localStorage.removeItem(CONFIG.sessionStorageKey);}catch(e){}}
-function savedSecuritySession(){try{const x=JSON.parse(localStorage.getItem(CONFIG.sessionStorageKey)||"null");const valid=x&&typeof x.token==="string"&&x.token.trim()!==""&&Number.isFinite(Number(x.expiresAt))&&Number(x.expiresAt)>Math.floor(Date.now()/1000)&&typeof x.countryCode==="string"&&/^[A-Z]{2}$/.test(x.countryCode)&&typeof x.countryName==="string"&&x.countryName.trim()!==""&&x.locationSource==="gps";if(valid)return x;}catch(e){}clearSavedSecuritySession();return null;}
+function savedSecuritySession(){try{const x=JSON.parse(localStorage.getItem(CONFIG.sessionStorageKey)||"null");const valid=x&&typeof x.token==="string"&&x.token.trim()!==""&&Number.isFinite(Number(x.expiresAt))&&Number(x.expiresAt)>Math.floor(Date.now()/1000)&&typeof x.countryCode==="string"&&/^[A-Z]{2}$/.test(x.countryCode)&&typeof x.countryName==="string"&&x.countryName.trim()!=="";if(valid)return x;}catch(e){}clearSavedSecuritySession();return null;}
 function verifiedCountry(){const session=savedSecuritySession();return session?session.countryName:"";}
-function verifiedLocationSummary(){const x=savedSecuritySession();if(!x)return "";return [x.countryName,x.region,x.city,x.town].filter(Boolean).join(", ");}
 function showAccountGate(){$("securityGate").classList.add("hidden");$("accountGate").classList.remove("hidden");$("appMain").classList.add("hidden");}
 function showPasswordRecovery(session){state.recoveryRequired=true;showAccountGate();$("accountForm").classList.add("hidden");$("showLogin").classList.add("hidden");$("showSignup").classList.add("hidden");$("otpPanel").classList.add("hidden");$("forgotPassword").classList.add("hidden");$("passwordResetPanel").classList.remove("hidden");if(session&&session.user&&session.user.email)$("accountEmail").value=session.user.email;status("accountStatus","Password recovery verified. Create a new password before entering the studio.","success");}
 function showApp(user){$("securityGate").classList.add("hidden");$("accountGate").classList.add("hidden");$("appMain").classList.remove("hidden");showView("home");const initial=((user.user_metadata&&user.user_metadata.display_name)||user.email||"U").trim().charAt(0).toUpperCase()||"U";displayAvatar(null,initial);loadProfile(user);loadHistory();}
@@ -216,7 +215,7 @@ async function loadProfile(userFromAuth){
   $("profileBio").value=(data&&data.bio)||"";
   const country=verifiedCountry();
   $("profileCountry").value=country;
-  $("profileCountryDisplay").textContent=country?`Verified location: ${verifiedLocationSummary()||country}`:"Location will appear after GPS verification.";
+  $("profileCountryDisplay").textContent=country?`Country: ${country} (automatically detected)`:"Country will appear after security verification.";
   $("profileNameHeading").textContent=name||"Your Profile";
   const initial=(name||user.email||"U").trim().charAt(0).toUpperCase()||"U";
   displayAvatar(data&&data.avatar_path?data.avatar_path:null,initial);
@@ -242,7 +241,7 @@ async function saveProfile(event){
   if(metadataError)throw new Error("Your profile was saved, but account display-name metadata could not be updated: "+metadataError.message);
   $("profileNameHeading").textContent=displayName||"Your Profile";
   $("profileCountry").value=country;
-  $("profileCountryDisplay").textContent=`Verified location: ${verifiedLocationSummary()||country}`;
+  $("profileCountryDisplay").textContent=`Country: ${country} (automatically detected)`;
   const initial=(displayName||session.user.email||"U").trim().charAt(0).toUpperCase()||"U";
   const {data:profileRow}=await supabaseClient.from("profiles").select("avatar_path").eq("id",session.user.id).maybeSingle();
   displayAvatar(profileRow&&profileRow.avatar_path?profileRow.avatar_path:null,initial);
@@ -266,8 +265,8 @@ async function changeAccountEmail(event){
 }
 async function sendPhoneChangeCode(event){
  event.preventDefault();
- const button=$("sendPhoneCodeButton"),phone=$("newPhone").value.trim().replace(/[\\s()-]/g,"");
- if(!/^\\+[1-9]\\d{7,14}$/.test(phone)){status("phoneChangeStatus","Enter a valid phone number with country code, for example +2348012345678.","error");return;}
+ const button=$("sendPhoneCodeButton"),phone=$("newPhone").value.trim().replace(/[\s()-]/g,"");
+ if(!/^\+[1-9]\d{7,14}$/.test(phone)){status("phoneChangeStatus","Enter a valid phone number with country code, for example +2348012345678.","error");return;}
  button.disabled=true;button.textContent="Sending code…";clearStatus("phoneChangeStatus");
  try{
   const {error}=await supabaseClient.auth.updateUser({phone});
@@ -278,8 +277,8 @@ async function sendPhoneChangeCode(event){
 }
 async function verifyPhoneChange(){
  const button=$("verifyPhoneChangeButton");
- const phone=$("newPhone").value.trim().replace(/[\\s()-]/g,"");
- const token=$("phoneChangeCode").value.trim().replace(/\\s/g,"");
+ const phone=$("newPhone").value.trim().replace(/[\s()-]/g,"");
+ const token=$("phoneChangeCode").value.trim().replace(/\s/g,"");
  if(!phone||!token){status("phoneChangeStatus","Enter the phone number and SMS verification code.","error");return;}
  button.disabled=true;button.textContent="Verifying…";clearStatus("phoneChangeStatus");
  try{
@@ -385,23 +384,9 @@ async function removeAvatar(){
  }catch(err){status("avatarStatus","Could not remove your picture: "+(err.message||"Unknown error"),"error");}
  finally{button.disabled=false;}
 }
-function showSecurityGate(){$("securityGate").classList.remove("hidden");$("accountGate").classList.add("hidden");$("appMain").classList.add("hidden");requestDeviceLocation();}
-function requestDeviceLocation(){
- if(!window.isSecureContext){status("locationStatus","Location access requires a secure HTTPS page. Open the official GitHub Pages website.","error");return;}
- if(!navigator.geolocation){status("locationStatus","This browser does not support device location. Use an updated browser with location permission enabled.","error");return;}
- $("requestLocationButton").disabled=true;status("locationStatus","Requesting your current GPS location…");
- navigator.geolocation.getCurrentPosition(position=>{
-  const latitude=Number(position.coords.latitude),longitude=Number(position.coords.longitude);
-  if(!Number.isFinite(latitude)||!Number.isFinite(longitude)||Math.abs(latitude)>90||Math.abs(longitude)>180){state.location=null;status("locationStatus","Your device returned invalid coordinates. Please try again.","error");$("requestLocationButton").disabled=false;return;}
-  state.location={latitude,longitude,accuracy:Number(position.coords.accuracy)||null};
-  status("locationStatus","Device location received. Complete the separate human verification below.","success");
-  $("turnstile-widget").classList.remove("hidden");renderTurnstile();$("requestLocationButton").disabled=false;
- },error=>{state.location=null;$("turnstile-widget").classList.add("hidden");const messages={1:"Location permission was denied. Allow location access in your browser settings, then tap Retry Location.",2:"Your location could not be determined. Check device location/GPS and internet access, then try again.",3:"Location request timed out. Move to an area with a better GPS signal and try again."};status("locationStatus",messages[error.code]||"Could not access your device location. Please try again.","error");$("requestLocationButton").disabled=false;},{enableHighAccuracy:true,timeout:25000,maximumAge:0});
-}
-$("requestLocationButton").addEventListener("click",requestDeviceLocation);
+function showSecurityGate(){$("securityGate").classList.remove("hidden");$("accountGate").classList.add("hidden");$("appMain").classList.add("hidden");renderTurnstile();}
 window.renderTurnstileNow=function(){state.turnstileApiReady=true;renderTurnstile();};
 function renderTurnstile(){
- if(!state.location)return;
  if(state.turnstileRendered||state.turnstileLoading)return;
  const widget=$("turnstile-widget");
  if(!widget){status("securityStatus","Security verification area is missing. Refresh the page.","error");return;}
@@ -437,7 +422,7 @@ function renderTurnstile(){
   else mountWidget();
  }catch(err){state.turnstileLoading=false;status("securityStatus","Cloudflare initialization error: "+(err&&err.message?err.message:String(err))+". Check the Turnstile site key and allowed hostname.","error");}
 }
-async function completeVerification(turnstileToken){if(!state.location){status("securityStatus","Device location is required before verification.","error");return;}status("securityStatus","Checking your GPS location and human verification…");try{const response=await fetch(CONFIG.workerUrl+"/api/verify",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({turnstileToken,latitude:state.location.latitude,longitude:state.location.longitude,lat:state.location.latitude,lon:state.location.longitude})});let data;try{data=await response.json();}catch(e){throw new Error("The verification server returned an invalid response.");}if(!response.ok||!data.success||typeof data.sessionToken!=="string"||!data.sessionToken.trim()||!Number.isFinite(Number(data.expiresAt))||Number(data.expiresAt)<=Math.floor(Date.now()/1000))throw new Error(data.message||data.error||"Verification failed. Please try again.");if(typeof data.countryCode!=="string"||! /^[A-Z]{2}$/.test(data.countryCode)||typeof data.countryName!=="string"||!data.countryName.trim())throw new Error("Security verification succeeded, but the server did not return the detected country. Please contact support or update the Worker /api/verify response to include countryCode and countryName.");if(data.locationSource&&String(data.locationSource).toLowerCase()!=="gps")throw new Error("The verification server did not confirm GPS-based location. Account access remains locked.");const saved={token:data.sessionToken,expiresAt:data.expiresAt,countryCode:data.countryCode,countryName:data.countryName.trim(),region:String(data.state||data.province||data.region||""),city:String(data.city||data.locality||""),town:String(data.town||data.suburb||data.village||""),locationSource:"gps"};localStorage.setItem(CONFIG.sessionStorageKey,JSON.stringify(saved));state.securityToken=data.sessionToken;status("locationStatus","Location verified: "+[saved.countryName,saved.region,saved.city,saved.town].filter(Boolean).join(", "),"success");showAccountGate();}catch(err){status("securityStatus",err.message||"Verification failed. Please try again.","error");if(window.turnstile&&state.turnstileId!==null){try{window.turnstile.reset(state.turnstileId);}catch(e){}}}}
+async function completeVerification(turnstileToken){status("securityStatus","Checking your verification…");try{const response=await fetch(CONFIG.workerUrl+"/api/verify",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({turnstileToken})});let data;try{data=await response.json();}catch(e){throw new Error("The verification server returned an invalid response.");}if(!response.ok||!data.success||typeof data.sessionToken!=="string"||!data.sessionToken.trim()||!Number.isFinite(Number(data.expiresAt))||Number(data.expiresAt)<=Math.floor(Date.now()/1000))throw new Error(data.message||data.error||"Verification failed. Please try again.");if(typeof data.countryCode!=="string"||! /^[A-Z]{2}$/.test(data.countryCode)||typeof data.countryName!=="string"||!data.countryName.trim())throw new Error("Security verification succeeded, but the server did not return the detected country. Please contact support or update the Worker /api/verify response to include countryCode and countryName.");const saved={token:data.sessionToken,expiresAt:data.expiresAt,countryCode:data.countryCode,countryName:data.countryName.trim(),locationSource:data.locationSource||"network"};localStorage.setItem(CONFIG.sessionStorageKey,JSON.stringify(saved));state.securityToken=data.sessionToken;showAccountGate();}catch(err){status("securityStatus",err.message||"Verification failed. Please try again.","error");if(window.turnstile&&state.turnstileId!==null){try{window.turnstile.reset(state.turnstileId);}catch(e){}}}}
 function selectStudio(name){if(!studioDescriptions[name])return;state.studio=name;document.querySelectorAll(".studio-button").forEach(button=>button.classList.toggle("active",button.dataset.studio===name));$("studioDescription").textContent=studioDescriptions[name];}
 document.querySelectorAll(".studio-button").forEach(button=>button.addEventListener("click",()=>selectStudio(button.dataset.studio)));
 function setAccountMode(mode){if(state.recoveryRequired)return;state.accountMode=mode;const signup=mode==="signup";$("showLogin").className="btn "+(!signup?"btn-primary":"btn-secondary");$("showSignup").className="btn "+(signup?"btn-primary":"btn-secondary");$("displayNameWrap").classList.toggle("hidden",!signup);$("confirmPasswordWrap").classList.toggle("hidden",!signup);$("accountPassword").autocomplete=signup?"new-password":"current-password";$("confirmPassword").required=signup;$("accountSubmit").textContent=signup?"Create Account":"Sign In";$("forgotPassword").classList.toggle("hidden",signup);$("otpPanel").classList.add("hidden");$("passwordResetPanel").classList.add("hidden");clearStatus("accountStatus");}
@@ -465,7 +450,7 @@ async function saveDetectedCountryAtSignup(user){
   if(error)throw error;
  }
  // Keep the detected value available in the user's account metadata as well.
- const location=savedSecuritySession()||{};const {error:metadataError}=await supabaseClient.auth.updateUser({data:{country,country_code:location.countryCode||"",state:location.region||"",city:location.city||"",town:location.town||""}});
+ const {error:metadataError}=await supabaseClient.auth.updateUser({data:{country,country_code:(savedSecuritySession()||{}).countryCode||""}});
  if(metadataError)throw metadataError;
  return country;
 }
