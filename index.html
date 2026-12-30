@@ -72,7 +72,7 @@ footer{text-align:center;color:#777;font-size:12px;padding:25px 12px;border-top:
  </div>
 </div>
 <header><div class="header-inner"><div class="logo">MEGA <span>CREATOR AI</span></div><div class="top-actions"><button id="headerProfileButton" class="avatar-btn" type="button" aria-label="Open profile">U</button><div class="menu-wrap"><button id="moreMenuButton" class="icon-btn" type="button" aria-label="More options" aria-expanded="false">⋮</button><div id="moreMenu" class="popup-menu hidden"><button id="menuHomeButton" type="button">⌂ Home / Creative Studios</button><button id="menuProfileButton" type="button">👤 My Profile</button><button id="menuHistoryButton" type="button">▤ Saved Projects & History</button><button id="menuHelpButton" type="button">? Help & Support</button><button id="menuSignOutButton" type="button">↪ Sign Out</button></div></div></div></div></header>
-<div id="securityGate" class="gate"><div class="gate-card"><h2>Human Verification</h2><p>Complete this security check before accessing MEGA CREATOR AI. A successful verification lasts up to 24 hours.</p><div id="turnstile-widget"></div><div id="securityStatus" class="status"></div></div></div>
+<div id="securityGate" class="gate"><div class="gate-card"><h2>Human Verification</h2><p>Complete Cloudflare’s human security check before accessing MEGA CREATOR AI. A successful verification lasts up to 24 hours. Location and country verification are temporarily disabled.</p><div id="turnstile-widget"></div><div id="securityStatus" class="status"></div></div></div>
 <div id="accountGate" class="gate hidden"><div class="gate-card"><h2>Welcome to MEGA CREATOR AI</h2><p>Use your email address to create an account or sign in. Email confirmation is required.</p>
 <div class="gate-tabs"><button id="showLogin" class="btn btn-primary" type="button">Sign In</button><button id="showSignup" class="btn btn-secondary" type="button">Create Account</button></div>
 <form id="accountForm"><label for="accountEmail">Email address</label><input id="accountEmail" type="email" autocomplete="email" required maxlength="254" placeholder="you@example.com"><label for="accountPassword">Password</label><div class="password-row"><input id="accountPassword" type="password" autocomplete="current-password" minlength="8" required placeholder="At least 8 characters"><button class="btn btn-secondary password-toggle" type="button" data-toggle-password="accountPassword" aria-label="Show password">Show</button></div>
@@ -97,7 +97,6 @@ footer{text-align:center;color:#777;font-size:12px;padding:25px 12px;border-top:
   <div class="profile-avatar" id="profileAvatar" aria-label="Profile picture">U</div>
   <h2 id="profileNameHeading">Your Profile</h2>
   <p class="muted">Personal account</p>
-  <p class="muted" id="profileCountryDisplay">Country will appear after security verification.</p>
   <div class="avatar-file">
    <label for="avatarFile">Profile Picture</label>
    <input id="avatarFile" type="file" accept="image/png,image/jpeg,image/webp">
@@ -120,9 +119,6 @@ footer{text-align:center;color:#777;font-size:12px;padding:25px 12px;border-top:
    <input id="profileDisplayName" type="text" maxlength="80" autocomplete="name" placeholder="Enter your display name">
    <label for="profileBio">Short bio</label>
    <textarea id="profileBio" maxlength="250" rows="3" placeholder="Tell people a little about yourself (maximum 250 characters)"></textarea>
-   <label for="profileCountry">Automatically Detected Country</label>
-   <input id="profileCountry" type="text" readonly placeholder="Complete security verification first">
-   <p class="info">Your country is detected automatically during Cloudflare security verification. VPNs or proxies may affect the detected country.</p>
    <button id="saveProfileButton" class="btn btn-primary" type="submit">Save Profile</button>
   </form>
 
@@ -191,9 +187,8 @@ const studioDescriptions={general:"All-in-One: Tell the AI what you want to crea
 function status(id,message,type="waiting"){const el=$(id);el.textContent=message;el.className="status show "+type;}
 function clearStatus(id){$(id).textContent="";$(id).className="status";}
 function isConfirmed(user){return !!(user&&(user.email_confirmed_at||user.confirmed_at));}
-function clearSavedSecuritySession(){try{localStorage.removeItem(CONFIG.sessionStorageKey);}catch(e){}}
-function savedSecuritySession(){try{const x=JSON.parse(localStorage.getItem(CONFIG.sessionStorageKey)||"null");const valid=x&&typeof x.token==="string"&&x.token.trim()!==""&&Number.isFinite(Number(x.expiresAt))&&Number(x.expiresAt)>Math.floor(Date.now()/1000)&&typeof x.countryCode==="string"&&/^[A-Z]{2}$/.test(x.countryCode)&&typeof x.countryName==="string"&&x.countryName.trim()!=="";if(valid)return x;}catch(e){}clearSavedSecuritySession();return null;}
-function verifiedCountry(){const session=savedSecuritySession();return session?session.countryName:"";}
+function clearSavedSecuritySession(){try{sessionStorage.removeItem(CONFIG.sessionStorageKey);}catch(e){}}
+function savedSecuritySession(){try{const x=JSON.parse(sessionStorage.getItem(CONFIG.sessionStorageKey)||"null");const valid=x&&typeof x.token==="string"&&x.token.trim()!==""&&Number.isFinite(Number(x.expiresAt))&&Number(x.expiresAt)>Math.floor(Date.now()/1000);if(valid)return x;}catch(e){}clearSavedSecuritySession();return null;}
 function showAccountGate(){$("securityGate").classList.add("hidden");$("accountGate").classList.remove("hidden");$("appMain").classList.add("hidden");}
 function showPasswordRecovery(session){state.recoveryRequired=true;showAccountGate();$("accountForm").classList.add("hidden");$("showLogin").classList.add("hidden");$("showSignup").classList.add("hidden");$("otpPanel").classList.add("hidden");$("forgotPassword").classList.add("hidden");$("passwordResetPanel").classList.remove("hidden");if(session&&session.user&&session.user.email)$("accountEmail").value=session.user.email;status("accountStatus","Password recovery verified. Create a new password before entering the studio.","success");}
 function showApp(user){$("securityGate").classList.add("hidden");$("accountGate").classList.add("hidden");$("appMain").classList.remove("hidden");showView("home");const initial=((user.user_metadata&&user.user_metadata.display_name)||user.email||"U").trim().charAt(0).toUpperCase()||"U";displayAvatar(null,initial);loadProfile(user);loadHistory();}
@@ -213,9 +208,6 @@ async function loadProfile(userFromAuth){
   const name=(data&&data.display_name)||((user.user_metadata&&user.user_metadata.display_name)||"");
   $("profileDisplayName").value=name;
   $("profileBio").value=(data&&data.bio)||"";
-  const country=verifiedCountry();
-  $("profileCountry").value=country;
-  $("profileCountryDisplay").textContent=country?`Country: ${country} (automatically detected)`:"Country will appear after security verification.";
   $("profileNameHeading").textContent=name||"Your Profile";
   const initial=(name||user.email||"U").trim().charAt(0).toUpperCase()||"U";
   displayAvatar(data&&data.avatar_path?data.avatar_path:null,initial);
@@ -227,21 +219,17 @@ async function saveProfile(event){
  const button=$("saveProfileButton");
  const displayName=$("profileDisplayName").value.trim();
  const bio=$("profileBio").value.trim();
- const country=verifiedCountry();
- if(!country){status("profileStatus","Your country is not available yet. Complete Cloudflare security verification again, then reload your profile.","error");return;}
  if(displayName.length>80){status("profileStatus","Display name must be 80 characters or fewer.","error");return;}
  if(bio.length>250){status("profileStatus","Your bio must be 250 characters or fewer.","error");return;}
  button.disabled=true;button.textContent="Saving…";clearStatus("profileStatus");
  try{
   const session=await currentSession();
   if(!session||!session.user||!isConfirmed(session.user))throw new Error("Your sign-in session is missing or expired. Please sign in again.");
-  const {error}=await supabaseClient.from("profiles").upsert({id:session.user.id,display_name:displayName,bio,country},{onConflict:"id"});
+  const {error}=await supabaseClient.from("profiles").upsert({id:session.user.id,display_name:displayName,bio},{onConflict:"id"});
   if(error)throw error;
   const {error:metadataError}=await supabaseClient.auth.updateUser({data:{display_name:displayName}});
   if(metadataError)throw new Error("Your profile was saved, but account display-name metadata could not be updated: "+metadataError.message);
   $("profileNameHeading").textContent=displayName||"Your Profile";
-  $("profileCountry").value=country;
-  $("profileCountryDisplay").textContent=`Country: ${country} (automatically detected)`;
   const initial=(displayName||session.user.email||"U").trim().charAt(0).toUpperCase()||"U";
   const {data:profileRow}=await supabaseClient.from("profiles").select("avatar_path").eq("id",session.user.id).maybeSingle();
   displayAvatar(profileRow&&profileRow.avatar_path?profileRow.avatar_path:null,initial);
@@ -422,43 +410,42 @@ function renderTurnstile(){
   else mountWidget();
  }catch(err){state.turnstileLoading=false;status("securityStatus","Cloudflare initialization error: "+(err&&err.message?err.message:String(err))+". Check the Turnstile site key and allowed hostname.","error");}
 }
-async function completeVerification(turnstileToken){status("securityStatus","Checking your verification…");try{const response=await fetch(CONFIG.workerUrl+"/api/verify",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({turnstileToken})});let data;try{data=await response.json();}catch(e){throw new Error("The verification server returned an invalid response.");}if(!response.ok||!data.success||typeof data.sessionToken!=="string"||!data.sessionToken.trim()||!Number.isFinite(Number(data.expiresAt))||Number(data.expiresAt)<=Math.floor(Date.now()/1000))throw new Error(data.message||data.error||"Verification failed. Please try again.");if(typeof data.countryCode!=="string"||! /^[A-Z]{2}$/.test(data.countryCode)||typeof data.countryName!=="string"||!data.countryName.trim())throw new Error("Security verification succeeded, but the server did not return the detected country. Please contact support or update the Worker /api/verify response to include countryCode and countryName.");const saved={token:data.sessionToken,expiresAt:data.expiresAt,countryCode:data.countryCode,countryName:data.countryName.trim(),locationSource:data.locationSource||"network"};localStorage.setItem(CONFIG.sessionStorageKey,JSON.stringify(saved));state.securityToken=data.sessionToken;showAccountGate();}catch(err){status("securityStatus",err.message||"Verification failed. Please try again.","error");if(window.turnstile&&state.turnstileId!==null){try{window.turnstile.reset(state.turnstileId);}catch(e){}}}}
+async function completeVerification(turnstileToken){
+ status("securityStatus","Checking your verification…");
+ try{
+  const response=await fetch(CONFIG.workerUrl+"/api/verify",{
+   method:"POST",
+   headers:{"Content-Type":"application/json"},
+   body:JSON.stringify({turnstileToken})
+  });
+  let data;
+  try{data=await response.json();}
+  catch(e){throw new Error("The verification server returned an invalid response.");}
+  const validExpiry=Number.isFinite(Number(data.expiresAt))&&Number(data.expiresAt)>Math.floor(Date.now()/1000);
+  if(!response.ok||data.success!==true||data.humanVerified!==true||typeof data.sessionToken!=="string"||!data.sessionToken.trim()||!validExpiry){
+   throw new Error(data.message||data.error||"Human verification failed. Please try again.");
+  }
+  const saved={token:data.sessionToken,expiresAt:Number(data.expiresAt)};
+  sessionStorage.setItem(CONFIG.sessionStorageKey,JSON.stringify(saved));
+  state.securityToken=data.sessionToken;
+  showAccountGate();
+ }catch(err){
+  status("securityStatus",err.message||"Verification failed. Please try again.","error");
+  if(window.turnstile&&state.turnstileId!==null){try{window.turnstile.reset(state.turnstileId);}catch(e){}}
+ }
+}
 function selectStudio(name){if(!studioDescriptions[name])return;state.studio=name;document.querySelectorAll(".studio-button").forEach(button=>button.classList.toggle("active",button.dataset.studio===name));$("studioDescription").textContent=studioDescriptions[name];}
 document.querySelectorAll(".studio-button").forEach(button=>button.addEventListener("click",()=>selectStudio(button.dataset.studio)));
 function setAccountMode(mode){if(state.recoveryRequired)return;state.accountMode=mode;const signup=mode==="signup";$("showLogin").className="btn "+(!signup?"btn-primary":"btn-secondary");$("showSignup").className="btn "+(signup?"btn-primary":"btn-secondary");$("displayNameWrap").classList.toggle("hidden",!signup);$("confirmPasswordWrap").classList.toggle("hidden",!signup);$("accountPassword").autocomplete=signup?"new-password":"current-password";$("confirmPassword").required=signup;$("accountSubmit").textContent=signup?"Create Account":"Sign In";$("forgotPassword").classList.toggle("hidden",signup);$("otpPanel").classList.add("hidden");$("passwordResetPanel").classList.add("hidden");clearStatus("accountStatus");}
 $("showLogin").addEventListener("click",()=>setAccountMode("login"));$("showSignup").addEventListener("click",()=>setAccountMode("signup"));
 document.querySelectorAll("[data-toggle-password]").forEach(button=>button.addEventListener("click",()=>{const input=$(button.dataset.togglePassword);const showing=input.type==="password";input.type=showing?"text":"password";button.textContent=showing?"Hide":"Show";button.setAttribute("aria-label",showing?"Hide password":"Show password");}));
-$("accountForm").addEventListener("submit",async event=>{event.preventDefault();const email=$("accountEmail").value.trim(),password=$("accountPassword").value;if(password.length<8){status("accountStatus","Use a password with at least 8 characters.","error");return;}if(state.accountMode==="signup"&&password!==$("confirmPassword").value){status("accountStatus","The passwords do not match. Please check them.","error");return;}$("accountSubmit").disabled=true;try{if(state.accountMode==="signup"){const confirmationRedirectUrl="https://michaellife456-maker.github.io/mega-creator-ai/";const {data,error}=await supabaseClient.auth.signUp({email,password,options:{data:{display_name:$("displayName").value.trim()},emailRedirectTo:confirmationRedirectUrl}});if(error)throw error;if(data.session&&isConfirmed(data.user)){status("accountStatus","Account created and confirmed. Signing you in…","success");await afterAuth(data.user);}else{$("otpPanel").classList.add("hidden");status("accountStatus","Your account has been created. Check your email and open the confirmation link. After confirming, return to MEGA CREATOR AI and sign in.","success");}}else{const {data,error}=await supabaseClient.auth.signInWithPassword({email,password});if(error)throw error;if(!isConfirmed(data.user)){await supabaseClient.auth.signOut();throw new Error("Your email is not verified yet. Open the confirmation link sent to your email, then return here and sign in.");}await afterAuth(data.user);}}catch(err){status("accountStatus",err.message||"Account request failed.","error");}finally{$("accountSubmit").disabled=false;}});
+$("accountForm").addEventListener("submit",async event=>{event.preventDefault();const email=$("accountEmail").value.trim(),password=$("accountPassword").value;if(password.length<8){status("accountStatus","Use a password with at least 8 characters.","error");return;}if(state.accountMode==="signup"&&password!==$("confirmPassword").value){status("accountStatus","The passwords do not match. Please check them.","error");return;}$("accountSubmit").disabled=true;try{if(state.accountMode==="signup"){const {data,error}=await supabaseClient.auth.signUp({email,password,options:{data:{display_name:$("displayName").value.trim()}}});if(error)throw error;if(data.session&&isConfirmed(data.user)){status("accountStatus","Account created and confirmed. Signing you in…","success");await afterAuth(data.user);}else{$("otpPanel").classList.remove("hidden");status("accountStatus","A verification code has been sent to your email. Enter that code below to finish creating your account.","success");}}else{const {data,error}=await supabaseClient.auth.signInWithPassword({email,password});if(error)throw error;if(!isConfirmed(data.user)){await supabaseClient.auth.signOut();throw new Error("Your email is not verified yet. Verify your account using the email code first.");}await afterAuth(data.user);}}catch(err){status("accountStatus",err.message||"Account request failed.","error");}finally{$("accountSubmit").disabled=false;}});
 $("verifyOtpButton").addEventListener("click",async()=>{const email=$("accountEmail").value.trim(),token=$("emailOtp").value.trim().replace(/\s/g,"");if(!email||!token){status("accountStatus","Enter your email address and the code sent to it.","error");return;}$("verifyOtpButton").disabled=true;try{const {data,error}=await supabaseClient.auth.verifyOtp({email,token,type:"signup"});if(error)throw error;if(!data.session||!isConfirmed(data.user))throw new Error("The code was accepted, but a confirmed sign-in session was not returned. Please sign in.");status("accountStatus","Email verified successfully. Welcome to MEGA CREATOR AI!","success");await afterAuth(data.user);}catch(err){status("accountStatus",err.message||"Email code verification failed.","error");}finally{$("verifyOtpButton").disabled=false;}});
 $("forgotPassword").addEventListener("click",async()=>{const email=$("accountEmail").value.trim();if(!email){status("accountStatus","Enter your email address first.","error");return;}try{const recoveryRedirectUrl=new URL("./",window.location.href).href;const {error}=await supabaseClient.auth.resetPasswordForEmail(email,{redirectTo:recoveryRedirectUrl});if(error)throw error;status("accountStatus","If this email is registered, a password-reset link has been sent. Open the link in your email to create a new password.","success");}catch(err){status("accountStatus",err.message||"Password reset request failed.","error");}});
 $("resetPasswordButton").addEventListener("click",async()=>{const password=$("newPassword").value,confirmPassword=$("confirmNewPassword").value;if(!state.recoveryRequired){status("accountStatus","Please open the password-reset link from your email again.","error");return;}if(password.length<8){status("accountStatus","Your new password must have at least 8 characters.","error");return;}if(password!==confirmPassword){status("accountStatus","The new passwords do not match. Please check them.","error");return;}$("resetPasswordButton").disabled=true;try{const {data:sessionData,error:sessionError}=await supabaseClient.auth.getSession();if(sessionError)throw sessionError;if(!sessionData.session)throw new Error("Your recovery link has expired or is invalid. Request a new password-reset email.");const {error:updateError}=await supabaseClient.auth.updateUser({password});if(updateError)throw updateError;state.recoveryRequired=false;$("passwordResetPanel").classList.add("hidden");$("accountForm").classList.remove("hidden");$("showLogin").classList.remove("hidden");$("showSignup").classList.remove("hidden");$("accountPassword").value="";$("confirmPassword").value="";$("newPassword").value="";$("confirmNewPassword").value="";await supabaseClient.auth.signOut();setAccountMode("login");status("accountStatus","Your new password has been saved. Please sign in using your new password.","success");history.replaceState(null,"",window.location.pathname+window.location.search);}catch(err){status("accountStatus",err.message||"Password reset failed. Please try again.","error");}finally{$("resetPasswordButton").disabled=false;}});
-async function saveDetectedCountryAtSignup(user){
- const country=verifiedCountry();
- const session=await currentSession();
- if(!country||!user||!session||!session.user||session.user.id!==user.id){
-  if(!country)throw new Error("Your automatically detected country is missing. Please complete Cloudflare verification again.");
-  throw new Error("Your account session is not ready to save the detected country.");
- }
- // Save country immediately after the user's email is confirmed, including first signup.
- const {data:existing,error:readError}=await supabaseClient.from("profiles").select("id").eq("id",user.id).maybeSingle();
- if(readError)throw readError;
- if(existing){
-  const {error}=await supabaseClient.from("profiles").update({country}).eq("id",user.id);
-  if(error)throw error;
- }else{
-  const {error}=await supabaseClient.from("profiles").insert({id:user.id,country});
-  if(error)throw error;
- }
- // Keep the detected value available in the user's account metadata as well.
- const {error:metadataError}=await supabaseClient.auth.updateUser({data:{country,country_code:(savedSecuritySession()||{}).countryCode||""}});
- if(metadataError)throw metadataError;
- return country;
-}
 async function afterAuth(user){
  if(state.recoveryRequired){const {data}=await supabaseClient.auth.getSession();showPasswordRecovery(data.session);return;}
  if(!isConfirmed(user)){await supabaseClient.auth.signOut();showAccountGate();status("accountStatus","Please confirm your email before using the studio.","error");return;}
- try{await saveDetectedCountryAtSignup(user);}
- catch(err){console.error("Could not save detected country to the profile:",err);}
  showApp(user);
 }
 async function signOutUser(){$("appMain").classList.add("hidden");$("conversationOutput").textContent="";$("creationOutput").textContent="";state.history=[];$("historyOutput").replaceChildren();const {error}=await supabaseClient.auth.signOut();if(error)status("accountStatus",error.message,"error");showAccountGate();setAccountMode("login");}
