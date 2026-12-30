@@ -408,11 +408,19 @@ function renderTurnstile(){
    const id=window.turnstile.render(widget,{
     sitekey:CONFIG.turnstileSiteKey,
     theme:"dark",
-    callback:completeVerification,
-    "expired-callback":()=>{status("securityStatus","The security check expired before completion. Please try again.","error");},
-    "timeout-callback":()=>status("securityStatus","Verification timed out. Please try again.","error"),
-    "error-callback":()=>{state.turnstileRendered=false;state.turnstileId=null;state.turnstileLoading=false;status("securityStatus","Cloudflare rejected or could not load this widget. Check that the site key is active and that your GitHub Pages hostname is allowed in the Cloudflare Turnstile settings.","error");}
-   });
+    "error-callback":(errorCode)=>{
+  console.error("Turnstile error code:",errorCode);
+  state.turnstileRendered=false;
+  state.turnstileId=null;
+  state.turnstileLoading=false;
+  status(
+    "securityStatus",
+    "Turnstile error code: "+String(errorCode)+
+    ". Please send this code for troubleshooting.",
+    "error"
+  );
+}
+   }); to
    if(id===undefined||id===null||id==="")throw new Error("Cloudflare did not return a widget ID. Check the Turnstile site key and allowed hostname.");
    state.turnstileId=id;state.turnstileRendered=true;
    status("securityStatus","Complete the security check to continue.");
