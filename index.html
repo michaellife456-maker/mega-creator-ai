@@ -72,8 +72,8 @@ footer{text-align:center;color:#777;font-size:12px;padding:25px 12px;border-top:
  </div>
 </div>
 <header><div class="header-inner"><div class="logo">MEGA <span>CREATOR AI</span></div><div class="top-actions"><button id="headerProfileButton" class="avatar-btn" type="button" aria-label="Open profile">U</button><div class="menu-wrap"><button id="moreMenuButton" class="icon-btn" type="button" aria-label="More options" aria-expanded="false">⋮</button><div id="moreMenu" class="popup-menu hidden"><button id="menuHomeButton" type="button">⌂ Home / Creative Studios</button><button id="menuProfileButton" type="button">👤 My Profile</button><button id="menuHistoryButton" type="button">▤ Saved Projects & History</button><button id="menuHelpButton" type="button">? Help & Support</button><button id="menuSignOutButton" type="button">↪ Sign Out</button></div></div></div></div></header>
-<div id="securityGate" class="gate hidden"><div class="gate-card"><h2>Human Verification</h2><p id="securityDescription">Complete this check before creating your account. You only need to verify once for this account.</p><div id="turnstile-widget"></div><div id="securityStatus" class="status"></div></div></div>
-<div id="accountGate" class="gate"><div class="gate-card"><h2>Welcome to MEGA CREATOR AI</h2><p>Sign in to your existing account, or complete Human Verification before the new-account registration form opens. Email confirmation is required.</p>
+<div id="securityGate" class="gate"><div class="gate-card"><h2>Human Verification</h2><p>Complete this security check before accessing MEGA CREATOR AI. Complete the security check to continue. Account verification status is checked by the secure service.</p><div id="turnstile-widget"></div><div id="securityStatus" class="status"></div></div></div>
+<div id="accountGate" class="gate hidden"><div class="gate-card"><h2>Welcome to MEGA CREATOR AI</h2><p>Use your email address to create an account or sign in. Email confirmation is required.</p>
 <div class="gate-tabs"><button id="showLogin" class="btn btn-primary" type="button">Sign In</button><button id="showSignup" class="btn btn-secondary" type="button">Create Account</button></div>
 <form id="accountForm"><label for="accountEmail">Email address</label><input id="accountEmail" type="email" autocomplete="email" required maxlength="254" placeholder="you@example.com"><label for="accountPassword">Password</label><div class="password-row"><input id="accountPassword" type="password" autocomplete="current-password" minlength="8" required placeholder="At least 8 characters"><button class="btn btn-secondary password-toggle" type="button" data-toggle-password="accountPassword" aria-label="Show password">Show</button></div>
 <div id="confirmPasswordWrap" class="hidden"><label for="confirmPassword">Confirm password</label><div class="password-row"><input id="confirmPassword" type="password" autocomplete="new-password" minlength="8" placeholder="Enter the same password"><button class="btn btn-secondary password-toggle" type="button" data-toggle-password="confirmPassword" aria-label="Show confirm password">Show</button></div></div>
@@ -97,7 +97,7 @@ footer{text-align:center;color:#777;font-size:12px;padding:25px 12px;border-top:
   <div class="profile-avatar" id="profileAvatar" aria-label="Profile picture">U</div>
   <h2 id="profileNameHeading">Your Profile</h2>
   <p class="muted">Personal account</p>
-  <p class="muted" id="profileCountryDisplay">Country is optional and can be entered in your profile.</p>
+  <p class="muted" id="profileCountryDisplay">Country will appear after security verification.</p>
   <div class="avatar-file">
    <label for="avatarFile">Profile Picture</label>
    <input id="avatarFile" type="file" accept="image/png,image/jpeg,image/webp">
@@ -120,8 +120,8 @@ footer{text-align:center;color:#777;font-size:12px;padding:25px 12px;border-top:
    <input id="profileDisplayName" type="text" maxlength="80" autocomplete="name" placeholder="Enter your display name">
    <label for="profileBio">Short bio</label>
    <textarea id="profileBio" maxlength="250" rows="3" placeholder="Tell people a little about yourself (maximum 250 characters)"></textarea>
-   <label for="profileCountry">Country (optional)</label>
-   <input id="profileCountry" type="text" maxlength="100" placeholder="Enter your country">
+   <label for="profileCountry">Automatically Detected Country</label>
+   <input id="profileCountry" type="text" readonly placeholder="Complete security verification first">
    <p class="info">Your country is detected automatically during Cloudflare security verification. VPNs or proxies may affect the detected country.</p>
    <button id="saveProfileButton" class="btn btn-primary" type="submit">Save Profile</button>
   </form>
@@ -172,7 +172,7 @@ footer{text-align:center;color:#777;font-size:12px;padding:25px 12px;border-top:
 
 <script>
 "use strict";
-const CONFIG={supabaseUrl:"https://hjxtmftigcwbdbklluxy.supabase.co",supabasePublishableKey:"sb_publishable_70o6xcO3X3t9boSzAO-log_ErdRBv7W",workerUrl:"https://mega-creator-ai-api.michaellife456.workers.dev",turnstileSiteKey:"0x4AAAAAAHA5WeZdObiBK4_K",verificationReceiptKey:"mega_creator_ai_pending_verification_receipt",verificationPurposeKey:"mega_creator_ai_verification_purpose",maxMessageLength:1000,maxHistoryLength:10000,historyLimit:50};
+const CONFIG={supabaseUrl:"https://hjxtmftigcwbdbklluxy.supabase.co",supabasePublishableKey:"sb_publishable_70o6xcO3X3t9boSzAO-log_ErdRBv7W",workerUrl:"https://mega-creator-ai-api.michaellife456.workers.dev",turnstileSiteKey:"0x4AAAAAAHA5WeZdObiBK4_K",sessionStorageKey:"mega_creator_ai_verified_session",maxMessageLength:1000,maxHistoryLength:10000,historyLimit:50,aiGenerationEnabled:false};
 const splashStartedAt=Date.now();
 let splashHidden=false;
 let startupInProgress=false;
@@ -184,15 +184,16 @@ function splashMessage(message){const el=document.querySelector(".splash-loading
 function scheduleStartupRetry(){if(startupComplete||startupRetryTimer)return;startupRetryTimer=setTimeout(()=>{startupRetryTimer=null;start();},2500);}
 function withTimeout(promise,milliseconds,label){let timer;return Promise.race([promise,new Promise((_,reject)=>{timer=setTimeout(()=>reject(new Error(label||"The connection is taking too long.")),milliseconds);})]).finally(()=>clearTimeout(timer));}
 const $=id=>document.getElementById(id);
-const state={studio:"general",busy:false,turnstileId:null,turnstileRendered:false,turnstileLoading:false,turnstileWaitTimer:null,pendingVerificationReceipt:localStorage.getItem("mega_creator_ai_pending_verification_receipt")||"",verificationPurpose:localStorage.getItem("mega_creator_ai_verification_purpose")||"signup",history:[],accountMode:"login",turnstileApiReady:!!window.__turnstileReady,recoveryRequired:window.location.hash.includes("type=recovery"),savingTest:false};
+const state={studio:"general",busy:false,turnstileId:null,turnstileRendered:false,turnstileLoading:false,turnstileWaitTimer:null,securityToken:null,history:[],accountMode:"login",turnstileApiReady:!!window.__turnstileReady,recoveryRequired:window.location.hash.includes("type=recovery"),savingTest:false};
 let supabaseClient=null;
 let avatarPreviewUrl=null;
 const studioDescriptions={general:"All-in-One: Tell the AI what you want to create.",movies:"Movies & Films: Develop film ideas, scripts and scenes.",stories:"Stories: Develop original stories and storytelling content.",drama:"Drama: Create drama scripts, episodes and scenes.",children:"Children: Create children's stories, cartoons and educational content.",nursery:"Nursery Rhymes: Develop children's songs, lyrics and animation plans.",social:"Social Media: Create posts, captions, quotes and promotional content.",images:"Image Studio: Develop image ideas and image-generation instructions.",video:"Video Studio: Develop video concepts, scripts and scene plans.",voice:"Voice Studio: Develop narration, voiceover and audio scripts."};
 function status(id,message,type="waiting"){const el=$(id);el.textContent=message;el.className="status show "+type;}
 function clearStatus(id){$(id).textContent="";$(id).className="status";}
 function isConfirmed(user){return !!(user&&(user.email_confirmed_at||user.confirmed_at));}
-function savePendingReceipt(receipt,purpose){state.pendingVerificationReceipt=receipt||"";state.verificationPurpose=purpose||"signup";try{if(receipt)localStorage.setItem(CONFIG.verificationReceiptKey,receipt);else localStorage.removeItem(CONFIG.verificationReceiptKey);localStorage.setItem(CONFIG.verificationPurposeKey,state.verificationPurpose);}catch(e){}}
-function clearPendingReceipt(){state.pendingVerificationReceipt="";state.verificationPurpose="signup";try{localStorage.removeItem(CONFIG.verificationReceiptKey);localStorage.removeItem(CONFIG.verificationPurposeKey);}catch(e){}}
+function clearSavedSecuritySession(){try{localStorage.removeItem(CONFIG.sessionStorageKey);}catch(e){}}
+function savedSecuritySession(){try{const x=JSON.parse(localStorage.getItem(CONFIG.sessionStorageKey)||"null");const valid=x&&typeof x.token==="string"&&x.token.trim()!==""&&Number.isFinite(Number(x.expiresAt))&&Number(x.expiresAt)>Math.floor(Date.now()/1000)&&typeof x.countryCode==="string"&&/^[A-Z]{2}$/.test(x.countryCode)&&typeof x.countryName==="string"&&x.countryName.trim()!=="";if(valid)return x;}catch(e){}clearSavedSecuritySession();return null;}
+function verifiedCountry(){const session=savedSecuritySession();return session?session.countryName:"";}
 function showAccountGate(){$("securityGate").classList.add("hidden");$("accountGate").classList.remove("hidden");$("appMain").classList.add("hidden");}
 function showPasswordRecovery(session){state.recoveryRequired=true;showAccountGate();$("accountForm").classList.add("hidden");$("showLogin").classList.add("hidden");$("showSignup").classList.add("hidden");$("otpPanel").classList.add("hidden");$("forgotPassword").classList.add("hidden");$("passwordResetPanel").classList.remove("hidden");if(session&&session.user&&session.user.email)$("accountEmail").value=session.user.email;status("accountStatus","Password recovery verified. Create a new password before entering the studio.","success");}
 function showApp(user){$("securityGate").classList.add("hidden");$("accountGate").classList.add("hidden");$("appMain").classList.remove("hidden");showView("home");const initial=((user.user_metadata&&user.user_metadata.display_name)||user.email||"U").trim().charAt(0).toUpperCase()||"U";displayAvatar(null,initial);loadProfile(user);loadHistory();}
@@ -204,7 +205,6 @@ async function loadProfile(userFromAuth){
   if(!session||!session.user)throw new Error("Please sign in again to view your profile.");
   const user=userFromAuth||session.user;
   $("profileEmail").textContent=user.email||"Not available";
-  $("profileEmail").textContent=user.email||"Not available";
   if(user.phone && !$("newPhone").value)$("newPhone").value=user.phone;
   $("profileUserId").textContent=user.id;
   const {data,error}=await supabaseClient.from("profiles").select("id,display_name,bio,created_at,avatar_path").eq("id",user.id).maybeSingle();
@@ -212,9 +212,9 @@ async function loadProfile(userFromAuth){
   const name=(data&&data.display_name)||((user.user_metadata&&user.user_metadata.display_name)||"");
   $("profileDisplayName").value=name;
   $("profileBio").value=(data&&data.bio)||"";
-  const country=(data&&data.country)||"";
+  const country=verifiedCountry();
   $("profileCountry").value=country;
-  $("profileCountryDisplay").textContent=country?`Country: ${country}`:"Country is optional and can be entered in your profile.";
+  $("profileCountryDisplay").textContent=country?`Country: ${country} (automatically detected)`:"Country will appear after security verification.";
   $("profileNameHeading").textContent=name||"Your Profile";
   const initial=(name||user.email||"U").trim().charAt(0).toUpperCase()||"U";
   displayAvatar(data&&data.avatar_path?data.avatar_path:null,initial);
@@ -226,7 +226,8 @@ async function saveProfile(event){
  const button=$("saveProfileButton");
  const displayName=$("profileDisplayName").value.trim();
  const bio=$("profileBio").value.trim();
- const country=$("profileCountry").value.trim();
+ const country=verifiedCountry();
+ if(!country){status("profileStatus","Your country is not available yet. Complete Cloudflare security verification again, then reload your profile.","error");return;}
  if(displayName.length>80){status("profileStatus","Display name must be 80 characters or fewer.","error");return;}
  if(bio.length>250){status("profileStatus","Your bio must be 250 characters or fewer.","error");return;}
  button.disabled=true;button.textContent="Saving…";clearStatus("profileStatus");
@@ -239,7 +240,7 @@ async function saveProfile(event){
   if(metadataError)throw new Error("Your profile was saved, but account display-name metadata could not be updated: "+metadataError.message);
   $("profileNameHeading").textContent=displayName||"Your Profile";
   $("profileCountry").value=country;
-  $("profileCountryDisplay").textContent=country?`Country: ${country}`:"Country is optional and can be entered in your profile.";
+  $("profileCountryDisplay").textContent=`Country: ${country} (automatically detected)`;
   const initial=(displayName||session.user.email||"U").trim().charAt(0).toUpperCase()||"U";
   const {data:profileRow}=await supabaseClient.from("profiles").select("avatar_path").eq("id",session.user.id).maybeSingle();
   displayAvatar(profileRow&&profileRow.avatar_path?profileRow.avatar_path:null,initial);
@@ -263,8 +264,8 @@ async function changeAccountEmail(event){
 }
 async function sendPhoneChangeCode(event){
  event.preventDefault();
- const button=$("sendPhoneCodeButton"),phone=$("newPhone").value.trim().replace(/[\\s()-]/g,"");
- if(!/^\\+[1-9]\\d{7,14}$/.test(phone)){status("phoneChangeStatus","Enter a valid phone number with country code, for example +2348012345678.","error");return;}
+ const button=$("sendPhoneCodeButton"),phone=$("newPhone").value.trim().replace(/[\s()-]/g,"");
+ if(!/^\+[1-9]\d{7,14}$/.test(phone)){status("phoneChangeStatus","Enter a valid phone number with country code, for example +2348012345678.","error");return;}
  button.disabled=true;button.textContent="Sending code…";clearStatus("phoneChangeStatus");
  try{
   const {error}=await supabaseClient.auth.updateUser({phone});
@@ -275,8 +276,8 @@ async function sendPhoneChangeCode(event){
 }
 async function verifyPhoneChange(){
  const button=$("verifyPhoneChangeButton");
- const phone=$("newPhone").value.trim().replace(/[\\s()-]/g,"");
- const token=$("phoneChangeCode").value.trim().replace(/\\s/g,"");
+ const phone=$("newPhone").value.trim().replace(/[\s()-]/g,"");
+ const token=$("phoneChangeCode").value.trim().replace(/\s/g,"");
  if(!phone||!token){status("phoneChangeStatus","Enter the phone number and SMS verification code.","error");return;}
  button.disabled=true;button.textContent="Verifying…";clearStatus("phoneChangeStatus");
  try{
@@ -382,10 +383,9 @@ async function removeAvatar(){
  }catch(err){status("avatarStatus","Could not remove your picture: "+(err.message||"Unknown error"),"error");}
  finally{button.disabled=false;}
 }
-function showSecurityGate(purpose="signup"){$("securityGate").classList.remove("hidden");$("accountGate").classList.add("hidden");$("appMain").classList.add("hidden");state.verificationPurpose=purpose;try{localStorage.setItem(CONFIG.verificationPurposeKey,purpose);}catch(e){}$("securityDescription").textContent=purpose==="signup"?"Complete this check before the account registration form opens. You only need to do this once for your account.":"This account has not completed Human Verification yet. Complete this check once to continue.";renderTurnstile();}
-window.renderTurnstileNow=function(){state.turnstileApiReady=true;if(!$("securityGate").classList.contains("hidden"))renderTurnstile();};
+function showSecurityGate(){$("securityGate").classList.remove("hidden");$("accountGate").classList.add("hidden");$("appMain").classList.add("hidden");renderTurnstile();}
+window.renderTurnstileNow=function(){state.turnstileApiReady=true;renderTurnstile();};
 function renderTurnstile(){
- if($("securityGate").classList.contains("hidden"))return;
  if(state.turnstileRendered||state.turnstileLoading)return;
  const widget=$("turnstile-widget");
  if(!widget){status("securityStatus","Security verification area is missing. Refresh the page.","error");return;}
@@ -406,7 +406,7 @@ function renderTurnstile(){
     sitekey:CONFIG.turnstileSiteKey,
     theme:"dark",
     callback:completeVerification,
-    "expired-callback":()=>{status("securityStatus","This verification challenge expired before it was completed. Please try again.","error");},
+    "expired-callback":()=>{state.securityToken=null;clearSavedSecuritySession();status("securityStatus","Verification expired. Please complete it again.","error");},
     "timeout-callback":()=>status("securityStatus","Verification timed out. Please try again.","error"),
     "error-callback":()=>{state.turnstileRendered=false;state.turnstileId=null;state.turnstileLoading=false;status("securityStatus","Cloudflare rejected or could not load this widget. Check that the site key is active and that your GitHub Pages hostname is allowed in the Cloudflare Turnstile settings.","error");}
    });
@@ -421,82 +421,49 @@ function renderTurnstile(){
   else mountWidget();
  }catch(err){state.turnstileLoading=false;status("securityStatus","Cloudflare initialization error: "+(err&&err.message?err.message:String(err))+". Check the Turnstile site key and allowed hostname.","error");}
 }
-async function completeVerification(turnstileToken){
- status("securityStatus","Checking your verification…");
- try{
-  const response=await fetch(CONFIG.workerUrl+"/api/verify",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({turnstileToken})});
-  let data;try{data=await response.json();}catch(e){throw new Error("The verification server returned an invalid response.");}
-  if(!response.ok||!data.success||typeof data.verificationReceipt!=="string"||!data.verificationReceipt.trim())throw new Error(data.error||data.message||"Verification failed. Please try again.");
-  savePendingReceipt(data.verificationReceipt,state.verificationPurpose);
-  if(window.turnstile&&state.turnstileId!==null){try{window.turnstile.remove(state.turnstileId);}catch(e){}}
-  state.turnstileRendered=false;state.turnstileId=null;
-  if(state.verificationPurpose==="signup"){
-   showAccountGate();setAccountMode("signup");
-   status("accountStatus","Human verification successful. You can now create your account.","success");
-   return;
-  }
-  const session=await currentSession();
-  if(!session||!isConfirmed(session.user))throw new Error("Your confirmed account session is missing. Please sign in again.");
-  await claimVerificationForUser(session);
-  clearPendingReceipt();showApp(session.user);
- }catch(err){if(state.verificationPurpose==="claim"&&state.pendingVerificationReceipt){showAccountGate();status("accountStatus","Human Verification passed, but the server could not save it yet. Please sign in again to retry without repeating the check. Details: "+(err.message||"Unknown error"),"error");return;}status("securityStatus",err.message||"Verification failed. Please try again.","error");if(window.turnstile&&state.turnstileId!==null){try{window.turnstile.reset(state.turnstileId);}catch(e){}}}
-}
+async function completeVerification(turnstileToken){status("securityStatus","Checking your verification…");try{const response=await fetch(CONFIG.workerUrl+"/api/verify",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({turnstileToken})});let data;try{data=await response.json();}catch(e){throw new Error("The verification server returned an invalid response.");}if(!response.ok||!data.success||typeof data.sessionToken!=="string"||!data.sessionToken.trim()||!Number.isFinite(Number(data.expiresAt))||Number(data.expiresAt)<=Math.floor(Date.now()/1000))throw new Error(data.message||data.error||"Verification failed. Please try again.");if(typeof data.countryCode!=="string"||! /^[A-Z]{2}$/.test(data.countryCode)||typeof data.countryName!=="string"||!data.countryName.trim())throw new Error("Security verification succeeded, but the server did not return the detected country. Please contact support or update the Worker /api/verify response to include countryCode and countryName.");const saved={token:data.sessionToken,expiresAt:data.expiresAt,countryCode:data.countryCode,countryName:data.countryName.trim(),locationSource:data.locationSource||"network"};localStorage.setItem(CONFIG.sessionStorageKey,JSON.stringify(saved));state.securityToken=data.sessionToken;showAccountGate();}catch(err){status("securityStatus",err.message||"Verification failed. Please try again.","error");if(window.turnstile&&state.turnstileId!==null){try{window.turnstile.reset(state.turnstileId);}catch(e){}}}}
 function selectStudio(name){if(!studioDescriptions[name])return;state.studio=name;document.querySelectorAll(".studio-button").forEach(button=>button.classList.toggle("active",button.dataset.studio===name));$("studioDescription").textContent=studioDescriptions[name];}
 document.querySelectorAll(".studio-button").forEach(button=>button.addEventListener("click",()=>selectStudio(button.dataset.studio)));
-function setAccountMode(mode){if(state.recoveryRequired)return;if(mode==="signup"&&(!state.pendingVerificationReceipt||state.verificationPurpose!=="signup")){showSecurityGate("signup");return;}state.accountMode=mode;const signup=mode==="signup";$("showLogin").className="btn "+(!signup?"btn-primary":"btn-secondary");$("showSignup").className="btn "+(signup?"btn-primary":"btn-secondary");$("displayNameWrap").classList.toggle("hidden",!signup);$("confirmPasswordWrap").classList.toggle("hidden",!signup);$("accountPassword").autocomplete=signup?"new-password":"current-password";$("confirmPassword").required=signup;$("accountSubmit").textContent=signup?"Create Account":"Sign In";$("forgotPassword").classList.toggle("hidden",signup);$("otpPanel").classList.add("hidden");$("passwordResetPanel").classList.add("hidden");clearStatus("accountStatus");}
-$("showLogin").addEventListener("click",()=>setAccountMode("login"));$("showSignup").addEventListener("click",()=>{if(state.pendingVerificationReceipt&&state.verificationPurpose==="signup"){setAccountMode("signup");return;}showSecurityGate("signup");});
+function setAccountMode(mode){if(state.recoveryRequired)return;state.accountMode=mode;const signup=mode==="signup";$("showLogin").className="btn "+(!signup?"btn-primary":"btn-secondary");$("showSignup").className="btn "+(signup?"btn-primary":"btn-secondary");$("displayNameWrap").classList.toggle("hidden",!signup);$("confirmPasswordWrap").classList.toggle("hidden",!signup);$("accountPassword").autocomplete=signup?"new-password":"current-password";$("confirmPassword").required=signup;$("accountSubmit").textContent=signup?"Create Account":"Sign In";$("forgotPassword").classList.toggle("hidden",signup);$("otpPanel").classList.add("hidden");$("passwordResetPanel").classList.add("hidden");clearStatus("accountStatus");}
+$("showLogin").addEventListener("click",()=>setAccountMode("login"));$("showSignup").addEventListener("click",()=>setAccountMode("signup"));
 document.querySelectorAll("[data-toggle-password]").forEach(button=>button.addEventListener("click",()=>{const input=$(button.dataset.togglePassword);const showing=input.type==="password";input.type=showing?"text":"password";button.textContent=showing?"Hide":"Show";button.setAttribute("aria-label",showing?"Hide password":"Show password");}));
-$("accountForm").addEventListener("submit",async event=>{
- event.preventDefault();const email=$("accountEmail").value.trim(),password=$("accountPassword").value;
- if(password.length<8){status("accountStatus","Use a password with at least 8 characters.","error");return;}
- if(state.accountMode==="signup"&&(!state.pendingVerificationReceipt||state.verificationPurpose!=="signup")){showSecurityGate("signup");return;}
- if(state.accountMode==="signup"&&password!==$("confirmPassword").value){status("accountStatus","The passwords do not match. Please check them.","error");return;}
- $("accountSubmit").disabled=true;
- try{
-  if(state.accountMode==="signup"){
-   const {data,error}=await supabaseClient.auth.signUp({email,password,options:{data:{display_name:$("displayName").value.trim()}}});if(error)throw error;
-   if(data.session&&isConfirmed(data.user)){status("accountStatus","Account created and confirmed. Saving your one-time verification…","success");await afterAuth(data.user);}
-   else{$("otpPanel").classList.remove("hidden");status("accountStatus","A verification code has been sent to your email. Enter that code to finish creating your account. Your human verification receipt will be linked after email confirmation.","success");}
-  }else{
-   const {data,error}=await supabaseClient.auth.signInWithPassword({email,password});if(error)throw error;
-   if(!isConfirmed(data.user)){await supabaseClient.auth.signOut();throw new Error("Your email is not verified yet. Verify your account using the email code first.");}
-   await afterAuth(data.user);
-  }
- }catch(err){status("accountStatus",err.message||"Account request failed.","error");}
- finally{$("accountSubmit").disabled=false;}
-});
-$("verifyOtpButton").addEventListener("click",async()=>{const email=$("accountEmail").value.trim(),token=$("emailOtp").value.trim().replace(/\s/g,"");if(!email||!token){status("accountStatus","Enter your email address and the code sent to it.","error");return;}$("verifyOtpButton").disabled=true;try{const {data,error}=await supabaseClient.auth.verifyOtp({email,token,type:"signup"});if(error)throw error;if(!data.session||!isConfirmed(data.user))throw new Error("The code was accepted, but a confirmed sign-in session was not returned. Please sign in.");status("accountStatus","Email verified. Saving your one-time human verification…","success");await afterAuth(data.user);}catch(err){status("accountStatus",err.message||"Email code verification failed.","error");}finally{$("verifyOtpButton").disabled=false;}});
+$("accountForm").addEventListener("submit",async event=>{event.preventDefault();const email=$("accountEmail").value.trim(),password=$("accountPassword").value;if(password.length<8){status("accountStatus","Use a password with at least 8 characters.","error");return;}if(state.accountMode==="signup"&&password!==$("confirmPassword").value){status("accountStatus","The passwords do not match. Please check them.","error");return;}$("accountSubmit").disabled=true;try{if(state.accountMode==="signup"){const {data,error}=await supabaseClient.auth.signUp({email,password,options:{data:{display_name:$("displayName").value.trim()}}});if(error)throw error;if(data.session&&isConfirmed(data.user)){status("accountStatus","Account created and confirmed. Signing you in…","success");await afterAuth(data.user);}else{$("otpPanel").classList.remove("hidden");status("accountStatus","A verification code has been sent to your email. Enter that code below to finish creating your account.","success");}}else{const {data,error}=await supabaseClient.auth.signInWithPassword({email,password});if(error)throw error;if(!isConfirmed(data.user)){await supabaseClient.auth.signOut();throw new Error("Your email is not verified yet. Verify your account using the email code first.");}await afterAuth(data.user);}}catch(err){status("accountStatus",err.message||"Account request failed.","error");}finally{$("accountSubmit").disabled=false;}});
+$("verifyOtpButton").addEventListener("click",async()=>{const email=$("accountEmail").value.trim(),token=$("emailOtp").value.trim().replace(/\s/g,"");if(!email||!token){status("accountStatus","Enter your email address and the code sent to it.","error");return;}$("verifyOtpButton").disabled=true;try{const {data,error}=await supabaseClient.auth.verifyOtp({email,token,type:"signup"});if(error)throw error;if(!data.session||!isConfirmed(data.user))throw new Error("The code was accepted, but a confirmed sign-in session was not returned. Please sign in.");status("accountStatus","Email verified successfully. Welcome to MEGA CREATOR AI!","success");await afterAuth(data.user);}catch(err){status("accountStatus",err.message||"Email code verification failed.","error");}finally{$("verifyOtpButton").disabled=false;}});
 $("forgotPassword").addEventListener("click",async()=>{const email=$("accountEmail").value.trim();if(!email){status("accountStatus","Enter your email address first.","error");return;}try{const recoveryRedirectUrl=new URL("./",window.location.href).href;const {error}=await supabaseClient.auth.resetPasswordForEmail(email,{redirectTo:recoveryRedirectUrl});if(error)throw error;status("accountStatus","If this email is registered, a password-reset link has been sent. Open the link in your email to create a new password.","success");}catch(err){status("accountStatus",err.message||"Password reset request failed.","error");}});
 $("resetPasswordButton").addEventListener("click",async()=>{const password=$("newPassword").value,confirmPassword=$("confirmNewPassword").value;if(!state.recoveryRequired){status("accountStatus","Please open the password-reset link from your email again.","error");return;}if(password.length<8){status("accountStatus","Your new password must have at least 8 characters.","error");return;}if(password!==confirmPassword){status("accountStatus","The new passwords do not match. Please check them.","error");return;}$("resetPasswordButton").disabled=true;try{const {data:sessionData,error:sessionError}=await supabaseClient.auth.getSession();if(sessionError)throw sessionError;if(!sessionData.session)throw new Error("Your recovery link has expired or is invalid. Request a new password-reset email.");const {error:updateError}=await supabaseClient.auth.updateUser({password});if(updateError)throw updateError;state.recoveryRequired=false;$("passwordResetPanel").classList.add("hidden");$("accountForm").classList.remove("hidden");$("showLogin").classList.remove("hidden");$("showSignup").classList.remove("hidden");$("accountPassword").value="";$("confirmPassword").value="";$("newPassword").value="";$("confirmNewPassword").value="";await supabaseClient.auth.signOut();setAccountMode("login");status("accountStatus","Your new password has been saved. Please sign in using your new password.","success");history.replaceState(null,"",window.location.pathname+window.location.search);}catch(err){status("accountStatus",err.message||"Password reset failed. Please try again.","error");}finally{$("resetPasswordButton").disabled=false;}});
-async function getPermanentVerificationStatus(session){
- const response=await fetch(CONFIG.workerUrl+"/api/verification-status",{method:"GET",headers:{"Authorization":"Bearer "+session.access_token}});
- let data;try{data=await response.json();}catch(e){throw new Error("The verification server returned an invalid response.");}
- if(!response.ok||data.success!==true)throw new Error(data.error||"Could not check your permanent verification status.");
- return data.verified===true;
-}
-async function claimVerificationForUser(session){
- const receipt=state.pendingVerificationReceipt||localStorage.getItem(CONFIG.verificationReceiptKey)||"";
- if(!receipt)throw new Error("Your one-time verification receipt is missing. Please complete Human Verification again.");
- const response=await fetch(CONFIG.workerUrl+"/api/claim-verification",{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+session.access_token},body:JSON.stringify({verificationReceipt:receipt})});
- let data;try{data=await response.json();}catch(e){throw new Error("The verification server returned an invalid response.");}
- if(!response.ok||data.success!==true||data.verified!==true)throw new Error(data.error||"Your human verification could not be saved to this account. Please try again.");
- return true;
+async function saveDetectedCountryAtSignup(user){
+ const country=verifiedCountry();
+ const session=await currentSession();
+ if(!country||!user||!session||!session.user||session.user.id!==user.id){
+  if(!country)throw new Error("Your automatically detected country is missing. Please complete Cloudflare verification again.");
+  throw new Error("Your account session is not ready to save the detected country.");
+ }
+ // Save country immediately after the user's email is confirmed, including first signup.
+ const {data:existing,error:readError}=await supabaseClient.from("profiles").select("id").eq("id",user.id).maybeSingle();
+ if(readError)throw readError;
+ if(existing){
+  const {error}=await supabaseClient.from("profiles").update({country}).eq("id",user.id);
+  if(error)throw error;
+ }else{
+  const {error}=await supabaseClient.from("profiles").insert({id:user.id,country});
+  if(error)throw error;
+ }
+ // Keep the detected value available in the user's account metadata as well.
+ const {error:metadataError}=await supabaseClient.auth.updateUser({data:{country,country_code:(savedSecuritySession()||{}).countryCode||""}});
+ if(metadataError)throw metadataError;
+ return country;
 }
 async function afterAuth(user){
  if(state.recoveryRequired){const {data}=await supabaseClient.auth.getSession();showPasswordRecovery(data.session);return;}
  if(!isConfirmed(user)){await supabaseClient.auth.signOut();showAccountGate();status("accountStatus","Please confirm your email before using the studio.","error");return;}
- const session=await currentSession();
- if(!session||!session.user||session.user.id!==user.id)throw new Error("Your confirmed account session is not ready. Please sign in again.");
- try{
-  const alreadyVerified=await getPermanentVerificationStatus(session);
-  if(alreadyVerified){clearPendingReceipt();showApp(user);return;}
-  if(state.pendingVerificationReceipt){await claimVerificationForUser(session);clearPendingReceipt();showApp(user);return;}
-  showSecurityGate("claim");
- }catch(err){showAccountGate();status("accountStatus",err.message||"Could not confirm your verification status. Please try again.","error");}
+ try{await saveDetectedCountryAtSignup(user);}
+ catch(err){console.error("Could not save detected country to the profile:",err);}
+ showApp(user);
 }
 async function signOutUser(){$("appMain").classList.add("hidden");$("conversationOutput").textContent="";$("creationOutput").textContent="";state.history=[];$("historyOutput").replaceChildren();const {error}=await supabaseClient.auth.signOut();if(error)status("accountStatus",error.message,"error");showAccountGate();setAccountMode("login");}
 async function currentSession(){const {data,error}=await supabaseClient.auth.getSession();if(error)throw error;return data.session;}
-async function workerRequest(endpoint,payload){const session=await currentSession();if(!session||!isConfirmed(session.user))throw new Error("Please sign in with a confirmed email address.");const response=await fetch(CONFIG.workerUrl+endpoint,{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+session.access_token},body:JSON.stringify(payload)});let data;try{data=await response.json();}catch(e){throw new Error("The server returned an invalid response.");}if(!response.ok||data.success===false){if(data.disabled)throw new Error("AI generation is OFF during testing. No paid AI request was made.");if(response.status===401)throw new Error("Your login or verification session may have expired. Sign in and verify again.");throw new Error(data.error||data.message||"The request failed.");}if(typeof data.content!=="string")throw new Error("The server did not return creative text.");return data.content;}
+function ensureSecurityToken(){const saved=savedSecuritySession();if(saved)return saved.token;clearSavedSecuritySession();showSecurityGate();throw new Error("Your security verification has expired. Complete the human verification again.");}
+async function workerRequest(endpoint,payload){const session=await currentSession();if(!session||!isConfirmed(session.user))throw new Error("Please sign in with a confirmed email address.");const securityToken=ensureSecurityToken();const response=await fetch(CONFIG.workerUrl+endpoint,{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+session.access_token},body:JSON.stringify({...payload,sessionToken:securityToken})});let data;try{data=await response.json();}catch(e){throw new Error("The server returned an invalid response.");}if(!response.ok||data.success===false){if(data.disabled)throw new Error("AI generation is OFF during testing. No paid AI request was made.");if(response.status===401)throw new Error("Your login or verification session may have expired. Sign in and verify again.");throw new Error(data.error||data.message||"The request failed.");}if(typeof data.content!=="string")throw new Error("The server did not return creative text.");return data.content;}
 function setBusy(value){state.busy=value;$("talkButton").disabled=value;$("createButton").disabled=value;$("talkButton").textContent=value?"Please wait…":"Talk to AI";$("createButton").textContent=value?"Please wait…":"Create Content";}
 function getMessage(id){const value=$(id).value.trim();if(!value)throw new Error("Please describe what you want to create.");if(value.length>CONFIG.maxMessageLength)throw new Error("Your message is too long.");return value;}
 async function createHistory(title,content,type){const session=await currentSession();if(!session||!isConfirmed(session.user))throw new Error("Please sign in again.");const row={user_id:session.user.id,title,studio:state.studio,content:(type==="conversation"?"[Conversation]\n":"[Creation]\n")+content};const {error}=await supabaseClient.from("creative_history").insert(row);if(error)throw new Error("The response arrived, but history could not be saved: "+error.message);await loadHistory();}
@@ -526,7 +493,7 @@ function renderHistory(){
  });
 }
 async function deleteHistory(id){if(!confirm("Delete this saved history entry?"))return;try{const session=await currentSession();if(!session)throw new Error("Please sign in again.");const {error}=await supabaseClient.from("creative_history").delete().eq("id",id).eq("user_id",session.user.id);if(error)throw error;status("historyStatus","History entry deleted.","success");await loadHistory();}catch(err){status("historyStatus","Could not delete entry: "+(err.message||"Unknown error"),"error");}}
-async function runCreative(kind){if(state.busy)return;const statusId=kind==="conversation"?"conversationStatus":"creationStatus";clearStatus(statusId);try{const message=getMessage(kind==="conversation"?"userMessage":"creationMessage");setBusy(true);status(statusId,"Sending your request…");const content=await workerRequest(kind==="conversation"?"/api/conversation":"/api/create",{message,studio:state.studio,history:state.history.slice(0,10).map(item=>item.title+": "+item.content).join("\n\n").slice(0,CONFIG.maxHistoryLength)});if(kind==="conversation")$("conversationOutput").textContent=content;else $("creationOutput").textContent=content;try{await createHistory(kind==="conversation"?"Conversation":"Creative Production",content,kind);status(statusId,"Response received. Saved to your private account history.","success");}catch(saveError){status(statusId,content+"\n\nNote: "+saveError.message,"error");}}catch(err){status(statusId,err.message||"Something went wrong.","error");}finally{setBusy(false);}}
+async function runCreative(kind){if(!CONFIG.aiGenerationEnabled){status(kind==="conversation"?"conversationStatus":"creationStatus","AI generation is OFF during testing. No paid AI request was made.","waiting");return;}if(state.busy)return;const statusId=kind==="conversation"?"conversationStatus":"creationStatus";clearStatus(statusId);try{const message=getMessage(kind==="conversation"?"userMessage":"creationMessage");setBusy(true);status(statusId,"Sending your request…");const content=await workerRequest(kind==="conversation"?"/api/conversation":"/api/create",{message,studio:state.studio,history:state.history.slice(0,10).map(item=>item.title+": "+item.content).join("\n\n").slice(0,CONFIG.maxHistoryLength)});if(kind==="conversation")$("conversationOutput").textContent=content;else $("creationOutput").textContent=content;try{await createHistory(kind==="conversation"?"Conversation":"Creative Production",content,kind);status(statusId,"Response received. Saved to your private account history.","success");}catch(saveError){status(statusId,content+"\n\nNote: "+saveError.message,"error");}}catch(err){status(statusId,err.message||"Something went wrong.","error");}finally{setBusy(false);}}
 $("talkButton").addEventListener("click",()=>runCreative("conversation"));$("createButton").addEventListener("click",()=>runCreative("creation"));$("clearMessageButton").addEventListener("click",()=>$("userMessage").value="");$("profileForm").addEventListener("submit",saveProfile);
 $("changeEmailForm").addEventListener("submit",changeAccountEmail);
 $("changePhoneForm").addEventListener("submit",sendPhoneChangeCode);
@@ -546,25 +513,30 @@ async function start(){
     if(event==="SIGNED_OUT")state.history=[];
     if(event==="PASSWORD_RECOVERY"){state.recoveryRequired=true;showPasswordRecovery(session);return;}
     if(state.recoveryRequired){if(session)showPasswordRecovery(session);return;}
+    if(event==="SIGNED_IN"&&session&&isConfirmed(session.user)&&$("accountGate").classList.contains("hidden")&&$("securityGate").classList.contains("hidden"))showApp(session.user);
    });
    authListenerAttached=true;
   }
+  const security=savedSecuritySession();
+  if(!security&&!state.recoveryRequired){showSecurityGate();startupComplete=true;await hideSplash();return;}
+  if(security)state.securityToken=security.token;
   splashMessage("Connecting securely to your account…");
   const {data,error}=await withTimeout(supabaseClient.auth.getSession(),7000,"Account connection timed out. Reconnecting automatically…");
   if(error)throw error;
   if(state.recoveryRequired){
    if(data.session)showPasswordRecovery(data.session);
    else{showAccountGate();status("accountStatus","The recovery link is invalid or expired. Request a new password-reset email.","error");}
-  }else if(data.session&&isConfirmed(data.session.user)){
-   await afterAuth(data.session.user);
-  }else{
-   showAccountGate();setAccountMode("login");
-   if(state.pendingVerificationReceipt&&state.verificationPurpose==="signup")status("accountStatus","Human verification is complete. Finish creating your account.","success");
-  }
-  startupComplete=true;await hideSplash();
+  }else if(data.session&&isConfirmed(data.session.user))showApp(data.session.user);
+  else if(security)showAccountGate();
+  else showSecurityGate();
+  startupComplete=true;
+  await hideSplash();
  }catch(err){
   console.warn("MEGA CREATOR AI startup will retry:",err);
-  if(!startupComplete){splashMessage(navigator.onLine?"Connecting is taking longer than expected — retrying automatically":"Waiting for internet connection — reconnecting automatically");scheduleStartupRetry();}
+  if(!startupComplete){
+   splashMessage(navigator.onLine?"Connecting is taking longer than expected — retrying automatically":"Waiting for internet connection — reconnecting automatically");
+   scheduleStartupRetry();
+  }
  }finally{startupInProgress=false;}
 }
 window.addEventListener("online",()=>{
@@ -590,16 +562,7 @@ document.addEventListener("keydown",event=>{if(event.key==="Escape"&&$("avatarVi
 document.addEventListener("click",event=>{if(!event.target.closest(".menu-wrap")){$("moreMenu").classList.add("hidden");$("moreMenuButton").setAttribute("aria-expanded","false");}});
 document.addEventListener("DOMContentLoaded",start);
 
-// If the user leaves the app in the background for 10 minutes or more,
-// refresh once they return so account/session data can be revalidated.
-let appHiddenAt=null;
-document.addEventListener("visibilitychange",()=>{
- if(document.hidden){appHiddenAt=Date.now();return;}
- if(appHiddenAt!==null){
-  const awayFor=Date.now()-appHiddenAt;appHiddenAt=null;
-  if(awayFor>=10*60*1000){window.location.reload();}
- }
-});
+// No visibility-triggered reload: keep the signed-in Supabase session intact.
 
 </script>
 
