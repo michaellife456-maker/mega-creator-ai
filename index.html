@@ -133,9 +133,9 @@ footer{text-align:center;color:#777;font-size:12px;padding:25px 12px;border-top:
 
   <form id="changePhoneForm" class="account-settings-form">
    <h3>3. Change Phone Number</h3>
-   <p class="info">Enter your number with country code, for example +2348012345678. Supabase phone/SMS authentication must be enabled for this feature.</p>
-   <label for="newPhone">New phone number</label>
-   <input id="newPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+2348012345678" required>
+   <p class="info">Enter your country code and phone number.</p>
+   <label for="newPhone">Country code and phone number</label>
+   <input id="newPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="Country code + phone number" required>
    <button id="sendPhoneCodeButton" class="btn btn-primary" type="submit">Send Verification Code</button>
    <label for="phoneChangeCode">SMS verification code</label>
    <input id="phoneChangeCode" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="8" placeholder="Enter SMS code">
@@ -254,12 +254,12 @@ async function changeAccountEmail(event){
 async function sendPhoneChangeCode(event){
  event.preventDefault();
  const button=$("sendPhoneCodeButton"),phone=$("newPhone").value.trim().replace(/[\\s()-]/g,"");
- if(!/^\\+[1-9]\\d{7,14}$/.test(phone)){status("phoneChangeStatus","Enter a valid phone number with country code, for example +2348012345678.","error");return;}
+ if(!/^\\+[1-9]\\d{7,14}$/.test(phone)){status("phoneChangeStatus","Enter a valid country code and phone number.","error");return;}
  button.disabled=true;button.textContent="Sending code…";clearStatus("phoneChangeStatus");
  try{
   const {error}=await supabaseClient.auth.updateUser({phone});
   if(error)throw error;
-  status("phoneChangeStatus","A verification code was requested. Enter the SMS code below. SMS phone authentication must be enabled and configured in Supabase.","success");
+  status("phoneChangeStatus","A verification code was requested. Enter the SMS code below.","success");
  }catch(err){status("phoneChangeStatus",err.message||"Could not send phone verification code.","error");}
  finally{button.disabled=false;button.textContent="Send Verification Code";}
 }
@@ -275,7 +275,7 @@ async function verifyPhoneChange(){
   if(data&&data.user){$("profileEmail").textContent=data.user.email||"Not available";}
   $("phoneChangeCode").value="";
   status("phoneChangeStatus","Your phone number has been verified and updated.","success");
- }catch(err){status("phoneChangeStatus",err.message||"Phone verification failed. Check the code and Supabase phone-auth settings.","error");}
+ }catch(err){status("phoneChangeStatus",err.message||"Phone verification failed. Please try again.","error");}
  finally{button.disabled=false;button.textContent="Verify & Save Phone";}
 }
 async function changeAccountPassword(event){
