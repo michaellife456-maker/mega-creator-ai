@@ -7,10 +7,7 @@
 <meta name="description" content="MEGA CREATOR AI — Your worldwide creative studio.">
 <title>MEGA CREATOR AI</title>
 <link rel="manifest" href="manifest.json">
-<link rel="preconnect" href="https://challenges.cloudflare.com">
 <link rel="preconnect" href="https://hjxtmftigcwbdbklluxy.supabase.co">
-<script>window.__turnstileReady=false;window.onTurnstileLoad=function(){window.__turnstileReady=true;if(typeof window.renderTurnstileNow==="function")window.renderTurnstileNow();};</script>
-<script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=onTurnstileLoad"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 :root{--bg:#080808;--panel:#111;--panel2:#181818;--gold:#e9b949;--text:#f5f5f5;--muted:#aaa;--border:#303030}
@@ -27,7 +24,7 @@ label{display:block;font-weight:bold;margin:14px 0 7px;font-size:14px}input,text
 .account-settings-form .btn{width:100%;margin-top:4px}
 .account-settings-form input{width:100%;min-height:46px;background:#090909;color:#fff;border:1px solid #777;border-radius:9px;padding:12px;font-size:16px}
 .profile-avatar img{width:100%;height:100%;object-fit:cover;display:block}.avatar-btn{overflow:hidden;display:grid;place-items:center;padding:0}.avatar-btn img{width:100%;height:100%;object-fit:cover;display:block}.avatar-help{max-width:520px;margin:10px auto 0;color:var(--muted);font-size:12px}.avatar-file{max-width:520px;margin:0 auto;text-align:left}.avatar-preview-note{font-size:12px;color:var(--muted);margin-top:8px}
-footer{text-align:center;color:#777;font-size:12px;padding:25px 12px;border-top:1px solid var(--border)}.hidden{display:none!important}.gate{position:fixed;inset:0;z-index:1000;background:rgba(5,5,5,.98);display:flex;align-items:center;justify-content:center;padding:18px;overflow:auto}.gate-card{width:100%;max-width:470px;background:#111;border:1px solid #59451c;border-radius:16px;padding:22px}.gate-card h2{color:var(--gold);margin-bottom:8px}.gate-card p{color:var(--muted);font-size:13px;margin-bottom:12px}.gate-card .btn{margin-top:12px}.gate-tabs{display:flex;gap:8px;margin:15px 0}.gate-tabs button{flex:1}.account-line{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.account-line span{color:var(--muted);font-size:12px;overflow-wrap:anywhere}#turnstile-widget{margin-top:12px;min-height:65px;display:flex;justify-content:center}.password-row{display:flex;flex-direction:column;gap:8px;align-items:stretch;width:100%}.password-row input{display:block;width:100%;min-width:100%;flex:0 0 auto;min-height:48px;background:#090909;color:#fff;border:1px solid #777;border-radius:9px;padding:13px;font-size:16px}.password-toggle{margin-top:0!important;min-width:76px;width:max-content;padding:9px 12px;align-self:flex-start}.gate-card #otpPanel,.gate-card #passwordResetPanel{margin-top:12px;padding-top:12px;border-top:1px solid var(--border)}.gate-card #otpPanel .btn,.gate-card #passwordResetPanel .btn{width:100%}
+footer{text-align:center;color:#777;font-size:12px;padding:25px 12px;border-top:1px solid var(--border)}.hidden{display:none!important}.gate{position:fixed;inset:0;z-index:1000;background:rgba(5,5,5,.98);display:flex;align-items:center;justify-content:center;padding:18px;overflow:auto}.gate-card{width:100%;max-width:470px;background:#111;border:1px solid #59451c;border-radius:16px;padding:22px}.gate-card h2{color:var(--gold);margin-bottom:8px}.gate-card p{color:var(--muted);font-size:13px;margin-bottom:12px}.gate-card .btn{margin-top:12px}.gate-tabs{display:flex;gap:8px;margin:15px 0}.gate-tabs button{flex:1}.account-line{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.account-line span{color:var(--muted);font-size:12px;overflow-wrap:anywhere}.password-row{display:flex;flex-direction:column;gap:8px;align-items:stretch;width:100%}.password-row input{display:block;width:100%;min-width:100%;flex:0 0 auto;min-height:48px;background:#090909;color:#fff;border:1px solid #777;border-radius:9px;padding:13px;font-size:16px}.password-toggle{margin-top:0!important;min-width:76px;width:max-content;padding:9px 12px;align-self:flex-start}.gate-card #otpPanel,.gate-card #passwordResetPanel{margin-top:12px;padding-top:12px;border-top:1px solid var(--border)}.gate-card #otpPanel .btn,.gate-card #passwordResetPanel .btn{width:100%}
 @media(max-width:500px){header{padding:14px 11px}.logo{font-size:17px}main{padding:14px 11px 35px}.panel{padding:14px}.button-row>.btn{width:100%}.history-actions .btn{width:auto;flex:1}}
 
 /* MEGA CREATOR AI opening screen */
@@ -53,6 +50,25 @@ footer{text-align:center;color:#777;font-size:12px;padding:25px 12px;border-top:
 #avatarViewerClose{position:absolute;top:calc(12px + env(safe-area-inset-top));right:14px;width:46px;height:46px;border-radius:50%;border:1px solid #555;background:#202020;color:#fff;font-size:29px;line-height:1}
 #avatarViewerHint{position:absolute;top:calc(23px + env(safe-area-inset-top));left:14px;color:#ccc;font-size:12px}
 .profile-avatar img,.avatar-btn img{cursor:zoom-in}
+
+/* Founder-first public landing screen */
+#founderLanding{position:fixed;inset:0;z-index:1500;min-height:100vh;min-height:100dvh;overflow:auto;background:radial-gradient(ellipse at 50% 35%,#211a0b 0%,#101010 45%,#070707 100%);color:#f5f5f5;padding:18px 18px 30px;display:flex;flex-direction:column}
+.founder-topbar{width:100%;max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.founder-brand{font-size:clamp(15px,4vw,21px);font-weight:900;letter-spacing:.7px;color:#e9b949}.founder-brand span{color:#fff}
+.founder-topbar .btn{white-space:nowrap;padding:10px 13px;font-size:12px}
+.founder-main{width:min(100%,680px);margin:auto;text-align:center;padding:34px 8px 24px;display:flex;flex-direction:column;align-items:center}
+.founder-kicker{color:#d9b85f;font-size:10px;letter-spacing:2px;font-weight:700;margin-bottom:20px}
+.founder-monogram{width:82px;height:82px;border:1px solid #8a6a27;border-radius:24px;background:linear-gradient(145deg,#2b220f,#111);display:grid;place-items:center;color:#e9b949;font-weight:900;font-size:27px;letter-spacing:1px;box-shadow:0 12px 35px #0008;margin-bottom:20px}
+.founder-main h1{font-size:clamp(29px,7vw,48px);line-height:1.12;margin-bottom:14px}.founder-main h1 span{color:#e9b949}
+.founder-main h2{font-size:clamp(19px,5vw,27px);color:#fff;line-height:1.3}
+.founder-role{color:#e9b949;font-weight:700;margin-top:8px;font-size:14px}
+.founder-rule{width:76px;height:2px;background:#e9b949;margin:23px auto}
+.founder-description{max-width:570px;color:#c7c2b7;font-size:clamp(14px,3.6vw,17px);line-height:1.8}
+.founder-tagline{margin-top:23px;color:#e9b949;font-size:14px;font-weight:700;letter-spacing:.4px}
+.founder-cta{margin-top:26px;min-width:min(100%,250px);padding:15px 22px;font-size:15px;box-shadow:0 8px 25px #e9b94922}
+.founder-footnote{margin-top:12px;color:#888;font-size:11px}
+@media(max-width:380px){#founderLanding{padding:14px}.founder-main{padding-top:25px}.founder-monogram{width:70px;height:70px}}
+
 </style>
 </head>
 <body>
@@ -71,14 +87,28 @@ footer{text-align:center;color:#777;font-size:12px;padding:25px 12px;border-top:
   <p class="splash-loading">Loading your creative studio</p>
  </div>
 </div>
+<section id="founderLanding" aria-label="MEGA CREATOR AI founder introduction">
+ <div class="founder-topbar"><div class="founder-brand">MEGA <span>CREATOR AI</span></div><button id="visitWebsiteButton" class="btn btn-primary" type="button">Visit the Website</button></div>
+ <div class="founder-main">
+  <div class="founder-kicker">THE VISION BEHIND MEGA CREATOR AI</div>
+  <div class="founder-monogram" aria-hidden="true">MC</div>
+  <h1>Meet the <span>Founder</span></h1>
+  <h2>UWEMEDIIMOH Udo Michael</h2>
+  <p class="founder-role">Founder — MEGA CREATOR AI</p>
+  <div class="founder-rule"></div>
+  <p class="founder-description">Building a worldwide AI creative studio designed to help people turn ideas into videos, films, stories, images, voiceovers and more — all in one creative workspace.</p>
+  <p class="founder-tagline">Your ideas. Your creativity. Your world.</p>
+  <button id="founderContinueButton" class="btn btn-primary founder-cta" type="button">Visit the Website <span aria-hidden="true">→</span></button>
+  <p class="founder-footnote">Explore MEGA CREATOR AI. Create an account or sign in to continue.</p>
+ </div>
+</section>
 <header><div class="header-inner"><div class="logo">MEGA <span>CREATOR AI</span></div><div class="top-actions"><button id="headerProfileButton" class="avatar-btn" type="button" aria-label="Open profile">U</button><div class="menu-wrap"><button id="moreMenuButton" class="icon-btn" type="button" aria-label="More options" aria-expanded="false">⋮</button><div id="moreMenu" class="popup-menu hidden"><button id="menuHomeButton" type="button">⌂ Home / Creative Studios</button><button id="menuProfileButton" type="button">👤 My Profile</button><button id="menuHistoryButton" type="button">▤ Saved Projects & History</button><button id="menuHelpButton" type="button">? Help & Support</button><button id="menuSignOutButton" type="button">↪ Sign Out</button></div></div></div></div></header>
-<div id="securityGate" class="gate"><div class="gate-card"><h2>Human Verification</h2><p>Complete this security check once. After your account is linked, your verification remains permanent.</p><div id="turnstile-widget"></div><div id="securityStatus" class="status"></div></div></div>
 <div id="accountGate" class="gate hidden"><div class="gate-card"><h2>Welcome to MEGA CREATOR AI</h2><p>Use your email address to create an account or sign in. Email confirmation is required.</p>
 <div class="gate-tabs"><button id="showLogin" class="btn btn-primary" type="button">Sign In</button><button id="showSignup" class="btn btn-secondary" type="button">Create Account</button></div>
 <form id="accountForm"><label for="accountEmail">Email address</label><input id="accountEmail" type="email" autocomplete="email" required maxlength="254" placeholder="you@example.com"><label for="accountPassword">Password</label><div class="password-row"><input id="accountPassword" type="password" autocomplete="current-password" minlength="8" required placeholder="At least 8 characters"><button class="btn btn-secondary password-toggle" type="button" data-toggle-password="accountPassword" aria-label="Show password">Show</button></div>
 <div id="confirmPasswordWrap" class="hidden"><label for="confirmPassword">Confirm password</label><div class="password-row"><input id="confirmPassword" type="password" autocomplete="new-password" minlength="8" placeholder="Enter the same password"><button class="btn btn-secondary password-toggle" type="button" data-toggle-password="confirmPassword" aria-label="Show confirm password">Show</button></div></div>
 <div id="displayNameWrap" class="hidden"><label for="displayName">Display name (optional)</label><input id="displayName" type="text" maxlength="80" autocomplete="name" placeholder="Your name"></div><button id="accountSubmit" class="btn btn-primary" type="submit">Sign In</button></form>
-<div id="otpPanel" class="hidden"><p class="info">Check your inbox and open the confirmation link from Supabase. When you return here, your email will be confirmed automatically.</p></div>
+<div id="otpPanel" class="hidden"><label for="emailOtp">Email verification code</label><input id="emailOtp" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="8" placeholder="Enter the code from your email"><button id="verifyOtpButton" class="btn btn-primary" type="button">Verify Email Code</button><p class="info">Enter the code sent to your email. You do not need to open a confirmation link.</p></div>
 <div id="passwordResetPanel" class="hidden"><h3>Reset Your Password</h3><p class="info">Your recovery link is verified. Create a new password to continue. You cannot access the Creative Studio until this step is complete.</p><label for="newPassword">New password</label><div class="password-row"><input id="newPassword" type="password" minlength="8" autocomplete="new-password" placeholder="At least 8 characters" required><button class="btn btn-secondary password-toggle" type="button" data-toggle-password="newPassword" aria-label="Show new password">Show</button></div><label for="confirmNewPassword">Confirm new password</label><div class="password-row"><input id="confirmNewPassword" type="password" minlength="8" autocomplete="new-password" placeholder="Enter the new password again" required><button class="btn btn-secondary password-toggle" type="button" data-toggle-password="confirmNewPassword" aria-label="Show confirm password">Show</button></div><button id="resetPasswordButton" class="btn btn-primary" type="button">Save New Password</button></div>
 <div class="button-row"><button id="forgotPassword" class="btn btn-secondary" type="button">Forgot password?</button></div><div id="accountStatus" class="status"></div><p class="info">AI generation is switched OFF during setup and testing. Phone registration will be added later.</p></div></div>
 <main id="appMain" class="hidden">
@@ -97,7 +127,6 @@ footer{text-align:center;color:#777;font-size:12px;padding:25px 12px;border-top:
   <div class="profile-avatar" id="profileAvatar" aria-label="Profile picture">U</div>
   <h2 id="profileNameHeading">Your Profile</h2>
   <p class="muted">Personal account</p>
-  <p class="muted" id="profileCountryDisplay">Country will appear after security verification.</p>
   <div class="avatar-file">
    <label for="avatarFile">Profile Picture</label>
    <input id="avatarFile" type="file" accept="image/png,image/jpeg,image/webp">
@@ -120,9 +149,6 @@ footer{text-align:center;color:#777;font-size:12px;padding:25px 12px;border-top:
    <input id="profileDisplayName" type="text" maxlength="80" autocomplete="name" placeholder="Enter your display name">
    <label for="profileBio">Short bio</label>
    <textarea id="profileBio" maxlength="250" rows="3" placeholder="Tell people a little about yourself (maximum 250 characters)"></textarea>
-   <label for="profileCountry">Automatically Detected Country</label>
-   <input id="profileCountry" type="text" readonly placeholder="Complete security verification first">
-   <p class="info">Your country is detected automatically during Cloudflare security verification. VPNs or proxies may affect the detected country.</p>
    <button id="saveProfileButton" class="btn btn-primary" type="submit">Save Profile</button>
   </form>
 
@@ -172,7 +198,7 @@ footer{text-align:center;color:#777;font-size:12px;padding:25px 12px;border-top:
 
 <script>
 "use strict";
-const CONFIG={supabaseUrl:"https://hjxtmftigcwbdbklluxy.supabase.co",supabasePublishableKey:"sb_publishable_70o6xcO3X3t9boSzAO-log_ErdRBv7W",workerUrl:"https://mega-creator-ai-api.michaellife456.workers.dev",turnstileSiteKey:"0x4AAAAAAHA5WeZdObiBK4_K",sessionStorageKey:"mega_creator_ai_verified_session",maxMessageLength:1000,maxHistoryLength:10000,historyLimit:50};
+const CONFIG={supabaseUrl:"https://hjxtmftigcwbdbklluxy.supabase.co",supabasePublishableKey:"sb_publishable_70o6xcO3X3t9boSzAO-log_ErdRBv7W",workerUrl:"https://mega-creator-ai-api.michaellife456.workers.dev",maxMessageLength:1000,maxHistoryLength:10000,historyLimit:50};
 const splashStartedAt=Date.now();
 let splashHidden=false;
 let startupInProgress=false;
@@ -184,21 +210,16 @@ function splashMessage(message){const el=document.querySelector(".splash-loading
 function scheduleStartupRetry(){if(startupComplete||startupRetryTimer)return;startupRetryTimer=setTimeout(()=>{startupRetryTimer=null;start();},2500);}
 function withTimeout(promise,milliseconds,label){let timer;return Promise.race([promise,new Promise((_,reject)=>{timer=setTimeout(()=>reject(new Error(label||"The connection is taking too long.")),milliseconds);})]).finally(()=>clearTimeout(timer));}
 const $=id=>document.getElementById(id);
-const state={studio:"general",busy:false,turnstileId:null,turnstileRendered:false,turnstileLoading:false,turnstileWaitTimer:null,history:[],accountMode:"login",turnstileApiReady:!!window.__turnstileReady,recoveryRequired:window.location.hash.includes("type=recovery"),savingTest:false,authProcessing:false};
+const state={studio:"general",busy:false,history:[],accountMode:"login",recoveryRequired:window.location.hash.includes("type=recovery"),savingTest:false};
 let supabaseClient=null;
 let avatarPreviewUrl=null;
 const studioDescriptions={general:"All-in-One: Tell the AI what you want to create.",movies:"Movies & Films: Develop film ideas, scripts and scenes.",stories:"Stories: Develop original stories and storytelling content.",drama:"Drama: Create drama scripts, episodes and scenes.",children:"Children: Create children's stories, cartoons and educational content.",nursery:"Nursery Rhymes: Develop children's songs, lyrics and animation plans.",social:"Social Media: Create posts, captions, quotes and promotional content.",images:"Image Studio: Develop image ideas and image-generation instructions.",video:"Video Studio: Develop video concepts, scripts and scene plans.",voice:"Voice Studio: Develop narration, voiceover and audio scripts."};
 function status(id,message,type="waiting"){const el=$(id);el.textContent=message;el.className="status show "+type;}
 function clearStatus(id){$(id).textContent="";$(id).className="status";}
 function isConfirmed(user){return !!(user&&(user.email_confirmed_at||user.confirmed_at));}
-const VERIFICATION_RECEIPT_KEY="mega_creator_ai_verification_receipt";
-function clearVerificationReceipt(){try{localStorage.removeItem(VERIFICATION_RECEIPT_KEY);}catch(e){}}
-function getVerificationReceipt(){try{const value=localStorage.getItem(VERIFICATION_RECEIPT_KEY);return typeof value==="string"&&value.length<=256?value:"";}catch(e){return "";}}
-function verifiedCountry(){return "";}
-function showToast(message){let el=$("appNotice");if(!el){el=document.createElement("div");el.id="appNotice";el.setAttribute("role","status");el.setAttribute("aria-live","polite");el.style.cssText="position:fixed;z-index:99999;left:50%;bottom:22px;transform:translateX(-50%);width:min(92vw,520px);padding:14px 18px;border-radius:12px;background:#123b2a;color:#fff;box-shadow:0 8px 28px #0005;text-align:center;font-weight:600";document.body.appendChild(el);}el.textContent=message;el.hidden=false;clearTimeout(el._hideTimer);el._hideTimer=setTimeout(()=>{el.hidden=true;},5500);}
-function showAccountGate(){$("securityGate").classList.add("hidden");$("accountGate").classList.remove("hidden");$("appMain").classList.add("hidden");}
+function showAccountGate(){$("accountGate").classList.remove("hidden");$("appMain").classList.add("hidden");}
 function showPasswordRecovery(session){state.recoveryRequired=true;showAccountGate();$("accountForm").classList.add("hidden");$("showLogin").classList.add("hidden");$("showSignup").classList.add("hidden");$("otpPanel").classList.add("hidden");$("forgotPassword").classList.add("hidden");$("passwordResetPanel").classList.remove("hidden");if(session&&session.user&&session.user.email)$("accountEmail").value=session.user.email;status("accountStatus","Password recovery verified. Create a new password before entering the studio.","success");}
-function showApp(user){$("securityGate").classList.add("hidden");$("accountGate").classList.add("hidden");$("appMain").classList.remove("hidden");showView("home");const initial=((user.user_metadata&&user.user_metadata.display_name)||user.email||"U").trim().charAt(0).toUpperCase()||"U";displayAvatar(null,initial);loadProfile(user);loadHistory();}
+function showApp(user){$("accountGate").classList.add("hidden");$("appMain").classList.remove("hidden");showView("home");const initial=((user.user_metadata&&user.user_metadata.display_name)||user.email||"U").trim().charAt(0).toUpperCase()||"U";displayAvatar(null,initial);loadProfile(user);loadHistory();}
 function showView(view){const isHome=view==="home";const isProfile=view==="profile";const isHistory=view==="history";$("homeView").classList.toggle("hidden",!isHome);$("profileView").classList.toggle("hidden",!isProfile);$("historyView").classList.toggle("hidden",!isHistory);$("moreMenu").classList.add("hidden");$("moreMenuButton").setAttribute("aria-expanded","false");window.scrollTo({top:0,behavior:"smooth"});}
 function openHistoryView(){showView("history");loadHistory();}
 async function loadProfile(userFromAuth){
@@ -215,9 +236,6 @@ async function loadProfile(userFromAuth){
   const name=(data&&data.display_name)||((user.user_metadata&&user.user_metadata.display_name)||"");
   $("profileDisplayName").value=name;
   $("profileBio").value=(data&&data.bio)||"";
-  const country=verifiedCountry();
-  $("profileCountry").value=country;
-  $("profileCountryDisplay").textContent=country?`Country: ${country} (automatically detected)`:"Country will appear after security verification.";
   $("profileNameHeading").textContent=name||"Your Profile";
   const initial=(name||user.email||"U").trim().charAt(0).toUpperCase()||"U";
   displayAvatar(data&&data.avatar_path?data.avatar_path:null,initial);
@@ -229,21 +247,17 @@ async function saveProfile(event){
  const button=$("saveProfileButton");
  const displayName=$("profileDisplayName").value.trim();
  const bio=$("profileBio").value.trim();
- const country=verifiedCountry();
- if(!country){status("profileStatus","Your country is not available yet. Complete Cloudflare security verification again, then reload your profile.","error");return;}
  if(displayName.length>80){status("profileStatus","Display name must be 80 characters or fewer.","error");return;}
  if(bio.length>250){status("profileStatus","Your bio must be 250 characters or fewer.","error");return;}
  button.disabled=true;button.textContent="Saving…";clearStatus("profileStatus");
  try{
   const session=await currentSession();
   if(!session||!session.user||!isConfirmed(session.user))throw new Error("Your sign-in session is missing or expired. Please sign in again.");
-  const {error}=await supabaseClient.from("profiles").upsert({id:session.user.id,display_name:displayName,bio,country},{onConflict:"id"});
+  const {error}=await supabaseClient.from("profiles").upsert({id:session.user.id,display_name:displayName,bio},{onConflict:"id"});
   if(error)throw error;
   const {error:metadataError}=await supabaseClient.auth.updateUser({data:{display_name:displayName}});
   if(metadataError)throw new Error("Your profile was saved, but account display-name metadata could not be updated: "+metadataError.message);
   $("profileNameHeading").textContent=displayName||"Your Profile";
-  $("profileCountry").value=country;
-  $("profileCountryDisplay").textContent=`Country: ${country} (automatically detected)`;
   const initial=(displayName||session.user.email||"U").trim().charAt(0).toUpperCase()||"U";
   const {data:profileRow}=await supabaseClient.from("profiles").select("avatar_path").eq("id",session.user.id).maybeSingle();
   displayAvatar(profileRow&&profileRow.avatar_path?profileRow.avatar_path:null,initial);
@@ -386,86 +400,23 @@ async function removeAvatar(){
  }catch(err){status("avatarStatus","Could not remove your picture: "+(err.message||"Unknown error"),"error");}
  finally{button.disabled=false;}
 }
-function showSecurityGate(){$("securityGate").classList.remove("hidden");$("accountGate").classList.add("hidden");$("appMain").classList.add("hidden");renderTurnstile();}
-window.renderTurnstileNow=function(){state.turnstileApiReady=true;renderTurnstile();};
-function renderTurnstile(){
- if(state.turnstileRendered||state.turnstileLoading)return;
- const widget=$("turnstile-widget");
- if(!widget){status("securityStatus","Security verification area is missing. Refresh the page.","error");return;}
- if(!window.turnstile||!state.turnstileApiReady){
-  status("securityStatus","Loading Cloudflare security verification…");
-  if(!state.turnstileWaitTimer){state.turnstileWaitTimer=setTimeout(()=>{state.turnstileWaitTimer=null;if(!window.turnstile){status("securityStatus","Cloudflare's verification script did not load. Check your internet connection, disable content blockers or data-saving browser features, and allow challenges.cloudflare.com.","error");}else{state.turnstileApiReady=true;renderTurnstile();}},15000);}
-  return;
- }
- if(state.turnstileWaitTimer){clearTimeout(state.turnstileWaitTimer);state.turnstileWaitTimer=null;}
- state.turnstileLoading=true;
- status("securityStatus","Initializing security verification…");
- const mountWidget=()=>{
-  try{
-   if(state.turnstileRendered)return;
-   if(!window.turnstile||typeof window.turnstile.render!=="function")throw new Error("Cloudflare loaded, but its render function is unavailable. Refresh and try again.");
-   widget.replaceChildren();
-   const id=window.turnstile.render(widget,{
-    sitekey:CONFIG.turnstileSiteKey,
-    theme:"dark",
-    "error-callback":(errorCode)=>{
-  console.error("Turnstile error code:",errorCode);
-  state.turnstileRendered=false;
-  state.turnstileId=null;
-  state.turnstileLoading=false;
-  status(
-    "securityStatus",
-    "Turnstile error code: "+String(errorCode)+
-    ". Please send this code for troubleshooting.",
-    "error"
-  );
-}
-   }); to
-   if(id===undefined||id===null||id==="")throw new Error("Cloudflare did not return a widget ID. Check the Turnstile site key and allowed hostname.");
-   state.turnstileId=id;state.turnstileRendered=true;
-   status("securityStatus","Complete the security check to continue.");
-  }catch(err){state.turnstileRendered=false;state.turnstileId=null;status("securityStatus","Could not display verification: "+(err&&err.message?err.message:String(err)),"error");}
-  finally{state.turnstileLoading=false;}
- };
- try{
-  if(typeof window.turnstile.ready==="function")window.turnstile.ready(mountWidget);
-  else mountWidget();
- }catch(err){state.turnstileLoading=false;status("securityStatus","Cloudflare initialization error: "+(err&&err.message?err.message:String(err))+". Check the Turnstile site key and allowed hostname.","error");}
-}
-async function completeVerification(turnstileToken){status("securityStatus","Checking your verification…");try{const response=await fetch(CONFIG.workerUrl+"/api/verify",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({turnstileToken})});let data;try{data=await response.json();}catch(e){throw new Error("The verification server returned an invalid response.");}if(!response.ok||!data.success||typeof data.verificationReceipt!=="string"||!data.verificationReceipt.trim())throw new Error(data.message||data.error||"Verification failed. Please try again.");localStorage.setItem(VERIFICATION_RECEIPT_KEY,data.verificationReceipt);showAccountGate();status("accountStatus","Human verification successful. Create your account or sign in to attach this verification permanently.","success");const session=await currentSession();if(session&&isConfirmed(session.user)){await completePermanentVerification(session);showToast("Human verification completed successfully! Your account is now permanently verified.");showApp(session.user);}}catch(err){status("securityStatus",err.message||"Verification failed. Please try again.","error");if(window.turnstile&&state.turnstileId!==null){try{window.turnstile.reset(state.turnstileId);}catch(e){}}}}
-async function completePermanentVerification(session){if(!session||!session.user||!isConfirmed(session.user))throw new Error("Please confirm your email before completing account verification.");const response=await fetch(CONFIG.workerUrl+"/api/claim-verification",{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+session.access_token},body:JSON.stringify({verificationReceipt:getVerificationReceipt()})});let data;try{data=await response.json();}catch(e){throw new Error("The verification service returned an invalid response.");}if(!response.ok||!data.success||data.verified!==true)throw new Error(data.error||"Could not save permanent human verification. Please try again.");clearVerificationReceipt();return true;}
-async function checkPermanentVerification(session){const response=await fetch(CONFIG.workerUrl+"/api/verification-status",{method:"GET",headers:{"Authorization":"Bearer "+session.access_token}});let data;try{data=await response.json();}catch(e){throw new Error("Could not read your verification status.");}if(!response.ok||!data.success)throw new Error(data.error||"Could not check permanent verification.");return data.verified===true;}
 function selectStudio(name){if(!studioDescriptions[name])return;state.studio=name;document.querySelectorAll(".studio-button").forEach(button=>button.classList.toggle("active",button.dataset.studio===name));$("studioDescription").textContent=studioDescriptions[name];}
 document.querySelectorAll(".studio-button").forEach(button=>button.addEventListener("click",()=>selectStudio(button.dataset.studio)));
 function setAccountMode(mode){if(state.recoveryRequired)return;state.accountMode=mode;const signup=mode==="signup";$("showLogin").className="btn "+(!signup?"btn-primary":"btn-secondary");$("showSignup").className="btn "+(signup?"btn-primary":"btn-secondary");$("displayNameWrap").classList.toggle("hidden",!signup);$("confirmPasswordWrap").classList.toggle("hidden",!signup);$("accountPassword").autocomplete=signup?"new-password":"current-password";$("confirmPassword").required=signup;$("accountSubmit").textContent=signup?"Create Account":"Sign In";$("forgotPassword").classList.toggle("hidden",signup);$("otpPanel").classList.add("hidden");$("passwordResetPanel").classList.add("hidden");clearStatus("accountStatus");}
 $("showLogin").addEventListener("click",()=>setAccountMode("login"));$("showSignup").addEventListener("click",()=>setAccountMode("signup"));
 document.querySelectorAll("[data-toggle-password]").forEach(button=>button.addEventListener("click",()=>{const input=$(button.dataset.togglePassword);const showing=input.type==="password";input.type=showing?"text":"password";button.textContent=showing?"Hide":"Show";button.setAttribute("aria-label",showing?"Hide password":"Show password");}));
-$("accountForm").addEventListener("submit",async event=>{event.preventDefault();const email=$("accountEmail").value.trim(),password=$("accountPassword").value;if(password.length<8){status("accountStatus","Use a password with at least 8 characters.","error");return;}if(state.accountMode==="signup"&&password!==$("confirmPassword").value){status("accountStatus","The passwords do not match. Please check them.","error");return;}$("accountSubmit").disabled=true;try{if(state.accountMode==="signup"){if(!getVerificationReceipt()){showSecurityGate();throw new Error("Complete the one-time human verification before creating your account.");}const confirmationRedirect=new URL(window.location.pathname,window.location.origin).href;const {data,error}=await supabaseClient.auth.signUp({email,password,options:{emailRedirectTo:confirmationRedirect,data:{display_name:$("displayName").value.trim()}}});if(error)throw error;if(data.session&&isConfirmed(data.user)){status("accountStatus","Email confirmed successfully! Saving your permanent verification…","success");await afterAuth(data.user,true);}else{$("otpPanel").classList.remove("hidden");status("accountStatus","Account created. Open the confirmation link sent to your email. You will return here automatically when your email is confirmed.","success");}}else{const {data,error}=await supabaseClient.auth.signInWithPassword({email,password});if(error)throw error;if(!isConfirmed(data.user)){await supabaseClient.auth.signOut();throw new Error("Your email is not verified yet. Open the email confirmation link first.");}await afterAuth(data.user);}}catch(err){status("accountStatus",err.message||"Account request failed.","error");}finally{$("accountSubmit").disabled=false;}});
+$("accountForm").addEventListener("submit",async event=>{event.preventDefault();const email=$("accountEmail").value.trim(),password=$("accountPassword").value;if(password.length<8){status("accountStatus","Use a password with at least 8 characters.","error");return;}if(state.accountMode==="signup"&&password!==$("confirmPassword").value){status("accountStatus","The passwords do not match. Please check them.","error");return;}$("accountSubmit").disabled=true;try{if(state.accountMode==="signup"){const {data,error}=await supabaseClient.auth.signUp({email,password,options:{data:{display_name:$("displayName").value.trim()}}});if(error)throw error;if(data.session&&isConfirmed(data.user)){status("accountStatus","Account created and confirmed. Signing you in…","success");await afterAuth(data.user);}else{$("otpPanel").classList.remove("hidden");status("accountStatus","A verification code has been sent to your email. Enter that code below to finish creating your account.","success");}}else{const {data,error}=await supabaseClient.auth.signInWithPassword({email,password});if(error)throw error;if(!isConfirmed(data.user)){await supabaseClient.auth.signOut();throw new Error("Your email is not verified yet. Verify your account using the email code first.");}await afterAuth(data.user);}}catch(err){status("accountStatus",err.message||"Account request failed.","error");}finally{$("accountSubmit").disabled=false;}});
+$("verifyOtpButton").addEventListener("click",async()=>{const email=$("accountEmail").value.trim(),token=$("emailOtp").value.trim().replace(/\s/g,"");if(!email||!token){status("accountStatus","Enter your email address and the code sent to it.","error");return;}$("verifyOtpButton").disabled=true;try{const {data,error}=await supabaseClient.auth.verifyOtp({email,token,type:"signup"});if(error)throw error;if(!data.session||!isConfirmed(data.user))throw new Error("The code was accepted, but a confirmed sign-in session was not returned. Please sign in.");status("accountStatus","Email verified successfully. Welcome to MEGA CREATOR AI!","success");await afterAuth(data.user);}catch(err){status("accountStatus",err.message||"Email code verification failed.","error");}finally{$("verifyOtpButton").disabled=false;}});
 $("forgotPassword").addEventListener("click",async()=>{const email=$("accountEmail").value.trim();if(!email){status("accountStatus","Enter your email address first.","error");return;}try{const recoveryRedirectUrl=new URL("./",window.location.href).href;const {error}=await supabaseClient.auth.resetPasswordForEmail(email,{redirectTo:recoveryRedirectUrl});if(error)throw error;status("accountStatus","If this email is registered, a password-reset link has been sent. Open the link in your email to create a new password.","success");}catch(err){status("accountStatus",err.message||"Password reset request failed.","error");}});
 $("resetPasswordButton").addEventListener("click",async()=>{const password=$("newPassword").value,confirmPassword=$("confirmNewPassword").value;if(!state.recoveryRequired){status("accountStatus","Please open the password-reset link from your email again.","error");return;}if(password.length<8){status("accountStatus","Your new password must have at least 8 characters.","error");return;}if(password!==confirmPassword){status("accountStatus","The new passwords do not match. Please check them.","error");return;}$("resetPasswordButton").disabled=true;try{const {data:sessionData,error:sessionError}=await supabaseClient.auth.getSession();if(sessionError)throw sessionError;if(!sessionData.session)throw new Error("Your recovery link has expired or is invalid. Request a new password-reset email.");const {error:updateError}=await supabaseClient.auth.updateUser({password});if(updateError)throw updateError;state.recoveryRequired=false;$("passwordResetPanel").classList.add("hidden");$("accountForm").classList.remove("hidden");$("showLogin").classList.remove("hidden");$("showSignup").classList.remove("hidden");$("accountPassword").value="";$("confirmPassword").value="";$("newPassword").value="";$("confirmNewPassword").value="";await supabaseClient.auth.signOut();setAccountMode("login");status("accountStatus","Your new password has been saved. Please sign in using your new password.","success");history.replaceState(null,"",window.location.pathname+window.location.search);}catch(err){status("accountStatus",err.message||"Password reset failed. Please try again.","error");}finally{$("resetPasswordButton").disabled=false;}});
-async function afterAuth(user,fromEmailConfirmation=false){
+async function afterAuth(user){
  if(state.recoveryRequired){const {data}=await supabaseClient.auth.getSession();showPasswordRecovery(data.session);return;}
  if(!isConfirmed(user)){await supabaseClient.auth.signOut();showAccountGate();status("accountStatus","Please confirm your email before using the studio.","error");return;}
- if(state.authProcessing)return;
- state.authProcessing=true;
- try{
-  const session=await currentSession();
-  if(!session||session.user.id!==user.id)throw new Error("Your confirmed account session is not ready. Please sign in again.");
-  let verified=await checkPermanentVerification(session);
-  if(!verified&&getVerificationReceipt()){
-   await completePermanentVerification(session);
-   verified=true;
-  }
-  if(!verified){showSecurityGate();status("securityStatus","Sign-in successful. Complete human verification once to permanently verify this account.");return;}
-  if(fromEmailConfirmation||getVerificationReceipt())showToast("Email confirmed successfully! Your account is ready.");
-  clearVerificationReceipt();
-  showApp(user);
- }catch(err){showAccountGate();status("accountStatus",err.message||"We could not finish account verification. Please try again.","error");}
- finally{state.authProcessing=false;}
+ showApp(user);
 }
 async function signOutUser(){$("appMain").classList.add("hidden");$("conversationOutput").textContent="";$("creationOutput").textContent="";state.history=[];$("historyOutput").replaceChildren();const {error}=await supabaseClient.auth.signOut();if(error)status("accountStatus",error.message,"error");showAccountGate();setAccountMode("login");}
 async function currentSession(){const {data,error}=await supabaseClient.auth.getSession();if(error)throw error;return data.session;}
-async function workerRequest(endpoint,payload){const session=await currentSession();if(!session||!isConfirmed(session.user))throw new Error("Please sign in with a confirmed email address.");const verified=await checkPermanentVerification(session);if(!verified){showSecurityGate();throw new Error("Complete permanent human verification before using the creative studios.");}const response=await fetch(CONFIG.workerUrl+endpoint,{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+session.access_token},body:JSON.stringify(payload)});let data;try{data=await response.json();}catch(e){throw new Error("The server returned an invalid response.");}if(!response.ok||data.success===false){if(data.disabled)throw new Error("AI generation is OFF during testing. No paid AI request was made.");if(response.status===401)throw new Error("Please sign in again with your confirmed account.");throw new Error(data.error||data.message||"The request failed.");}if(typeof data.content!=="string")throw new Error("The server did not return creative text.");return data.content;}
+async function workerRequest(endpoint,payload){const session=await currentSession();if(!session||!isConfirmed(session.user))throw new Error("Please sign in with a confirmed email address.");const response=await fetch(CONFIG.workerUrl+endpoint,{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+session.access_token},body:JSON.stringify(payload)});let data;try{data=await response.json();}catch(e){throw new Error("The server returned an invalid response.");}if(!response.ok||data.success===false){if(data.disabled)throw new Error("AI generation is OFF during testing. No paid AI request was made.");if(response.status===401)throw new Error("Your login session may have expired. Please sign in again.");throw new Error(data.error||data.message||"The request failed.");}if(typeof data.content!=="string")throw new Error("The server did not return creative text.");return data.content;}
 function setBusy(value){state.busy=value;$("talkButton").disabled=value;$("createButton").disabled=value;$("talkButton").textContent=value?"Please wait…":"Talk to AI";$("createButton").textContent=value?"Please wait…":"Create Content";}
 function getMessage(id){const value=$(id).value.trim();if(!value)throw new Error("Please describe what you want to create.");if(value.length>CONFIG.maxMessageLength)throw new Error("Your message is too long.");return value;}
 async function createHistory(title,content,type){const session=await currentSession();if(!session||!isConfirmed(session.user))throw new Error("Please sign in again.");const row={user_id:session.user.id,title,studio:state.studio,content:(type==="conversation"?"[Conversation]\n":"[Creation]\n")+content};const {error}=await supabaseClient.from("creative_history").insert(row);if(error)throw new Error("The response arrived, but history could not be saved: "+error.message);await loadHistory();}
@@ -509,35 +460,32 @@ async function start(){
  startupInProgress=true;
  try{
   if(!window.supabase||!window.supabase.createClient)throw new Error("Supabase library is still loading.");
-  if(!supabaseClient)supabaseClient=window.supabase.createClient(CONFIG.supabaseUrl,CONFIG.supabasePublishableKey,{auth:{flowType:"pkce",detectSessionInUrl:true,persistSession:true,autoRefreshToken:true}});
+  if(!supabaseClient)supabaseClient=window.supabase.createClient(CONFIG.supabaseUrl,CONFIG.supabasePublishableKey);
   if(!authListenerAttached){
    supabaseClient.auth.onAuthStateChange((event,session)=>{
     if(event==="SIGNED_OUT")state.history=[];
     if(event==="PASSWORD_RECOVERY"){state.recoveryRequired=true;showPasswordRecovery(session);return;}
     if(state.recoveryRequired){if(session)showPasswordRecovery(session);return;}
-    if((event==="SIGNED_IN"||event==="TOKEN_REFRESHED")&&session&&isConfirmed(session.user))setTimeout(()=>afterAuth(session.user,new URLSearchParams(window.location.search).has("code")),0);
+    if(event==="SIGNED_IN"&&session&&isConfirmed(session.user)&&$("accountGate").classList.contains("hidden"))showApp(session.user);
    });
    authListenerAttached=true;
   }
   splashMessage("Connecting securely to your account…");
-  const {data,error}=await withTimeout(supabaseClient.auth.getSession(),10000,"Account connection timed out. Reconnecting automatically…");
+  const {data,error}=await withTimeout(supabaseClient.auth.getSession(),7000,"Account connection timed out. Reconnecting automatically…");
   if(error)throw error;
   if(state.recoveryRequired){
    if(data.session)showPasswordRecovery(data.session);
    else{showAccountGate();status("accountStatus","The recovery link is invalid or expired. Request a new password-reset email.","error");}
-  }else if(data.session&&isConfirmed(data.session.user)){
-   await afterAuth(data.session.user,new URLSearchParams(window.location.search).has("code"));
-  }else{
-   showAccountGate();
-   const params=new URLSearchParams(window.location.search);
-   if(params.has("error_description"))status("accountStatus",params.get("error_description")||"Email confirmation failed. Request a new link.","error");
-   else if(params.has("code"))status("accountStatus","Confirming your email address…","waiting");
-  }
+  }else if(data.session&&isConfirmed(data.session.user))showApp(data.session.user);
+  else showAccountGate();
   startupComplete=true;
   await hideSplash();
  }catch(err){
   console.warn("MEGA CREATOR AI startup will retry:",err);
-  if(!startupComplete){splashMessage(navigator.onLine?"Connecting is taking longer than expected — retrying automatically":"Waiting for internet connection — reconnecting automatically");scheduleStartupRetry();}
+  if(!startupComplete){
+   splashMessage(navigator.onLine?"Connecting is taking longer than expected — retrying automatically":"Waiting for internet connection — reconnecting automatically");
+   scheduleStartupRetry();
+  }
  }finally{startupInProgress=false;}
 }
 window.addEventListener("online",()=>{
@@ -561,7 +509,12 @@ $("avatarViewerClose").addEventListener("click",closeAvatarViewer);
 $("avatarViewer").addEventListener("click",event=>{if(event.target.id==="avatarViewer")closeAvatarViewer();});
 document.addEventListener("keydown",event=>{if(event.key==="Escape"&&$("avatarViewer").classList.contains("open"))closeAvatarViewer();});
 document.addEventListener("click",event=>{if(!event.target.closest(".menu-wrap")){$("moreMenu").classList.add("hidden");$("moreMenuButton").setAttribute("aria-expanded","false");}});
-document.addEventListener("DOMContentLoaded",start);
+$("visitWebsiteButton").addEventListener("click",enterWebsite);
+$("founderContinueButton").addEventListener("click",enterWebsite);
+hideSplash();
+let websiteEntered=false;
+function enterWebsite(){if(websiteEntered)return;websiteEntered=true;$("founderLanding").classList.add("hidden");showAccountGate();start();}
+
 
 // If the user leaves the app in the background for 10 minutes or more,
 // refresh once they return so account/session data can be revalidated.
