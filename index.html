@@ -7,6 +7,7 @@
 <meta name="description" content="MEGA CREATOR AI — Your worldwide creative studio.">
 <title>MEGA CREATOR AI</title>
 <link rel="manifest" href="manifest.json">
+<link rel="preconnect" href="https://challenges.cloudflare.com">
 <link rel="preconnect" href="https://hjxtmftigcwbdbklluxy.supabase.co">
 <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
@@ -24,7 +25,7 @@ label{display:block;font-weight:bold;margin:14px 0 7px;font-size:14px}input,text
 .account-settings-form .btn{width:100%;margin-top:4px}
 .account-settings-form input{width:100%;min-height:46px;background:#090909;color:#fff;border:1px solid #777;border-radius:9px;padding:12px;font-size:16px}
 .profile-avatar img{width:100%;height:100%;object-fit:cover;display:block}.avatar-btn{overflow:hidden;display:grid;place-items:center;padding:0}.avatar-btn img{width:100%;height:100%;object-fit:cover;display:block}.avatar-help{max-width:520px;margin:10px auto 0;color:var(--muted);font-size:12px}.avatar-file{max-width:520px;margin:0 auto;text-align:left}.avatar-preview-note{font-size:12px;color:var(--muted);margin-top:8px}
-footer{text-align:center;color:#777;font-size:12px;padding:25px 12px;border-top:1px solid var(--border)}.hidden{display:none!important}.gate{position:fixed;inset:0;z-index:1000;background:rgba(5,5,5,.98);display:flex;align-items:center;justify-content:center;padding:18px;overflow:auto}.gate-card{width:100%;max-width:470px;background:#111;border:1px solid #59451c;border-radius:16px;padding:22px}.gate-card h2{color:var(--gold);margin-bottom:8px}.gate-card p{color:var(--muted);font-size:13px;margin-bottom:12px}.gate-card .btn{margin-top:12px}.gate-tabs{display:flex;gap:8px;margin:15px 0}.gate-tabs button{flex:1}.account-line{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.account-line span{color:var(--muted);font-size:12px;overflow-wrap:anywhere}password-row{display:flex;flex-direction:column;gap:8px;align-items:stretch;width:100%}.password-row input{display:block;width:100%;min-width:100%;flex:0 0 auto;min-height:48px;background:#090909;color:#fff;border:1px solid #777;border-radius:9px;padding:13px;font-size:16px}.password-toggle{margin-top:0!important;min-width:76px;width:max-content;padding:9px 12px;align-self:flex-start}.gate-card #otpPanel,.gate-card #passwordResetPanel{margin-top:12px;padding-top:12px;border-top:1px solid var(--border)}.gate-card #otpPanel .btn,.gate-card #passwordResetPanel .btn{width:100%}
+footer{text-align:center;color:#777;font-size:12px;padding:25px 12px;border-top:1px solid var(--border)}.hidden{display:none!important}.gate{position:fixed;inset:0;z-index:1000;background:rgba(5,5,5,.98);display:flex;align-items:center;justify-content:center;padding:18px;overflow:auto}.gate-card{width:100%;max-width:470px;background:#111;border:1px solid #59451c;border-radius:16px;padding:22px}.gate-card h2{color:var(--gold);margin-bottom:8px}.gate-card p{color:var(--muted);font-size:13px;margin-bottom:12px}.gate-card .btn{margin-top:12px}.gate-tabs{display:flex;gap:8px;margin:15px 0}.gate-tabs button{flex:1}.account-line{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.account-line span{color:var(--muted);font-size:12px;overflow-wrap:anywhere}.password-row{display:flex;flex-direction:column;gap:8px;align-items:stretch;width:100%}.password-row input{display:block;width:100%;min-width:100%;flex:0 0 auto;min-height:48px;background:#090909;color:#fff;border:1px solid #777;border-radius:9px;padding:13px;font-size:16px}.password-toggle{margin-top:0!important;min-width:76px;width:max-content;padding:9px 12px;align-self:flex-start}.gate-card #otpPanel,.gate-card #passwordResetPanel{margin-top:12px;padding-top:12px;border-top:1px solid var(--border)}.gate-card #otpPanel .btn,.gate-card #passwordResetPanel .btn{width:100%}
 @media(max-width:500px){header{padding:14px 11px}.logo{font-size:17px}main{padding:14px 11px 35px}.panel{padding:14px}.button-row>.btn{width:100%}.history-actions .btn{width:auto;flex:1}}
 
 /* MEGA CREATOR AI opening screen */
@@ -50,6 +51,9 @@ footer{text-align:center;color:#777;font-size:12px;padding:25px 12px;border-top:
 #avatarViewerClose{position:absolute;top:calc(12px + env(safe-area-inset-top));right:14px;width:46px;height:46px;border-radius:50%;border:1px solid #555;background:#202020;color:#fff;font-size:29px;line-height:1}
 #avatarViewerHint{position:absolute;top:calc(23px + env(safe-area-inset-top));left:14px;color:#ccc;font-size:12px}
 .profile-avatar img,.avatar-btn img{cursor:zoom-in}
+
+.founder-landing{position:relative;z-index:5;min-height:100vh;padding:28px 16px 44px;background:#080808;color:#f5f5f5;display:flex;justify-content:center;align-items:flex-start}.founder-card{width:100%;max-width:760px;margin:0 auto;text-align:center;background:#101010;border:1px solid #59451c;border-radius:18px;padding:26px 20px;box-shadow:0 18px 55px #0009}.founder-brand{font-weight:900;letter-spacing:1.5px;color:#fff;font-size:20px;margin-bottom:25px}.founder-brand span{color:#e9b949}.founder-eyebrow,.founder-role{color:#e9b949;letter-spacing:1.5px;font-weight:700}.founder-photo-wrap{width:156px;height:156px;border:4px solid #e9b949;border-radius:50%;overflow:hidden;margin:12px auto;background:#241b0b;display:grid;place-items:center}.founder-photo{width:100%;height:100%;object-fit:cover;display:none}.founder-photo-fallback{font-size:42px;font-weight:900;color:#e9b949}.founder-upload-label{display:inline-block;margin:8px auto;padding:10px 16px;border:1px solid #e9b949;border-radius:9px;color:#e9b949;cursor:pointer}.founder-photo-input{display:block;max-width:100%;margin:8px auto;color:#ddd}.founder-photo-help{font-size:12px;color:#aaa;margin:5px auto 18px}.founder-card h1{font-size:clamp(24px,5vw,34px);margin:12px 0 6px}.founder-card h2{color:#e9b949;font-size:20px;margin:24px 0 14px}.founder-story{text-align:left;line-height:1.75;color:#ddd}.founder-story p{margin:0 0 13px}.founder-tagline{color:#e9b949;font-weight:800;margin:22px 0}.founder-landing .btn{min-width:190px}
+
 </style>
 </head>
 <body>
@@ -68,28 +72,32 @@ footer{text-align:center;color:#777;font-size:12px;padding:25px 12px;border-top:
   <p class="splash-loading">Loading your creative studio</p>
  </div>
 </div>
-<section id="founderLanding" aria-label="Meet the founder" style="position:fixed;inset:0;z-index:1500;overflow:auto;background:radial-gradient(ellipse at 50% 20%,#211a0b 0%,#080808 62%);display:flex;align-items:center;justify-content:center;padding:30px 18px;text-align:center;">
- <div style="width:min(100%,760px);margin:auto;">
-  <div class="logo" style="font-size:clamp(20px,5vw,28px);margin-bottom:24px;">MEGA <span>CREATOR AI</span></div>
-  <p style="color:var(--gold);font-weight:700;letter-spacing:2px;text-transform:uppercase;font-size:12px;margin-bottom:12px;">Meet the Founder</p>
-  <img src="founder-photo.webp" alt="Founder of MEGA CREATOR AI, UWEMEDIIMOH Udo Michael" style="display:block;width:clamp(150px,38vw,210px);height:clamp(150px,38vw,210px);object-fit:cover;object-position:center 35%;border-radius:50%;border:4px solid var(--gold);box-shadow:0 0 32px #e9b94930;margin:0 auto 18px;">
-  <h1 style="font-size:clamp(25px,6vw,38px);margin-bottom:5px;">UWEMEDIIMOH Udo Michael</h1>
-  <p style="color:var(--gold);font-weight:700;margin-bottom:22px;">Founder — MEGA CREATOR AI</p>
-  <div style="text-align:left;background:#111;border:1px solid #59451c;border-radius:16px;padding:clamp(17px,4vw,26px);margin:0 auto 22px;">
-   <h2 style="color:var(--gold);font-size:20px;margin-bottom:14px;">My Experience — Why I Created MEGA CREATOR AI</h2>
-   <p style="color:#ddd;margin-bottom:12px;">My name is UWEMEDIIMOH Udo Michael, and I am the founder of MEGA CREATOR AI.</p>
-   <p style="color:#ddd;margin-bottom:12px;">The idea behind MEGA CREATOR AI came from my personal interest in creativity and my experience with the challenges of bringing creative ideas to life.</p>
-   <p style="color:#ddd;margin-bottom:12px;">I realised that creating content often involves using different platforms and tools for different tasks. One tool might help with images, another with videos, another with voiceovers, and others with storytelling or editing. This can make the creative process complicated, time-consuming and difficult, especially for someone who wants to turn an idea into a complete piece of content.</p>
-   <p style="color:#ddd;margin-bottom:12px;">I began thinking: Why can't there be one creative platform where people can bring their ideas and have the tools they need in one place?</p>
-   <p style="color:#ddd;margin-bottom:12px;">That question became the inspiration behind MEGA CREATOR AI.</p>
-   <p style="color:#ddd;margin-bottom:12px;">I wanted to build more than just another AI tool. I wanted to create a worldwide creative studio where people could explore their imagination, develop ideas and create different forms of content — from images, videos and stories to films, drama, animations, music, voiceovers and social media content.</p>
-   <p style="color:#ddd;margin-bottom:12px;">My vision is to make creativity more accessible, bringing different creative possibilities together in one platform and giving individuals, filmmakers, content creators and businesses the opportunity to create without unnecessary barriers.</p>
-   <p style="color:#ddd;margin-bottom:12px;">MEGA CREATOR AI is not just an app to me. It represents an idea, a vision and a determination to build something meaningful that can serve creative people around the world.</p>
-   <p style="color:var(--gold);font-weight:700;">Your ideas. Your creativity. Your world.</p>
+<section id="founderLanding" class="founder-landing">
+ <div class="founder-card">
+  <div class="founder-brand">MEGA <span>CREATOR AI</span></div>
+  <p class="founder-eyebrow">MEET THE FOUNDER</p>
+  <div class="founder-photo-wrap"><img id="founderPhotoPreview" class="founder-photo" alt="Founder portrait" src=""/><span id="founderPhotoFallback" class="founder-photo-fallback">UM</span></div>
+  <label class="founder-upload-label" for="founderPhotoInput">Choose Founder Picture</label>
+  <input id="founderPhotoInput" class="founder-photo-input" type="file" accept="image/png,image/jpeg,image/webp">
+  <p class="founder-photo-help">Choose a JPG, PNG or WebP photo from your phone (maximum 2 MB). You can change it later.</p>
+  <h1>UWEMEDIIMOH Udo Michael</h1>
+  <p class="founder-role">Founder — MEGA CREATOR AI</p>
+  <h2>My Experience — Why I Created MEGA CREATOR AI</h2>
+  <div class="founder-story">
+   <p>My name is UWEMEDIIMOH Udo Michael, and I am the founder of MEGA CREATOR AI.</p>
+   <p>The idea behind MEGA CREATOR AI came from my personal interest in creativity and my experience with the challenges of bringing creative ideas to life.</p>
+   <p>I realised that creating content often involves using different platforms and tools for different tasks. One tool might help with images, another with videos, another with voiceovers, and others with storytelling or editing. This can make the creative process complicated, time-consuming and difficult, especially for someone who wants to turn an idea into a complete piece of content.</p>
+   <p>I began thinking: Why can't there be one creative platform where people can bring their ideas and have the tools they need in one place?</p>
+   <p>That question became the inspiration behind MEGA CREATOR AI.</p>
+   <p>I wanted to build more than just another AI tool. I wanted to create a worldwide creative studio where people could explore their imagination, develop ideas and create different forms of content — from images, videos and stories to films, drama, animations, music, voiceovers and social media content.</p>
+   <p>My vision is to make creativity more accessible, bringing different creative possibilities together in one platform and giving individuals, filmmakers, content creators and businesses the opportunity to create without unnecessary barriers.</p>
+   <p>MEGA CREATOR AI is not just an app to me. It represents an idea, a vision and a determination to build something meaningful that can serve creative people around the world.</p>
   </div>
-  <button id="enterStudioButton" class="btn btn-primary" type="button" style="min-width:220px;">Visit the Website</button>
+  <p class="founder-tagline">Your ideas. Your creativity. Your world.</p>
+  <button id="enterStudioButton" class="btn btn-primary" type="button">Visit the Website</button>
  </div>
 </section>
+
 <header><div class="header-inner"><div class="logo">MEGA <span>CREATOR AI</span></div><div class="top-actions"><button id="headerProfileButton" class="avatar-btn" type="button" aria-label="Open profile">U</button><div class="menu-wrap"><button id="moreMenuButton" class="icon-btn" type="button" aria-label="More options" aria-expanded="false">⋮</button><div id="moreMenu" class="popup-menu hidden"><button id="menuHomeButton" type="button">⌂ Home / Creative Studios</button><button id="menuProfileButton" type="button">👤 My Profile</button><button id="menuHistoryButton" type="button">▤ Saved Projects & History</button><button id="menuHelpButton" type="button">? Help & Support</button><button id="menuSignOutButton" type="button">↪ Sign Out</button></div></div></div></div></header>
 <div id="accountGate" class="gate hidden"><div class="gate-card"><h2>Welcome to MEGA CREATOR AI</h2><p>Use your email address to create an account or sign in. Email confirmation is required.</p>
 <div class="gate-tabs"><button id="showLogin" class="btn btn-primary" type="button">Sign In</button><button id="showSignup" class="btn btn-secondary" type="button">Create Account</button></div>
@@ -128,7 +136,7 @@ footer{text-align:center;color:#777;font-size:12px;padding:25px 12px;border-top:
  </div>
  <section class="panel" id="profileSettingsPanel">
   <h2 class="section-title">Profile Settings</h2>
-  <p class="info">Manage your account details and security.</p>
+  <p class="info">Manage your account details.</p>
   <div class="notice"><strong>Signed-in email:</strong> <span id="profileEmail">Loading…</span><br><strong>Account ID:</strong> <span id="profileUserId">Loading…</span></div>
 
   <form id="profileForm" class="account-settings-form">
@@ -205,9 +213,9 @@ const studioDescriptions={general:"All-in-One: Tell the AI what you want to crea
 function status(id,message,type="waiting"){const el=$(id);el.textContent=message;el.className="status show "+type;}
 function clearStatus(id){$(id).textContent="";$(id).className="status";}
 function isConfirmed(user){return !!(user&&(user.email_confirmed_at||user.confirmed_at));}
-function showAccountGate(){$("accountGate").classList.remove("hidden");$("appMain").classList.add("hidden");$("founderLanding").classList.add("hidden");}
-function showPasswordRecovery(session){state.recoveryRequired=true;$("founderLanding").classList.add("hidden");showAccountGate();$("accountForm").classList.add("hidden");$("showLogin").classList.add("hidden");$("showSignup").classList.add("hidden");$("otpPanel").classList.add("hidden");$("forgotPassword").classList.add("hidden");$("passwordResetPanel").classList.remove("hidden");if(session&&session.user&&session.user.email)$("accountEmail").value=session.user.email;status("accountStatus","Password recovery verified. Create a new password before entering the studio.","success");}
-function showApp(user){$("founderLanding").classList.add("hidden");$("accountGate").classList.add("hidden");$("appMain").classList.remove("hidden");showView("home");const initial=((user.user_metadata&&user.user_metadata.display_name)||user.email||"U").trim().charAt(0).toUpperCase()||"U";displayAvatar(null,initial);loadProfile(user);loadHistory();}
+function showAccountGate(){$("accountGate").classList.remove("hidden");$("appMain").classList.add("hidden");}
+function showPasswordRecovery(session){state.recoveryRequired=true;showAccountGate();$("accountForm").classList.add("hidden");$("showLogin").classList.add("hidden");$("showSignup").classList.add("hidden");$("otpPanel").classList.add("hidden");$("forgotPassword").classList.add("hidden");$("passwordResetPanel").classList.remove("hidden");if(session&&session.user&&session.user.email)$("accountEmail").value=session.user.email;status("accountStatus","Password recovery verified. Create a new password before entering the studio.","success");}
+function showApp(user){$("accountGate").classList.add("hidden");$("appMain").classList.remove("hidden");showView("home");const initial=((user.user_metadata&&user.user_metadata.display_name)||user.email||"U").trim().charAt(0).toUpperCase()||"U";displayAvatar(null,initial);loadProfile(user);loadHistory();}
 function showView(view){const isHome=view==="home";const isProfile=view==="profile";const isHistory=view==="history";$("homeView").classList.toggle("hidden",!isHome);$("profileView").classList.toggle("hidden",!isProfile);$("historyView").classList.toggle("hidden",!isHistory);$("moreMenu").classList.add("hidden");$("moreMenuButton").setAttribute("aria-expanded","false");window.scrollTo({top:0,behavior:"smooth"});}
 function openHistoryView(){showView("history");loadHistory();}
 async function loadProfile(userFromAuth){
@@ -246,6 +254,7 @@ async function saveProfile(event){
   const {error:metadataError}=await supabaseClient.auth.updateUser({data:{display_name:displayName}});
   if(metadataError)throw new Error("Your profile was saved, but account display-name metadata could not be updated: "+metadataError.message);
   $("profileNameHeading").textContent=displayName||"Your Profile";
+
   const initial=(displayName||session.user.email||"U").trim().charAt(0).toUpperCase()||"U";
   const {data:profileRow}=await supabaseClient.from("profiles").select("avatar_path").eq("id",session.user.id).maybeSingle();
   displayAvatar(profileRow&&profileRow.avatar_path?profileRow.avatar_path:null,initial);
@@ -388,8 +397,6 @@ async function removeAvatar(){
  }catch(err){status("avatarStatus","Could not remove your picture: "+(err.message||"Unknown error"),"error");}
  finally{button.disabled=false;}
 }
-function selectStudio(name){if(!studioDescriptions[name])return;state.studio=name;document.querySelectorAll(".studio-button").forEach(button=>button.classList.toggle("active",button.dataset.studio===name));$("studioDescription").textContent=studioDescriptions[name];}
-document.querySelectorAll(".studio-button").forEach(button=>button.addEventListener("click",()=>selectStudio(button.dataset.studio)));
 function setAccountMode(mode){if(state.recoveryRequired)return;state.accountMode=mode;const signup=mode==="signup";$("showLogin").className="btn "+(!signup?"btn-primary":"btn-secondary");$("showSignup").className="btn "+(signup?"btn-primary":"btn-secondary");$("displayNameWrap").classList.toggle("hidden",!signup);$("confirmPasswordWrap").classList.toggle("hidden",!signup);$("accountPassword").autocomplete=signup?"new-password":"current-password";$("confirmPassword").required=signup;$("accountSubmit").textContent=signup?"Create Account":"Sign In";$("forgotPassword").classList.toggle("hidden",signup);$("otpPanel").classList.add("hidden");$("passwordResetPanel").classList.add("hidden");clearStatus("accountStatus");}
 $("showLogin").addEventListener("click",()=>setAccountMode("login"));$("showSignup").addEventListener("click",()=>setAccountMode("signup"));
 document.querySelectorAll("[data-toggle-password]").forEach(button=>button.addEventListener("click",()=>{const input=$(button.dataset.togglePassword);const showing=input.type==="password";input.type=showing?"text":"password";button.textContent=showing?"Hide":"Show";button.setAttribute("aria-label",showing?"Hide password":"Show password");}));
@@ -404,7 +411,7 @@ async function afterAuth(user){
 }
 async function signOutUser(){$("appMain").classList.add("hidden");$("conversationOutput").textContent="";$("creationOutput").textContent="";state.history=[];$("historyOutput").replaceChildren();const {error}=await supabaseClient.auth.signOut();if(error)status("accountStatus",error.message,"error");showAccountGate();setAccountMode("login");}
 async function currentSession(){const {data,error}=await supabaseClient.auth.getSession();if(error)throw error;return data.session;}
-async function workerRequest(endpoint,payload){const session=await currentSession();if(!session||!isConfirmed(session.user))throw new Error("Please sign in with a confirmed email address.");const response=await fetch(CONFIG.workerUrl+endpoint,{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+session.access_token},body:JSON.stringify(payload)});let data;try{data=await response.json();}catch(e){throw new Error("The server returned an invalid response.");}if(!response.ok||data.success===false){if(data.disabled)throw new Error("AI generation is OFF during testing. No paid AI request was made.");if(response.status===401)throw new Error("Your sign-in session may have expired. Please sign in again.");throw new Error(data.error||data.message||"The request failed.");}if(typeof data.content!=="string")throw new Error("The server did not return creative text.");return data.content;}
+async function workerRequest(endpoint,payload){const session=await currentSession();if(!session||!isConfirmed(session.user))throw new Error("Please sign in with a confirmed email address.");const response=await fetch(CONFIG.workerUrl+endpoint,{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+session.access_token},body:JSON.stringify(payload)});let data;try{data=await response.json();}catch(e){throw new Error("The server returned an invalid response.");}if(!response.ok||data.success===false){if(data.disabled)throw new Error("AI generation is OFF during testing. No paid AI request was made.");if(response.status===401)throw new Error("Your login session may have expired. Please sign in again.");throw new Error(data.error||data.message||"The request failed.");}if(typeof data.content!=="string")throw new Error("The server did not return creative text.");return data.content;}
 function setBusy(value){state.busy=value;$("talkButton").disabled=value;$("createButton").disabled=value;$("talkButton").textContent=value?"Please wait…":"Talk to AI";$("createButton").textContent=value?"Please wait…":"Create Content";}
 function getMessage(id){const value=$(id).value.trim();if(!value)throw new Error("Please describe what you want to create.");if(value.length>CONFIG.maxMessageLength)throw new Error("Your message is too long.");return value;}
 async function createHistory(title,content,type){const session=await currentSession();if(!session||!isConfirmed(session.user))throw new Error("Please sign in again.");const row={user_id:session.user.id,title,studio:state.studio,content:(type==="conversation"?"[Conversation]\n":"[Creation]\n")+content};const {error}=await supabaseClient.from("creative_history").insert(row);if(error)throw new Error("The response arrived, but history could not be saved: "+error.message);await loadHistory();}
@@ -465,7 +472,7 @@ async function start(){
    if(data.session)showPasswordRecovery(data.session);
    else{showAccountGate();status("accountStatus","The recovery link is invalid or expired. Request a new password-reset email.","error");}
   }else if(data.session&&isConfirmed(data.session.user))showApp(data.session.user);
-  else { $("accountGate").classList.add("hidden"); $("founderLanding").classList.remove("hidden"); }
+  else showAccountGate();
   startupComplete=true;
   await hideSplash();
  }catch(err){
@@ -486,7 +493,6 @@ window.addEventListener("offline",()=>{
  if(!startupComplete)splashMessage("Internet connection lost — reconnecting automatically");
 });
 
-$("enterStudioButton").addEventListener("click",()=>{ $("founderLanding").classList.add("hidden"); showAccountGate(); });
 $("headerProfileButton").addEventListener("click",()=>showView("profile"));
 $("avatarFile").addEventListener("change",previewAvatarFile);
 $("uploadAvatarButton").addEventListener("click",uploadAvatar);
@@ -498,7 +504,14 @@ $("avatarViewerClose").addEventListener("click",closeAvatarViewer);
 $("avatarViewer").addEventListener("click",event=>{if(event.target.id==="avatarViewer")closeAvatarViewer();});
 document.addEventListener("keydown",event=>{if(event.key==="Escape"&&$("avatarViewer").classList.contains("open"))closeAvatarViewer();});
 document.addEventListener("click",event=>{if(!event.target.closest(".menu-wrap")){$("moreMenu").classList.add("hidden");$("moreMenuButton").setAttribute("aria-expanded","false");}});
-document.addEventListener("DOMContentLoaded",start);
+
+const founderPhotoKey="mega_creator_ai_founder_photo_v1";
+function loadFounderPhoto(){try{const saved=localStorage.getItem(founderPhotoKey);if(saved){$("founderPhotoPreview").src=saved;$("founderPhotoPreview").style.display="block";$("founderPhotoFallback").style.display="none";}}catch(e){}}
+$("founderPhotoInput").addEventListener("change",()=>{const file=$("founderPhotoInput").files&&$("founderPhotoInput").files[0];if(!file)return;if(!["image/jpeg","image/png","image/webp"].includes(file.type)||file.size>2*1024*1024){alert("Choose a JPG, PNG or WebP photo no larger than 2 MB.");$("founderPhotoInput").value="";return;}const reader=new FileReader();reader.onload=()=>{try{localStorage.setItem(founderPhotoKey,reader.result);}catch(e){alert("The picture could not be saved in this browser. Try a smaller image.");return;}$("founderPhotoPreview").src=reader.result;$("founderPhotoPreview").style.display="block";$("founderPhotoFallback").style.display="none";};reader.readAsDataURL(file);});
+$("enterStudioButton").addEventListener("click",()=>{$("founderLanding").classList.add("hidden");if(startupComplete){showAccountGate();}else{start();}});
+loadFounderPhoto();
+
+document.addEventListener("DOMContentLoaded",()=>{hideSplash();});
 
 // If the user leaves the app in the background for 10 minutes or more,
 // refresh once they return so account/session data can be revalidated.
